@@ -444,7 +444,14 @@ function build(){
   hop(A7+3.7,.5,F(N+1,Math.max(u7.x1,l7.x1)+110,u7.y+14),150); snd("boing",A7+3.7); snd("ding",A7+4.3);
   tl.fromTo(q(s7,".rc"),{scale:0,opacity:0,transformOrigin:"0% 50%"},{scale:1,opacity:1,duration:.4,stagger:.22,ease:"back.out(1.9)"},A7+4.0);
   for(let n=0;n<N;n++) snd("pop",A7+4.0+n*.22);
-  tl.set({}, {}, END);
+  /*ENH1*/{const _s=document.createElement('style');_s.textContent='.enz{scale:var(--z,1)}.enk{scale:var(--k,1)}.enb{position:absolute;left:0;top:0;pointer-events:none;z-index:70;visibility:hidden}';document.head.appendChild(_s);
+const _R=(()=>{let a=7;return()=>(a=(a*16807)%2147483647)/2147483647})();
+const EZ=(sel,t1,t2,org,amt)=>{const e=document.querySelector(sel);if(!e)return;e.classList.add('enz');e.style.transformOrigin=org;tl.fromTo(e,{'--z':1},{'--z':amt||1.045,duration:.24,ease:'power3.out',immediateRender:false},t1).to(e,{'--z':1,duration:.36,ease:'back.out(2.2)'},t2)};
+const ER=(sel,t,amt)=>document.querySelectorAll(sel).forEach((e,i)=>{e.classList.add('enk');tl.fromTo(e,{'--k':1},{'--k':1+(amt||.035),duration:.1,ease:'power3.out',yoyo:true,repeat:1,immediateRender:false},t+.05+i*.05)});
+const EB=(par,t,x,y,n,rs)=>{const box=document.querySelector(par);if(!box)return;const C=['#FFD23F','#2F6BFF','#FF4B3A','#12B76A','#FFFFFF','#17171C'],k=rs||1;for(let i=0;i<(n||30);i++){const d=document.createElement('i');d.className='enb';const w=(14+_R()*30)*(k<1?.7:1),rd=i%3===0?'50%':(i%3===1?'6px':'2px');d.style.cssText='width:'+w.toFixed(0)+'px;height:'+(i%3===2?w*.45:w).toFixed(0)+'px;border-radius:'+rd+';background:'+C[i%6]+';border:3px solid #17171C';box.appendChild(d);const a=_R()*Math.PI*2,R0=(240+_R()*620)*k;
+ tl.fromTo(d,{x:x,y:y,rotation:0,autoAlpha:0,scale:.3},{x:x+Math.cos(a)*R0,y:y+Math.sin(a)*R0*.7-120*k,rotation:(_R()-.5)*720,autoAlpha:1,scale:1,duration:.55,ease:'expo.out'},t+_R()*.06).to(d,{y:'+=' +(300*k),rotation:'+=120',autoAlpha:0,duration:.9,ease:'power1.in'},t+.65*Math.max(k,.6)+_R()*.3)}};
+EB('#stage',A7+4.3,1300,470,30);}
+tl.set({}, {}, END);
 
   // ── 매 장면 계산 ──
   const pen=document.getElementById("pen"), world=document.getElementById("world"), far=document.getElementById("far");
