@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Infomotion 상영관 · 정보를 살아 움직이게 하다, AI 모션 그래픽 디자인</title>
+<title>InfoMotion 상영관 · 정보를 살아 움직이게 하다, AI 모션 그래픽 디자인</title>
 <meta name="description" content="읽히지 않는 안내문을, 한눈에 이해되는 영상과 웹앱으로. 서울특별시교육청 AI·에듀테크 가이드라인을 초·중·고 학생, 학부모, 교사용 모션 그래픽 아홉 편으로 옮긴 연수 예시.">
-<link rel="icon" type="image/svg+xml" href="mark.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="Infomotion 상영관"><meta property="og:title" content="Infomotion 상영관 · 정보를 살아 움직이게 하다"><meta property="og:description" content="AI 활용 가이드라인을 1분 영상으로. 초·중·고 학생·학부모·교사용 모션 그래픽 열 편."><meta property="og:url" content="https://infomotion-sendev.vercel.app/"><meta property="og:image" content="https://infomotion-sendev.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Infomotion 상영관 · 정보를 살아 움직이게 하다"><meta name="twitter:description" content="AI 활용 가이드라인을 1분 영상으로. 초·중·고 학생·학부모·교사용 모션 그래픽 열 편."><meta name="twitter:image" content="https://infomotion-sendev.vercel.app/og.jpg">
+<link rel="icon" type="image/svg+xml" href="mark.svg"><meta property="og:type" content="website"><meta property="og:site_name" content="InfoMotion 상영관"><meta property="og:title" content="InfoMotion 상영관 · 정보를 살아 움직이게 하다"><meta property="og:description" content="AI 활용 가이드라인을 1분 영상으로. 초·중·고 학생·학부모·교사용 모션 그래픽 열 편."><meta property="og:url" content="https://infomotion-sendev.vercel.app/"><meta property="og:image" content="https://infomotion-sendev.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="InfoMotion 상영관 · 정보를 살아 움직이게 하다"><meta name="twitter:description" content="AI 활용 가이드라인을 1분 영상으로. 초·중·고 학생·학부모·교사용 모션 그래픽 열 편."><meta name="twitter:image" content="https://infomotion-sendev.vercel.app/og.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--paper:#F3F0E8;--ink:#0E0E10;--acc:#FF4A1C;--mute:#6d6a63;--line:rgba(14,14,16,.16);--el:#2F6BFF;--mid:#0F8F7A;--high:#1B2F5B;
@@ -227,12 +227,27 @@ dialog::backdrop{background:rgba(14,14,16,.94)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}.ln>span,.mv,.fd,.rv,.step p,.intro .q span{opacity:1;transform:none}.reel .fr img.on{clip-path:inset(0)}}
 header b.wm{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px}header b.wm span{font-weight:600;font-size:13px;letter-spacing:0;opacity:.6}header img{border-radius:22%;width:26px;height:26px}body.top header img{filter:none}
 #xg{row-gap:clamp(40px,6vh,72px)}
+
+.imo{display:inline-flex;align-items:baseline;white-space:nowrap}
+.imo .inf{font-weight:500;letter-spacing:-.04em}
+.imo .mo{display:inline-flex;font-weight:900;font-style:italic;letter-spacing:-.05em;color:var(--acc);margin-left:.02em}
+.imo .mo i{display:inline-block;font-style:inherit;animation:mo 2.6s calc(var(--i)*.11s) cubic-bezier(.45,0,.2,1) infinite;will-change:transform}
+@keyframes mo{0%,52%,100%{transform:none}14%{transform:translateY(-.2em) rotate(-7deg)}28%{transform:translateY(.05em) rotate(3deg)}40%{transform:translateY(-.03em)}}
+header b.wm .imo,header b.wm .imo span{font-size:21px;opacity:1;letter-spacing:-.04em}header b.wm .imo .inf{font-weight:500}header b.wm .imo .mo{font-weight:900}
+.hero .hname{display:flex;align-items:baseline;gap:.55em;flex-wrap:wrap;margin-top:clamp(14px,2.4vh,26px);font-size:clamp(24px,2.5vw,40px);line-height:1}
+.hero .hname .eq{font-size:.42em;font-weight:600;letter-spacing:0;opacity:.62}
+.hero .hname .eq b{color:var(--acc);font-weight:700;opacity:1}
+footer .big.name{font-size:clamp(52px,15.4vw,250px);line-height:.9;margin-bottom:6px}
+footer .big.name .inf{font-weight:900;color:transparent;-webkit-text-stroke:2px var(--ink)}
+footer .big.sub{font-size:clamp(22px,3.3vw,52px);letter-spacing:-.045em;line-height:1.1;margin:0 0 30px}
+@media (max-width:760px){footer .big.name .inf{-webkit-text-stroke-width:1.2px}}
 </style></head><body class="top zero">
 <div class="intro" aria-hidden="true"><span class="cap num">안내문 1 / 1</span><div class="txt" id="itxt"></div><div class="q"><span>끝까지 읽으셨나요?</span></div></div>
-<header><img src="mark.svg" alt=""><b class="wm">Infomotion<span>상영관</span></b><nav><a href="#videos">영상</a><a href="#more">다른 자료</a><a href="#grow">문장</a><a href="#how">방법</a><a class="hcta" href="#videos"><i></i>영상 보기</a></nav></header>
+<header><img src="mark.svg" alt=""><b class="wm"><span class="imo" role="img" aria-label="InfoMotion"><span class="inf" aria-hidden="true">Info</span><span class="mo" aria-hidden="true"><i style="--i:0">M</i><i style="--i:1">o</i><i style="--i:2">t</i><i style="--i:3">i</i><i style="--i:4">o</i><i style="--i:5">n</i></span></span><span>상영관</span></b><nav><a href="#videos">영상</a><a href="#more">다른 자료</a><a href="#grow">문장</a><a href="#how">방법</a><a class="hcta" href="#videos"><i></i>영상 보기</a></nav></header>
 <main>
 <section class="hero" id="top">
  <div class="meta fd num" style="--d:2.35s"><span>가이드라인 v1.0의 문장, 원문 그대로</span><span>초등학교 · 중학교 · 고등학교</span><span>모션 그래픽 18편 · A 그림 9 · B 사진 9</span></div>
+ <div class="hname fd" style="--d:2.25s"><span class="imo" role="img" aria-label="InfoMotion"><span class="inf" aria-hidden="true">Info</span><span class="mo" aria-hidden="true"><i style="--i:0">M</i><i style="--i:1">o</i><i style="--i:2">t</i><i style="--i:3">i</i><i style="--i:4">o</i><i style="--i:5">n</i></span></span><span class="eq">정보<b>Info</b>를, 살아 움직이게<b>Motion</b></span></div>
  <h1 aria-label="정보를 살아 움직이게 하다, AI 모션 그래픽 디자인"><span class="ln" aria-hidden="true"><span style="--d:1.75s">정보를</span></span><span class="ln" aria-hidden="true"><span class="mv" id="mv" style="--d:1.9s">살아 움직이게</span><span class="hd" style="--d:2.02s"> 하다,</span></span></h1>
  <div class="hrow">
   <p class="tag fd" style="--d:2.45s">읽히지 않는 안내문을,<br>한눈에 이해되는 영상과 웹앱으로.</p>
@@ -275,7 +290,8 @@ header b.wm{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;al
 </section>
 </main>
 <footer>
- <div class="big">정보를 살아<br>움직이게 하다,</div>
+ <div class="big name"><span class="imo" role="img" aria-label="InfoMotion"><span class="inf" aria-hidden="true">Info</span><span class="mo" aria-hidden="true"><i style="--i:0">M</i><i style="--i:1">o</i><i style="--i:2">t</i><i style="--i:3">i</i><i style="--i:4">o</i><i style="--i:5">n</i></span></span></div>
+ <div class="big sub">정보를 살아 움직이게 하다,</div>
  <img src="tag.png" alt="서울특별시교육청, 서울고덕초등학교, 서울특별시교육청 교사 개발자 금정민, 생성형 AI로 제작">
  <p>출처: 서울특별시교육청 「AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0」. 영상 속 문장은 원문 그대로이며, 여는 말과 닫는 말, 장면 속 짧은 딱지는 만든 사람이 원문을 줄여 지었습니다. ‘다른 자료’의 두 편은 각 수업 자료의 글을 따랐습니다. 그림, 사진, 음악, 목소리는 생성형 AI로 제작했습니다. 이 페이지는 이름이나 연락처 같은 개인정보를 받지 않습니다.<br>강사: 서울고덕초등학교 교사 금정민</p>
 </footer>
