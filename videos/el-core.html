@@ -453,6 +453,23 @@ tl.set({}, {}, END);
     let seg=null; for(const s of penTrack){ if(s.t0<=t) seg=(!seg||s.t0>=seg.t0)?s:seg; }
     let p={x:origin(0).x+1500,y:-560}, u=0;
     if(seg){u=Math.min(1,Math.max(0,(t-seg.t0)/(seg.t1-seg.t0))); p=seg.at(u);}
+    /*AV1 글자 피하기: 주인공이 글자 위에 머물면 가장 가까운 빈자리로 비켜선다(선을 긋는 동안은 그대로) */
+    {const A=window.__av||(window.__av={x:0,y:0,tx:0,ty:0,els:null,n:0});
+     if(!A.els){const stg=document.getElementById("stage");A.stg=stg;A.els=[...stg.querySelectorAll("*")].filter(e=>e!==pen&&!pen.contains(e)&&!e.closest("button,#fit>button")&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>0));}
+     if((A.n++&1)===0){const im=A.im||(A.im=pen.querySelector("img")||pen),b=im.getBoundingClientRect(),sr=A.stg.getBoundingClientRect(),sc=(b.width/(im.offsetWidth||1))||1,m=b.width*.05,g=14*sr.width/1920;
+      const R={l:b.left+m-A.x,r:b.right-m-A.x,t:b.top+m-A.y,b:b.bottom-m-A.y};A.sc=sc;
+      const drawing=seg&&seg.follow&&u<1;let tx=0,ty=0;
+      if(!drawing&&b.width>2){const T=[];for(const e of A.els){if(e.checkVisibility&&!e.checkVisibility({opacityProperty:true,visibilityProperty:true}))continue;const r=e.getBoundingClientRect();if(r.width<3||r.right<sr.left||r.left>sr.right||r.bottom<sr.top||r.top>sr.bottom)continue;if(parseFloat(getComputedStyle(e).opacity)<.25)continue;T.push(r);}
+       const hit=(dx,dy)=>T.some(r=>Math.min(r.right,R.r+dx)-Math.max(r.left,R.l+dx)>2&&Math.min(r.bottom,R.b+dy)-Math.max(r.top,R.t+dy)>2);
+       if(hit(0,0)){const O=T.filter(r=>Math.min(r.right,R.r)-Math.max(r.left,R.l)>2&&Math.min(r.bottom,R.b)-Math.max(r.top,R.t)>2);
+        const up=-(Math.max(...O.map(r=>R.b-r.top))+g),dn=Math.max(...O.map(r=>r.bottom-R.t))+g,lf=-(Math.max(...O.map(r=>R.r-r.left))+g),rt=Math.max(...O.map(r=>r.right-R.l))+g;
+        const inb=(dx,dy)=>R.l+dx>sr.left+4&&R.r+dx<sr.right-4&&R.t+dy>sr.top+4&&R.b+dy<sr.bottom-4;
+        const C=[[0,up],[rt,0],[lf,0],[0,dn],[rt,up],[lf,up],[rt,dn],[lf,dn]].filter(([dx,dy])=>inb(dx,dy)&&!hit(dx,dy)).sort((p,q)=>Math.hypot(...p)-Math.hypot(...q));
+        if(C.length){tx=C[0][0];ty=C[0][1];}else{tx=0;ty=up;}}}
+      A.tx=tx;A.ty=ty;}
+     A.x+=(A.tx-A.x)*.2;A.y+=(A.ty-A.y)*.2;if(Math.abs(A.x)<.3&&A.tx===0)A.x=0;if(Math.abs(A.y)<.3&&A.ty===0)A.y=0;
+     pen.style.translate=(A.x/(A.sc||1)).toFixed(1)+"px "+(A.y/(A.sc||1)).toFixed(1)+"px";}
+
     // 속도에서 기울기와 늘어남을 만든다(끝이 늦게 따라오고, 내려앉을 때 눌린다)
     let dt=t-S.lt; const jump=!(dt>0&&dt<.1); if(jump) dt=1/60;
     const vx=jump?0:(p.x-S.px)/dt, vy=jump?0:(p.y-S.py)/dt;
