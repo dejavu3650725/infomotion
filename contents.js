@@ -24,12 +24,12 @@ window.CONTENTS=[
 window.COLLAGE={note:{el:"스크랩북: 오려 붙이기",mid:"포스터 콜라주",high:"흑백 콜라주"},
  topics:[{n:"학생",t:"상황에 따라 이렇게 실천해요",use:"수업 전에 함께 봅니다"},{n:"학부모",t:"가정에서 이렇게",use:"가정통신문 링크로 보냅니다"},{n:"교사",t:"준비하기 · 지도하기 · 기록하기",use:"교직원 회의에서 함께 봅니다"}],
  items:[
- {level:"el",topic:0,src:"collage/el-student.html",thumb:"thumbs/c-el-student.jpg",pages:"64~65쪽",len:"46초",form:"스크랩북"},
- {level:"el",topic:1,src:"collage/el-parent.html", thumb:"thumbs/c-el-parent.jpg", pages:"77쪽",len:"43초",form:"스크랩북"},
- {level:"el",topic:2,src:"collage/el-teacher.html",thumb:"thumbs/c-el-teacher.jpg",pages:"42~43쪽",len:"41초",form:"스크랩북"},
- {level:"mid",topic:0,src:"collage/mid-student.html",thumb:"thumbs/c-mid-student.jpg",pages:"67~68쪽",len:"50초",form:"포스터 콜라주"},
- {level:"mid",topic:1,src:"collage/mid-parent.html", thumb:"thumbs/c-mid-parent.jpg", pages:"78쪽",len:"45초",form:"포스터 콜라주"},
- {level:"mid",topic:2,src:"collage/mid-teacher.html",thumb:"thumbs/c-mid-teacher.jpg",pages:"49~50쪽",len:"44초",form:"포스터 콜라주"}]};
+ {level:"el",topic:0,src:"collage/el-student.html",thumb:"thumbs/c-el-student.jpg",pages:"64~65쪽",len:"48초",form:"스크랩북"},
+ {level:"el",topic:1,src:"collage/el-parent.html", thumb:"thumbs/c-el-parent.jpg", pages:"77쪽",len:"46초",form:"스크랩북"},
+ {level:"el",topic:2,src:"collage/el-teacher.html",thumb:"thumbs/c-el-teacher.jpg",pages:"42~43쪽",len:"44초",form:"스크랩북"},
+ {level:"mid",topic:0,src:"collage/mid-student.html",thumb:"thumbs/c-mid-student.jpg",pages:"67~68쪽",len:"54초",form:"포스터 콜라주"},
+ {level:"mid",topic:1,src:"collage/mid-parent.html", thumb:"thumbs/c-mid-parent.jpg", pages:"78쪽",len:"48초",form:"포스터 콜라주"},
+ {level:"mid",topic:2,src:"collage/mid-teacher.html",thumb:"thumbs/c-mid-teacher.jpg",pages:"49~50쪽",len:"48초",form:"포스터 콜라주"}]};
 /* 학생 핵심 가이드 여섯 문장 (원문 그대로) */
 window.GUIDE={cats:["활용 목적","주도적 학습","비판적 검증","사고의 확장","안전과 관계","투명성·윤리"],
  el:["생성형 AI를 쓰기 전, ‘왜’ 쓰는지 말할 수 있어야 해요.","생성형 AI에게 물어보기 전, 내 생각을 먼저 말해요.","생성형 AI가 틀릴 수 있다는 점을 알아요.","생성형 AI와 함께 상상하며 내 생각을 더 크게 키워요.","나의 정보와 비밀을 말하지 않아요.","생성형 AI의 도움을 받았다면 숨기지 않고 정직하게 이야기해요."],
