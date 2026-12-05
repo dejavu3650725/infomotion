@@ -25,7 +25,7 @@ window.COLLAGE={note:{el:"스크랩북 · 종이 무대 · 조각 맞추기",mid
  topics:[{n:"학생",t:"상황에 따라 이렇게 실천해요",use:"수업 전에 함께 봅니다"},{n:"학부모",t:"함께 만드는 디지털 습관",use:"가정통신문 링크로 보냅니다"},{n:"교사",t:"준비하기 · 지도하기 · 기록하기",use:"교직원 회의에서 함께 봅니다"}],
  items:[
  {level:"el",topic:0,src:"collage/el-student.html",thumb:"thumbs/c-el-student.jpg",pages:"64~65쪽",len:"46초",form:"스크랩북"},
- {level:"el",topic:1,src:"collage/el-parent.html", thumb:"thumbs/c-el-parent.jpg", pages:"44~45쪽",len:"32초",form:"종이 무대"},
+ {level:"el",topic:1,src:"collage/el-parent.html", thumb:"thumbs/c-el-parent.jpg", pages:"44~45쪽",len:"33초",form:"종이 무대"},
  {level:"el",topic:2,src:"collage/el-teacher.html",thumb:"thumbs/c-el-teacher.jpg",pages:"42~43쪽",len:"41초",form:"조각 맞추기"}]};
 /* 학생 핵심 가이드 여섯 문장 (원문 그대로) */
 window.GUIDE={cats:["활용 목적","주도적 학습","비판적 검증","사고의 확장","안전과 관계","투명성·윤리"],

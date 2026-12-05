@@ -342,8 +342,8 @@ LV.forEach(l=>{const band=el("div","band rv "+l,'<div class="bl"><i></i><b>'+LEV
 // B 묶음: 사진 콜라주. 아직 없는 칸은 자리만 보여 준다
 if(CG.items.length){grid.appendChild(el("div","seth rv","<em>B</em><b>사진을 오려 붙인 편</b><span>생성형 AI로 만든 실물 사진 콜라주 · "+CG.items.length+"편, 학교급별로 이어서 올립니다</span><u>새로 올림</u>"));
  grid.appendChild(el("div","mxh","<span></span>"+CG.topics.map(t=>"<div><b>"+t.n+"용</b>"+t.use+"</div>").join("")));
- LV.forEach(l=>{const has=CG.items.some(x=>x.level===l),band=el("div","band rv "+l,'<div class="bl"><i></i><b>'+LEVELS[l]+'</b><small>'+(has?CG.note[l]:"만드는 중")+'</small></div>');band.dataset.level=l;if(!has)band.classList.add("empty");
-  CG.topics.forEach((t,ti)=>{const c=CG.items.find(x=>x.level===l&&x.topic===ti);if(!c){band.appendChild(el("div","soon","<div><b>"+t.n+"용</b>만드는 중</div>"));return}
+ LV.forEach(l=>{const has=CG.items.some(x=>x.level===l);if(!has)return;const band=el("div","band rv "+l,'<div class="bl"><i></i><b>'+LEVELS[l]+'</b><small>'+CG.note[l]+'</small></div>');band.dataset.level=l;if(!has)band.classList.add("empty");
+  CG.topics.forEach((t,ti)=>{const c=CG.items.find(x=>x.level===l&&x.topic===ti);if(!c){band.appendChild(el("div"));return}
    const b=el("button","card",'<div class="th" data-pv="'+pv(c)+'"><img loading="lazy" alt="" src="'+c.thumb+'"><img class="mv" alt=""><span class="pbadge"><i></i>'+mmss(c.len)+'</span><span class="pb"></span></div><div class="tt"><em class="num">'+pad(ORDER.length+ORDER2.indexOf(c)+1)+'</em><b>'+t.t+'</b></div><small><span class="who">'+t.n+'용 · '+t.use+' · </span>'+c.form+' · 원문 '+c.pages+' · '+c.len+'</small>');
    b.type="button";b.setAttribute("aria-label",LEVELS[l]+" "+t.n+"용 "+t.t+" 사진 콜라주 재생");b.onclick=()=>open(c);band.appendChild(b)});
   grid.appendChild(band)})}
