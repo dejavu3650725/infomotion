@@ -89,6 +89,7 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .lab{font-family:var(--d4);letter-spacing:.01em}
 .l1,.ln{font-family:var(--d6);font-weight:800;letter-spacing:-.01em}
 .wsc{font-family:var(--hand);font-weight:400;padding:8px 18px 4px;line-height:1.05;scale:1.2}
+.sc{scale:var(--z,1)}.pc{scale:var(--k,1)}.scrap{pointer-events:none}
 .pno,.pnw{width:0;height:0}.wr{overflow:visible}.sw path{stroke-dashoffset:0!important}
 .news{font-family:var(--d6)}
 #tap{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(22,22,26,.55);cursor:pointer}
@@ -216,6 +217,13 @@ const WRITE=(sc,cls,t0,t1)=>{const ps=$$(sc+' .wr.'+cls+' path'),pen=$(sc+' .'+c
  ps.forEach((p,i)=>{const L=p.getTotalLength(),o={v:0};tl.to(o,{v:1,duration:d*.8,ease:'none',onUpdate(){p.style.strokeDashoffset=1-o.v;if(pen){const q=p.getPointAtLength(o.v*L);gsap.set(pen,{x:q.x,y:q.y})}}},t0+i*d);
   if(pen&&i<n-1){const q=ps[i+1].getPointAtLength(0),z=p.getPointAtLength(L);tl.fromTo(pen,{x:z.x,y:z.y},{x:q.x,y:q.y,duration:d*.17,ease:'power1.inOut',immediateRender:false},t0+i*d+d*.81)}});
  if(pen)tl.to(out,{x:150,y:-90,rotation:8,duration:.3,ease:ST4},t1+.12)};
+// 반응: 주인공이 움직이면 옆의 것들이 조금 늦게 들썩인다
+const REACT=(sc,t,amt)=>$$(sc+' .pc').forEach((e,i)=>tl.fromTo(e,{'--k':1},{'--k':1+(amt||.07),duration:.09,ease:'power3.out',yoyo:true,repeat:1,immediateRender:false},t+.05+(i%4)*.045));
+// 가까이, 멀리: 핵심 구절에서 한 걸음 다가갔다가, 끝나는 순간 튕기며 물러난다
+const ZOOM=(sc,t1,t2)=>tl.fromTo(sc,{'--z':1},{'--z':1.07,duration:.24,ease:'power3.out',immediateRender:false},t1).to(sc,{'--z':1,duration:.36,ease:'back.out(2.2)'},t2);
+// 터뜨리기: 닫는 말이 끝나는 순간 종이 조각이 한 번 터진다
+const BURST=(sc,t,x,y)=>{const box=$(sc),r=RND(99),cols=[BL,AC2,WH,INK];for(let i=0;i<30;i++){const d=document.createElement('i');d.className='scrap';const w=18+r()*40;d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w.toFixed(0)+'px;height:'+(w*(.5+r()*.8)).toFixed(0)+'px;background:'+cols[i%4]+';clip-path:'+TORN(200+i,8);box.appendChild(d);const a=r()*Math.PI*2,R0=260+r()*640;
+ tl.fromTo(d,{x:0,y:0,rotation:0,autoAlpha:0,scale:.3},{x:Math.cos(a)*R0,y:Math.sin(a)*R0*.7-120,rotation:(r()-.5)*720,autoAlpha:1,scale:1,duration:.5,ease:'expo.out'},t+r()*.06).to(d,{y:'+=280',rotation:'+=90',autoAlpha:0,duration:.9,ease:'power1.in'},t+.6+r()*.3)}};
 const HIDE=(sel,t)=>tl.set(sel,{autoAlpha:0},t);
 // 박자에 맞춰 까딱
 const BOP=(sel,t0,t1,o)=>{for(let t=Math.ceil(t0/BT)*BT,i=0;t<t1;t+=BT*((o&&o.ev)||2),i++)tl.to(sel,{y:(o&&o.y)||-16,rotation:'+='+((o&&o.r)||0)*(i%2?-1:1),duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t)};
@@ -224,11 +232,12 @@ const TXT=(sc,t,s)=>{const ws=$$(sc+' .l1 .w'),cs=$$(sc+' .ran .rc'),T1=s.t1,T2=
  IN(sc+' .lab.st',t+s.ts-.12,-260,0,{spin:-8});IN(sc+' .num',t+s.ts-.05,0,-420,{spin:-20,sc:1.6});IN(sc+' .lab.tg',t+(s.tt||s.ts+.35)-.1,-200,0,{spin:6});IN(sc+' .star,'+sc+' .bar2',t+.9,0,-90,{st:.14,spin:40,sc:1.8});
  tl.fromTo(sc+' .l1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},t+T1-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(T2-T1-.2)/ws.length},t+T1-.02);
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.7,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},t+T2-.05+i*(TE-T2-.15)/cs.length)});
+ ZOOM(sc,t+T2-.05,t+TE+.12);REACT(sc,t+TE+.14);
  DRAW(sc+' .su',t+TE+.15,.4);tl.to(sc+' .ran',{scale:1.05,duration:.14,yoyo:true,repeat:1,ease:'steps(2)',transformOrigin:'0% 60%'},t+TE+.15)};
 // 상황별 글: 오려 붙인 상황 이름, 문장은 줄마다 목소리에 맞춰
 const TXL=(sc,t,s)=>{const cs=$$(sc+' .ran .rc');IN(sc+' .num',t+s.ts-.1,0,-420,{spin:-20,sc:1.6});
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.9,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},t+s.ts-.05+i*.55/cs.length)});
- DRAW(sc+' .su',t+s.ts+.7,.35);IN(sc+' .star,'+sc+' .bar2',t+.9,0,-90,{st:.14,spin:40,sc:1.8});
+ DRAW(sc+' .su',t+s.ts+.7,.35);IN(sc+' .star,'+sc+' .bar2',t+.9,0,-90,{st:.14,spin:40,sc:1.8});{const q=s.L[s.L.length-1];ZOOM(sc,t+q[0]-.05,t+q[1]+.1);REACT(sc,t+q[1]+.12)}
  $$(sc+' .ln').forEach((ln,i)=>{const [a,b]=s.L[i],ws=[...ln.querySelectorAll('.w')];tl.fromTo(ln,{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.26,ease:ST4},t+a-.28).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(b-a-.25)/ws.length},t+a-.02)})};
 tl.set('.sc',{autoAlpha:0},0).set('#sin',{autoAlpha:1},0).set('#wp',{autoAlpha:0},0).set('.scr path',{strokeDashoffset:1},0);
 const SID=k=>k<0?'#sin':k>=NS?'#end':'#s'+k;
@@ -237,11 +246,12 @@ const OPENAN=()=>{const ws=$$('#sin .o1 .w'),cs=$$('#sin .o2 .rc'),a=D.intro.a,m
  IN('#sin .lab.sm',.15,-300,0);CAM('#sin',0,T0);
  tl.fromTo('#sin .o1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:2,rotation:r-16},{autoAlpha:1,scale:1,rotation:r,duration:.16,ease:'steps(2)'},m-.05+i*.5/cs.length)});
- IN('#sin .o3',m+.6,-400,0,{spin:-10});DRAW('#sin .su',m+1.0,.35);NEXT(-1)};
+ IN('#sin .o3',m+.6,-400,0,{spin:-10});ZOOM('#sin',m-.05,m+.95);REACT('#sin',m+.55,.09);DRAW('#sin .su',m+1.0,.35);NEXT(-1)};
 const ENDAN=()=>{const ws=$$('#end .c1 .w'),cs=$$('#end .c2 .rc'),a=E+D.end.a,m=E+D.end.m,z=D.end.z||1.4;
  IN('#end .lab.sm',E+.12,-300,0);CAM('#end',E,TOT-E-.5);tl.set('#cn2,#htc',{autoAlpha:1},0).set('#cn2,#htc',{autoAlpha:0},E-.05);
  tl.fromTo('#end .c1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.7,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},m-.05+i*(z-.2)/cs.length)});
+ ZOOM('#end',m-.05,m+z+.1);BURST('#end',m+z+.12,D.bx||1450,D.by||470);REACT('#end',m+z+.14,.1);
  DRAW('#end .su',m+z+.1,.4);IN('#end .mini',m+z+.3,0,-600,{st:.3,spin:20,sc:1.4});
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.3,ease:ST4},m+z+1.3).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.3,ease:ST3},m+z+1.5)
    .to('#end',{autoAlpha:0,duration:.4,ease:ST4},TOT-.45).set({}, {}, TOT)};
