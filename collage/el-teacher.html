@@ -98,9 +98,13 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .scr{stroke:#F7F4EC}.scr.y{stroke:var(--ac2)}
 .ht{background-image:radial-gradient(#F7F4EC 30%,transparent 33%);opacity:.8}
 #end .credit{color:rgba(247,244,236,.85)}
-#end .mini .lab{font-size:30px}
+#end .mini .lab{font-size:27px}
 .cut{border-top-color:#F7F4EC}
 #kr{opacity:.38}
+.sheet{left:13.5%;top:13%;width:73%;height:78%;background:#FBFAF5 repeating-linear-gradient(transparent 0 calc(var(--rh) - 2px),rgba(47,107,255,.28) calc(var(--rh) - 2px) var(--rh));box-shadow:2px 3px 0 rgba(22,22,26,.25);rotate:-1.2deg;transform-origin:50% 0}
+.sheet::before{content:"";position:absolute;left:11%;top:0;bottom:0;width:2px;background:rgba(255,75,58,.4)}
+.pc img.ct{left:0;top:0;width:100%;height:auto;clip-path:polygon(24% 0,76% 0,76% 19%,24% 19%)}.pc.pf .fw img.ct{position:absolute}
+.gray .pc img.ct{filter:grayscale(1) contrast(1.12)}
 
 </style></head><body>
 <div id="stage">
@@ -171,19 +175,20 @@ const SCRIB=(w,h,rows,seed)=>{const r=RND(seed);let out='';for(let i=0;i<rows;i+
  while(x<end){const dx=9+r()*13,a=(4+r()*9)*(n%2?1:-1);d+=' q'+(dx/2).toFixed(1)+' '+a.toFixed(1)+' '+dx.toFixed(1)+' '+(r()*3-1.5).toFixed(1);x+=dx;n++;if(r()<.17&&x<end-44){x+=15+r()*10;d+=' M'+x.toFixed(1)+' '+(y+r()*3-1.5).toFixed(1)}}
  out+='<path pathLength="1" d="'+d+'"/>'}return out};
 // 쓰는 자리와 도구. 도구의 끝(tip)이 늘 줄의 머리에 닿아 있다
-const RIG=(cls,x,y,w,h,rows,seed,col,tool,tw,ar,tip,rot)=>'<svg class="scr wr '+cls+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;stroke:'+col+';stroke-width:4.5" viewBox="0 0 '+w+' '+h+'">'+SCRIB(w,h,rows,seed)+'</svg>'
+const RIG=(cls,x,y,w,h,rows,seed,col,tool,tw,ar,tip,rot,custom)=>'<svg class="scr wr '+cls+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;stroke:'+col+';stroke-width:4.5" viewBox="0 0 '+w+' '+h+'">'+(custom||SCRIB(w,h,rows,seed))+'</svg>'
  +(tool?'<div class="pno '+cls+'p" style="left:'+x+'px;top:'+y+'px"><div class="pnw" style="left:0;top:0"><div class="pc" style="left:'+(-tip[0]*tw).toFixed(1)+'px;top:'+(-tip[1]*tw*ar).toFixed(1)+'px;width:'+tw+'px;transform-origin:'+tip[0]*100+'% '+tip[1]*100+'%;rotate:'+rot+'deg"><img class="bl" alt="" src="'+PHS[tool]+'"></div></div></div>':'');
 // 조각 맞추기: 사진마다 세 조각으로 잘라 두었다가 박자에 맞춰 맞춘다
 const KR='#C9A66B';
+const SHEET=(rh,inner)=>'<div class="sheet" style="--rh:'+rh+'px"></div><img class="ct" alt="" src="'+PHS.clip+'">'+(inner||'');
 const steps3=D.steps.map((s,k)=>el('lab st',110,180,-3,s.st)+el('lab tg',112,270,1.5,s.tg,'font-size:40px')+el('l1',110,410,-1.2,W(s.l1),s.l1.length>9?'font-size:'+(s.l1.length>12?56:62)+'px':'')+el('ran',104,560,0,RAN(s.key,128,31+k*7),'width:860px')+SU(110,920)+NUM(k,700,120,[7,-6,8][k],['b','','b'][k]));
 $('#sin').innerHTML=paper('bk',930,140,890,790,BL,21,-2)+paper('bk',1500,560,360,330,KR,23,6)+'<div class="ht" style="left:1560px;top:90px;width:300px;height:300px"></div>'
- +pcF('i0','board',1130,190,560,-3,'','b')+pc('i1','desk',950,560,420,-6,'','b')+pc('i2','seat',1340,600,380,5,'','b')+pc('i3','globe',1610,330,240,8,'','b')+pc('i4','clip',960,200,210,-10,'','b')+pc('i5','chalk',1560,810,270,-5,'','b')
+ +pcF('i0','board',1130,190,560,-3,'','b')+pc('i1','desk',950,560,420,-6,'','b')+pc('i2','seat',1340,600,380,5,'','b')+pc('i3','globe',1610,330,240,8,'','b')+pc('i4','clip',960,200,210,-10,SHEET(26),'b')+pc('i5','chalk',1560,810,270,-5,'','b')
  +tape(1300,176,160,4)+star(905,470,110,AC2,-12)+star(1770,720,90,WH,14)+'<div class="bar2" data-r="-6" style="left:1250px;top:900px;width:180px"></div>'
  +OPENTX(110,124);
 $('#s0').innerHTML=paper('bk',920,150,900,790,BL,41,-2)+'<div class="ht" style="left:1570px;top:120px;width:280px;height:280px"></div>'
  +pcF('dk','desk',960,250,440,-4,'','k')+pcF('st','seat',1370,500,420,4,'','k')
  +'<svg class="scr y lk" style="left:1090px;top:650px;width:330px;height:190px;stroke-width:9" viewBox="0 0 330 190"><path pathLength="1" d="M20 30c40 120 180 150 290 70M310 100l-34 4M310 100l-8-34"/><path pathLength="1" d="M310 160C230 190 90 170 30 80M30 80l4 34M30 80l32 4"/></svg>'
- +pc('cp','clip',1560,150,220,8,RIG('sw',38,100,146,150,4,31,'#16161A'),'k')
+ +pc('cp','clip',1560,150,220,8,SHEET(30,RIG('sw',52,84,126,150,5,31,'#16161A')),'k')
  +el('wsc k q1',985,620,-6,'관계','font-size:76px')+el('wsc q2',1390,210,6,'설계','font-size:70px')+star(960,170,100,AC2,10)+check(1250,800,160)
  +steps3[0];
 $('#s1').innerHTML=paper('bk',920,150,900,790,KR,51,2)+paper('gp',1430,560,380,330,WH,53,6,'<div class="gridp" style="inset:0"></div>')
@@ -192,12 +197,12 @@ $('#s1').innerHTML=paper('bk',920,150,900,790,KR,51,2)+paper('gp',1430,560,380,3
  +el('wsc b q1',1420,410,-6,'안전','font-size:76px')+el('wsc q2',1600,300,7,'성장','font-size:70px')+star(1750,180,100,AC2,12)+star(960,880,70,WH,-10)
  +steps3[1];
 $('#s2').innerHTML=paper('bk',920,150,900,790,BL,61,-1.5)+paper('gp',960,620,360,300,KR,63,-5)+'<div class="ht" style="left:1560px;top:140px;width:260px;height:260px"></div>'
- +pcF('cp','clip',1090,170,470,-4,RIG('w1',80,175,300,270,4,41,'#16161A','pen',340,.809,[.03,.88],0),'k')
+ +pcF('cp','clip',1090,170,470,-4,SHEET(54,RIG('w1',112,126,262,270,5,41,'#16161A','pen',340,.809,[.03,.88],0)),'k')
  +pc('lk','lock',965,620,340,-6,'','k')
  +el('wsc k q1',1560,200,6,'과정','font-size:70px')+el('wsc q2',1010,560,-6,'안전','font-size:76px')+star(1700,860,100,AC2,10)+check(1180,820,170)
  +steps3[2];
 $('#end').innerHTML=ENDTX(110,128)+paper('eb',1080,120,740,720,BL,71,2)
- +MINI([['desk',-5,250,1105,200,D.steps[0].tg],['board',5,240,1395,180,D.steps[1].tg],['clip',-3,160,1670,170,D.steps[2].tg]])+pc('hero','pen',1160,520,480,-4,'','k');
+ +MINI([['desk',-5,210,1100,180,D.steps[0].tg],['board',5,200,1350,170,D.steps[1].tg],['lock',-3,170,1600,180,D.steps[2].tg]])+pc('hero','clip',1215,345,400,-3,SHEET(48,RIG('sg',78,200,260,120,1,1,'#2F6BFF','pen',300,.809,[.03,.88],0,'<path pathLength="1" d="M6 78c14-52 34-66 42-36s-22 52-20 14 40-60 58-24-8 44 12 30 30-48 48-34 4 40 30 26 34-36 60-30"/><path pathLength="1" d="M14 108c60-14 150-18 236-8"/>')),'k');
 
 $('#cr').textContent=D.credit;$('#cn1').style.clipPath=TORN(15,2.4);$('#cn2').style.clipPath=TORN(17,3);gsap.set('#cn1',{rotation:-9});gsap.set('#cn2',{rotation:-2.5});$('#wpa').style.clipPath=TORN(91,1.2);$('#wpa').style.backgroundColor=INK;$('#wpb').style.clipPath=TORN(93,6);$('#wpb').style.backgroundColor=BL;$('#wpw').style.clipPath=TORN(95,9);$('#wpw').style.backgroundColor=WH;
 // 놓인 각도
@@ -214,7 +219,7 @@ const FRAG=(sel,t)=>{const F=[[-320,-200,-22],[40,-520,14],[340,220,20]];$$(sel+
 const CAM=(sc,t,d)=>tl.fromTo(sc,{scale:1,rotation:0,transformOrigin:'62% 52%'},{scale:1.05,rotation:-.5,duration:d,ease:'steps('+Math.round(d*2)+')'},t);
 const DRAW=(sel,t,d)=>tl.fromTo(sel+' path',{strokeDashoffset:1},{strokeDashoffset:0,duration:d||.45,ease:'steps(6)'},t);
 const WIPE=t=>tl.set('#wp',{autoAlpha:1,x:2000,rotation:-3},t-.42).to('#wp',{x:-2800,duration:.74,ease:'steps(8)'},t-.42).set('#wp',{autoAlpha:0},t+.34);
-const POP=(sel,t,o)=>$$(sel).forEach((e,i)=>{const r=R(e);tl.fromTo(e,{scale:0,rotation:r-30,autoAlpha:1},{scale:1,rotation:r,duration:.22,ease:ST3},t+i*((o&&o.st)||0)).to(e,{scale:1.18,duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t+.24+i*((o&&o.st)||0))});
+const POP=(sel,t,o)=>$$(sel).forEach((e,i)=>{const r=R(e);tl.fromTo(e,{scale:0,rotation:r-30,autoAlpha:1},{autoAlpha:1,scale:1,rotation:r,duration:.22,ease:ST3},t+i*((o&&o.st)||0)).to(e,{scale:1.18,duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t+.24+i*((o&&o.st)||0))});
 const WRITE=(sc,cls,t0,t1)=>{const ps=$$(sc+' .wr.'+cls+' path'),pen=$(sc+' .'+cls+'p .pnw'),out=sc+' .'+cls+'p',n=ps.length,d=(t1-t0)/n;
  if(pen){const p0=ps[0].getPointAtLength(0);tl.set(out,{autoAlpha:0,x:0,y:0,rotation:0},0).set(pen,{x:p0.x,y:p0.y},0).fromTo(out,{autoAlpha:0,x:240,y:-180},{autoAlpha:1,x:0,y:0,duration:.3,ease:ST4,immediateRender:false},t0-.36)}
  ps.forEach((p,i)=>{const L=p.getTotalLength(),o={v:0};tl.to(o,{v:1,duration:d*.8,ease:'none',onUpdate(){p.style.strokeDashoffset=1-o.v;if(pen){const q=p.getPointAtLength(o.v*L);gsap.set(pen,{x:q.x,y:q.y})}}},t0+i*d);
@@ -226,25 +231,25 @@ const BOP=(sel,t0,t1,o)=>{for(let t=Math.ceil(t0/BT)*BT,i=0;t<t1;t+=BT*((o&&o.ev
 // 전·중·후 글: 구분 이름, 꼬리표, 앞 구절, 오려 붙인 핵심 구절
 const TXT=(sc,t,s)=>{const ws=$$(sc+' .l1 .w'),cs=$$(sc+' .ran .rc'),T1=s.t1,T2=s.t2,TE=s.te;
  IN(sc+' .lab.st',t+s.ts-.12,-260,0,{spin:-8});IN(sc+' .num',t+s.ts-.05,0,-420,{spin:-20,sc:1.6});IN(sc+' .lab.tg',t+(s.tt||s.ts+.35)-.1,-200,0,{spin:6});IN(sc+' .star,'+sc+' .bar2',t+.9,0,-90,{st:.14,spin:40,sc:1.8});
- tl.fromTo(sc+' .l1',{scaleX:0,autoAlpha:1},{scaleX:1,duration:.3,ease:ST4},t+T1-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(T2-T1-.2)/ws.length},t+T1-.02);
+ tl.fromTo(sc+' .l1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},t+T1-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(T2-T1-.2)/ws.length},t+T1-.02);
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.7,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},t+T2-.05+i*(TE-T2-.15)/cs.length)});
  DRAW(sc+' .su',t+TE+.15,.4);tl.to(sc+' .ran',{scale:1.05,duration:.14,yoyo:true,repeat:1,ease:'steps(2)',transformOrigin:'0% 60%'},t+TE+.15)};
 // 상황별 글: 오려 붙인 상황 이름, 문장은 줄마다 목소리에 맞춰
 const TXL=(sc,t,s)=>{const cs=$$(sc+' .ran .rc');IN(sc+' .num',t+s.ts-.1,0,-420,{spin:-20,sc:1.6});
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.9,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},t+s.ts-.05+i*.55/cs.length)});
  DRAW(sc+' .su',t+s.ts+.7,.35);IN(sc+' .star,'+sc+' .bar2',t+.9,0,-90,{st:.14,spin:40,sc:1.8});
- $$(sc+' .ln').forEach((ln,i)=>{const [a,b]=s.L[i],ws=[...ln.querySelectorAll('.w')];tl.fromTo(ln,{scaleX:0,autoAlpha:1},{scaleX:1,duration:.26,ease:ST4},t+a-.28).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(b-a-.25)/ws.length},t+a-.02)})};
+ $$(sc+' .ln').forEach((ln,i)=>{const [a,b]=s.L[i],ws=[...ln.querySelectorAll('.w')];tl.fromTo(ln,{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.26,ease:ST4},t+a-.28).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(b-a-.25)/ws.length},t+a-.02)})};
 tl.set('.sc',{autoAlpha:0},0).set('#sin',{autoAlpha:1},0).set('#wp',{autoAlpha:0},0).set('.scr path',{strokeDashoffset:1},0);
 const SID=k=>k<0?'#sin':k>=NS?'#end':'#s'+k;
 const NEXT=k=>{const t=TS[k+2];WIPE(t);tl.set(SID(k),{autoAlpha:0},t-.05).set(SID(k+1),{autoAlpha:1},t-.05)};   // k=-1: 여는 장면 → 첫 장면
 const OPENAN=()=>{const ws=$$('#sin .o1 .w'),cs=$$('#sin .o2 .rc'),a=D.intro.a,m=D.intro.m;
  IN('#sin .lab.sm',.15,-300,0);CAM('#sin',0,T0);
- tl.fromTo('#sin .o1',{scaleX:0,autoAlpha:1},{scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
+ tl.fromTo('#sin .o1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:2,rotation:r-16},{autoAlpha:1,scale:1,rotation:r,duration:.16,ease:'steps(2)'},m-.05+i*.5/cs.length)});
  IN('#sin .o3',m+.6,-400,0,{spin:-10});DRAW('#sin .su',m+1.0,.35);NEXT(-1)};
 const ENDAN=()=>{const ws=$$('#end .c1 .w'),cs=$$('#end .c2 .rc'),a=E+D.end.a,m=E+D.end.m,z=D.end.z||1.4;
  IN('#end .lab.sm',E+.12,-300,0);CAM('#end',E,TOT-E-.5);tl.set('#cn2,#htc',{autoAlpha:1},0).set('#cn2,#htc',{autoAlpha:0},E-.05);
- tl.fromTo('#end .c1',{scaleX:0,autoAlpha:1},{scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
+ tl.fromTo('#end .c1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.7,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},m-.05+i*(z-.2)/cs.length)});
  DRAW('#end .su',m+z+.1,.4);IN('#end .mini',m+z+.3,0,-600,{st:.3,spin:20,sc:1.4});
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.3,ease:ST4},m+z+1.3).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.3,ease:ST3},m+z+1.5)
@@ -259,20 +264,20 @@ D.steps.forEach((s,k)=>{const t=TS[k+1],sc='#s'+k,T1=s.t1,T2=s.t2,TE=s.te,TT=s.t
  if(k===0){FRAG(sc+' .dk',t+TT-.1);FRAG(sc+' .st',t+TT+BT*2-.1);
   tl.set(sc+' .cp',{autoAlpha:0},t).set(sc+' .il',{scaleX:0},t);DRAW(sc+' .lk',t+T1+.1,.5);
   tl.to(sc+' .dk',{x:26,rotation:'+=3',duration:.12,yoyo:true,repeat:3,ease:'steps(2)'},t+T1+.7).to(sc+' .st',{x:-26,rotation:'-=3',duration:.12,yoyo:true,repeat:3,ease:'steps(2)'},t+T1+.7)
-   .fromTo(sc+' .cp',{y:-700,autoAlpha:1,rotation:30,scale:1.4},{y:0,rotation:8,scale:1,duration:.34,ease:ST4},t+T2-.1);
+   .fromTo(sc+' .cp',{y:-700,autoAlpha:1,rotation:30,scale:1.4},{autoAlpha:1,y:0,rotation:8,scale:1,duration:.34,ease:ST4},t+T2-.1);
   tl.to(sc+' .chk',{scale:1,duration:.2,ease:ST3},t+TE+.1).fromTo(sc+' .chk',{rotation:-40},{rotation:-8,duration:.2,ease:ST3},t+TE+.1);IN(sc+' .star',t+TE+.3,0,-90,{spin:40,sc:1.8});BOP(sc+' .cp',t+TE+.5,t+Sd-.5,{y:-14})}
  if(k===1){FRAG(sc+' .bd',t+TT-.5);IN(sc+' .tape',t+TT+.3,0,-60);IN(sc+' .se',t+TT+.4,-500,200,{spin:-18,sc:1.4});IN(sc+' .ck',t+TT+.8,0,300,{spin:12});
   tl.set(sc+' .gl',{autoAlpha:0},t).set(sc+' .up path',{strokeDashoffset:1},t)
    .fromTo(sc+' .lz',{x:560,y:300,autoAlpha:0,rotation:14},{x:0,y:0,autoAlpha:1,rotation:-10,duration:.4,ease:ST4},t+TT+BT*2)
    .to(sc+' .lz',{x:-210,y:60,duration:BT,ease:'steps(4)',yoyo:true,repeat:Math.max(1,Math.round((T1+1.4-TT-BT*3)/BT/2)*2-1)},t+TT+BT*3)
    .to(sc+' .lz',{x:-120,y:120,rotation:-60,scale:0,duration:.3,ease:ST4},t+T2-.4);
-  DRAW(sc+' .up',t+T2,.9);tl.fromTo(sc+' .gl',{scale:0,autoAlpha:1,rotation:-30},{scale:1,rotation:6,duration:.3,ease:ST4},t+T1+.3).to(sc+' .bd',{scale:1.04,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+TE+.1);
+  DRAW(sc+' .up',t+T2,.9);tl.fromTo(sc+' .gl',{scale:0,autoAlpha:1,rotation:-30},{autoAlpha:1,scale:1,rotation:6,duration:.3,ease:ST4},t+T1+.3).to(sc+' .bd',{scale:1.04,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+TE+.1);
   IN(sc+' .star',t+TE+.3,0,-90,{st:.15,spin:40,sc:1.8});BOP(sc+' .gl',t+TE+.4,t+Sd-.5,{y:-18,r:6})}
- if(k===2){FRAG(sc+' .cp',t+TT-.3);WRITE(sc,'w1',t+T1-.1,t+T2+.9);tl.set(sc+' .lk',{autoAlpha:0},t)
-   .fromTo(sc+' .lk',{y:-800,autoAlpha:1,rotation:20,scale:1.5},{y:0,rotation:-6,scale:1,duration:.3,ease:ST4},t+T2+.1).to(sc+' .lk',{scale:1.12,duration:.1,yoyo:true,repeat:3,ease:'steps(2)'},t+T2+.45)
+ if(k===2){FRAG(sc+' .cp',t+TT-.3);tl.set(sc+' .sheet,'+sc+' .ct',{autoAlpha:0},t).set(sc+' .ct',{autoAlpha:1},t+TT+.5).fromTo(sc+' .sheet',{y:520,autoAlpha:0,rotation:8},{y:0,autoAlpha:1,rotation:0,duration:.36,ease:ST4},t+TT+.5).to(sc+' .cp',{y:-10,duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t+TT+.86);WRITE(sc,'w1',t+T1-.1,t+T2+.9);tl.set(sc+' .lk',{autoAlpha:0},t)
+   .fromTo(sc+' .lk',{y:-800,autoAlpha:1,rotation:20,scale:1.5},{autoAlpha:1,y:0,rotation:-6,scale:1,duration:.3,ease:ST4},t+T2+.1).to(sc+' .lk',{scale:1.12,duration:.1,yoyo:true,repeat:3,ease:'steps(2)'},t+T2+.45)
    .to(sc+' .chk',{scale:1,duration:.2,ease:ST3},t+TE+.1).fromTo(sc+' .chk',{rotation:-40},{rotation:-8,duration:.2,ease:ST3},t+TE+.1);IN(sc+' .star',t+TE+.3,0,-90,{spin:40,sc:1.8});BOP(sc+' .lk',t+TE+.5,t+Sd-.5,{y:-14})}
  NEXT(k)});
-IN('#end .eb',E+.3,700,0,{spin:-8});tl.fromTo('#end .hero',{x:700,autoAlpha:0},{x:0,autoAlpha:1,duration:.34,ease:ST4},E+D.end.m+.2).to('#end .hero',{x:-30,rotation:'-=4',duration:.14,yoyo:true,repeat:3,ease:'steps(2)'},E+D.end.m+.7);ENDAN();
+IN('#end .eb',E+.3,700,0,{spin:-8});IN('#end .hero',E+D.end.a+.1,0,700,{spin:10,sc:1.2});WRITE('#end','sg',E+D.end.m+.15,E+D.end.m+D.end.z+.2);tl.to('#end .hero',{scale:1.05,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},E+D.end.m+D.end.z+.3);ENDAN();
 
 // 소리: 처음부터 소리와 함께 튼다. 브라우저가 막으면 화면은 그대로 가고, 처음 누르거나 키를 치는 순간 그 자리부터 소리가 붙는다
 trk.addEventListener('error',()=>{try{const u=trk.getAttribute('src');if(u&&u.startsWith('data:')){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);trk.src=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))}}catch(e){}},{once:true});
