@@ -1,0 +1,14 @@
+「정보를 움직이다」 페이지에 영상을 더 올리는 법
+
+1. 영상 html 파일을 videos 폴더에 넣습니다. (예: videos/el-steps.html)
+2. 미리보기 그림을 thumbs 폴더에 넣습니다. (가로 800px쯤의 jpg)
+3. contents.js를 메모장으로 열어, 해당 줄의 status를 "soon"에서 "live"로 바꾸고
+   src, thumb, len, note를 적습니다. 새 주제라면 TOPICS에 한 줄, CONTENTS에 한 줄을 더합니다.
+4. 폴더 전체를 Vercel에 다시 올립니다.
+
+폴더 짜임
+  index.html     첫 화면
+  contents.js    영상 목록 (여기만 고치면 됩니다)
+  videos/        영상 파일
+  thumbs/        미리보기 그림
+  logo.png, pen.png

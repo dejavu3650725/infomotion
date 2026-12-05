@@ -1,0 +1,32 @@
+/* 영상을 더 올리는 법
+   1) 영상 html 파일을 videos 폴더에, 미리보기 그림(가로 800px쯤 jpg)을 thumbs 폴더에 넣는다.
+   2) 아래 CONTENTS에 한 줄을 더한다.
+   level: "el" 초등학교, "mid" 중학교, "high" 고등학교 / topic: 0 학생, 1 학부모, 2 교사 (TOPICS의 순서) */
+/* 목소리가 든 판을 쓰려면 아래 VOICE를 true로 바꾼다 (videos-voice 폴더를 함께 올려야 한다).
+   클로바더빙 무료 요금제로 만든 목소리는 게시할 수 있는 곳에 제한이 있으니 먼저 확인한다. */
+window.VOICE=true;
+window.TOPICS=[
+ {n:"학생",t:"여섯 가지 약속",s:"학생 핵심 가이드",form:"주인공 여정",use:"수업 전에 함께 봅니다"},
+ {n:"학부모",t:"함께 만드는 디지털 습관",s:"가정의 전·중·후 다짐",form:"세 칸 절차",use:"가정통신문 링크로 보냅니다"},
+ {n:"교사",t:"도입 전 성찰 질문",s:"수업에 들이기 전 네 가지 질문",form:"점검표가 채워지는 카드",use:"교직원 회의에서 함께 봅니다"}];
+window.LEVELS={el:"초등학교",mid:"중학교",high:"고등학교"};
+window.CONTENTS=[
+ {level:"el",  topic:0,status:"live",src:"videos/el-core.html",  thumb:"thumbs/el-core.jpg",  pages:"62~63쪽",len:"1분 3초"},
+ {level:"mid", topic:0,status:"live",src:"videos/mid-core.html", thumb:"thumbs/mid-core.jpg", pages:"66쪽",len:"1분 3초"},
+ {level:"high",topic:0,status:"live",src:"videos/high-core.html",thumb:"thumbs/high-core.jpg",pages:"69쪽",len:"1분 3초"},
+ {level:"el",  topic:1,status:"live",src:"videos/el-parent.html",  thumb:"thumbs/el-parent.jpg",  pages:"44~45쪽",len:"39초"},
+ {level:"mid", topic:1,status:"live",src:"videos/mid-parent.html", thumb:"thumbs/mid-parent.jpg", pages:"51~52쪽",len:"39초"},
+ {level:"high",topic:1,status:"live",src:"videos/high-parent.html",thumb:"thumbs/high-parent.jpg",pages:"59~60쪽",len:"39초"},
+ {level:"el",  topic:2,status:"live",src:"videos/el-teacher.html",  thumb:"thumbs/el-teacher.jpg",  pages:"35쪽",len:"59초"},
+ {level:"mid", topic:2,status:"live",src:"videos/mid-teacher.html", thumb:"thumbs/mid-teacher.jpg", pages:"35쪽",len:"1분 7초"},
+ {level:"high",topic:2,status:"live",src:"videos/high-teacher.html",thumb:"thumbs/high-teacher.jpg",pages:"36쪽",len:"1분 7초"}];
+/* 학생 핵심 가이드 여섯 문장 (원문 그대로) */
+window.GUIDE={cats:["활용 목적","주도적 학습","비판적 검증","사고의 확장","안전과 관계","투명성·윤리"],
+ el:["생성형 AI를 쓰기 전, ‘왜’ 쓰는지 말할 수 있어야 해요.","생성형 AI에게 물어보기 전, 내 생각을 먼저 말해요.","생성형 AI가 틀릴 수 있다는 점을 알아요.","생성형 AI와 함께 상상하며 내 생각을 더 크게 키워요.","나의 정보와 비밀을 말하지 않아요.","생성형 AI의 도움을 받았다면 숨기지 않고 정직하게 이야기해요."],
+ mid:["생성형 AI의 활용 이유와 범위를 스스로 설명할 수 있어야 해요.","생성형 AI를 사용하기 전, 내가 아는 것을 정리하고 질문을 설계해요.","생성형 AI의 답변 속 오류나 편향된 시각을 직접 찾아보고 비교해요.","단순한 질문을 넘어 좋은 질문을 설계하며 생각의 범위를 넓혀요.","개인정보를 스스로 지키고, 생성형 AI와 정서적 거리를 유지해요.","생성형 AI를 활용한 부분과 내 생각을 명확하게 구분해서 밝혀요."],
+ high:["생성형 AI 활용의 목적과 범위를 스스로 설정하고 책임져요.","내가 먼저 시도하고, 생성형 AI의 결과물에 나만의 통찰을 담아 완성해요.","생성형 AI의 한계를 분석하고, 자료를 찾아 결과물을 비판적으로 검증해요.","생성형 AI를 보조 도구로 삼아 사고의 범위와 깊이를 확장해요.","데이터 보안과 정서적 자립을 통해 디지털 시민성을 완성해요.","생성형 AI 활용 사실을 투명하게 공개하며 학술적 정직성을 실천해요."],
+ pages:{el:"63쪽",mid:"66쪽",high:"69쪽"}};
+
+/* 가이드라인이 아닌 자료로 만든 예시. 같은 틀에 내용만 바꾼 것 */
+window.EXTRA=[
+ {kind:"수업 자료",title:"조선 브이로그 만들기",sub:"캔바로 따라 하는 열두 걸음",who:"학생용",use:"실습 전에 함께 봅니다",form:"절차 따라가기",same:"화면 목업 · 카드 넘김",src:"videos/x-canva.html",thumb:"thumbs/x-canva.jpg",len:"1분 28초"}];
