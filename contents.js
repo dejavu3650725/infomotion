@@ -20,8 +20,8 @@ window.CONTENTS=[
  {level:"el",  topic:2,status:"live",src:"videos/el-teacher.html",  thumb:"thumbs/el-teacher.jpg",  pages:"35쪽",len:"59초"},
  {level:"mid", topic:2,status:"live",src:"videos/mid-teacher.html", thumb:"thumbs/mid-teacher.jpg", pages:"35쪽",len:"1분 7초"},
  {level:"high",topic:2,status:"live",src:"videos/high-teacher.html",thumb:"thumbs/high-teacher.jpg",pages:"36쪽",len:"1분 7초"}];
-/* B 묶음: 사진 콜라주. 영상 html은 collage 폴더에, 그림은 thumbs와 previews에 c- 를 붙여 넣는다 */
-window.COLLAGE={note:{el:"스크랩북: 오려 붙이기",mid:"포스터 콜라주",high:"흑백 콜라주"},
+/* B 파트: 사진 콜라주 모션 그래픽. 영상 html은 collage 폴더에, 그림은 thumbs와 previews에 c- 를 붙여 넣는다 */
+window.COLLAGE={note:{el:"스크랩북 콜라주",mid:"포스터 콜라주",high:"흑백 콜라주"},
  topics:[{n:"학생",t:"상황에 따라 이렇게 실천해요",use:"수업 전에 함께 봅니다"},{n:"학부모",t:"가정에서 이렇게",use:"가정통신문 링크로 보냅니다"},{n:"교사",t:"준비하기 · 지도하기 · 기록하기",use:"교직원 회의에서 함께 봅니다"}],
  items:[
  {level:"el",topic:0,src:"collage/el-student.html",thumb:"thumbs/c-el-student.jpg",pages:"64~65쪽",len:"48초",form:"스크랩북"},
@@ -42,4 +42,5 @@ window.GUIDE={cats:["활용 목적","주도적 학습","비판적 검증","사�
 
 /* 가이드라인이 아닌 자료로 만든 예시. 같은 틀에 내용만 바꾼 것 */
 window.EXTRA=[
- {kind:"수업 자료",title:"조선 브이로그 만들기",sub:"캔바로 따라 하는 열두 걸음",who:"학생용",use:"실습 전에 함께 봅니다",form:"절차 따라가기",same:"화면 목업 · 카드 넘김",src:"videos/x-canva.html",thumb:"thumbs/x-canva.jpg",len:"1분 28초"}];
+ {kind:"A 그림 · 사회 수업 자료",title:"조선 브이로그 만들기",sub:"캔바로 따라 하는 열두 걸음",who:"학생용 (5학년 사회)",use:"실습 전에 함께 봅니다",form:"절차 따라가기",same:"화면 목업 · 카드 넘김",src:"videos/x-canva.html",thumb:"thumbs/x-canva.jpg",len:"1분 28초"},
+ {kind:"B 사진 · 미술 수업 자료",title:"데페이즈망",sub:"초현실주의, 평범한 소재를 낯설게하기",who:"학생용 (5학년 미술)",use:"감상 수업을 열 때 함께 봅니다",form:"꿈 콜라주: 뜻, 화가, 대표작, 기법 넷",same:"실물 사진 · 낯선 자리에 붙이기",src:"collage/x-surreal.html",thumb:"thumbs/x-surreal.jpg",len:"58초"}];
