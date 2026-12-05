@@ -123,6 +123,10 @@ section.sec{padding:clamp(72px,11vh,130px) var(--pad) 0}
 .card:hover .tt b{background-size:100% 1px}
 .card small{display:block;margin-top:4px;font-size:13.5px;color:var(--mute);line-height:1.55}
 .card .who{display:none}
+.seth{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-top:64px;padding:20px 0 2px;border-top:2px solid var(--ink)}.seth.first{margin-top:26px}
+.seth em{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--paper);background:var(--ink);padding:5px 9px 4px;border-radius:2px}.seth b{font-size:clamp(22px,2.3vw,32px);font-weight:800;letter-spacing:-.04em}.seth span{font-size:14px;color:var(--mute)}.seth u{text-decoration:none;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--acc);padding:4px 9px 3px;border-radius:2px;margin-left:auto}
+.soon{aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:3px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13.5px;line-height:1.5}.soon b{display:block;color:var(--ink);font-size:15px;font-weight:700}
+.band.empty{padding:16px 0 18px}.band.empty .soon{aspect-ratio:auto;min-height:78px}.band.empty .bl b{font-size:clamp(20px,2vw,28px)}.band.empty .bl i{margin-bottom:10px}
 
 /* 다른 자료 */
 .xg{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding-top:30px}
@@ -222,12 +226,13 @@ dialog::backdrop{background:rgba(14,14,16,.94)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.intro{display:none}.ln>span,.mv,.fd,.rv,.step p,.intro .q span{opacity:1;transform:none}.reel .fr img.on{clip-path:inset(0)}}
 header b.wm{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px}header b.wm span{font-weight:600;font-size:13px;letter-spacing:0;opacity:.6}header img{border-radius:22%;width:26px;height:26px}body.top header img{filter:none}
+#xg{row-gap:clamp(40px,6vh,72px)}
 </style></head><body class="top zero">
 <div class="intro" aria-hidden="true"><span class="cap num">안내문 1 / 1</span><div class="txt" id="itxt"></div><div class="q"><span>끝까지 읽으셨나요?</span></div></div>
 <header><img src="mark.svg" alt=""><b class="wm">Infomotion<span>상영관</span></b><nav><a href="#videos">영상</a><a href="#more">다른 자료</a><a href="#grow">문장</a><a href="#how">방법</a><a class="hcta" href="#videos"><i></i>영상 보기</a></nav></header>
 <main>
 <section class="hero" id="top">
- <div class="meta fd num" style="--d:2.35s"><span>가이드라인 v1.0의 문장, 원문 그대로</span><span>초등학교 · 중학교 · 고등학교</span><span>모션 그래픽 9편</span></div>
+ <div class="meta fd num" style="--d:2.35s"><span>가이드라인 v1.0의 문장, 원문 그대로</span><span>초등학교 · 중학교 · 고등학교</span><span>모션 그래픽 9편 · 사진 콜라주 3편</span></div>
  <h1 aria-label="정보를 살아 움직이게 하다, AI 모션 그래픽 디자인"><span class="ln" aria-hidden="true"><span style="--d:1.75s">정보를</span></span><span class="ln" aria-hidden="true"><span class="mv" id="mv" style="--d:1.9s">살아 움직이게</span><span class="hd" style="--d:2.02s"> 하다,</span></span></h1>
  <div class="hrow">
   <p class="tag fd" style="--d:2.45s">읽히지 않는 안내문을,<br>한눈에 이해되는 영상과 웹앱으로.</p>
@@ -237,7 +242,7 @@ header b.wm{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;al
 </section>
 
 <section class="sec" id="videos">
- <div class="sh rv"><span class="no num">01</span><h2>학교급별,<br>대상별 영상</h2><p>가로줄은 학교급, 세로줄은 대상과 쓰는 자리입니다. 받는 사람에 따라 영상의 유형도 다릅니다. 학생용은 주인공이 이끄는 여정, 학부모용은 세 칸으로 보는 절차, 교사용은 점검표의 줄이 카드로 커졌다가 점검 표시가 되어 돌아갑니다.</p></div>
+ <div class="sh rv"><span class="no num">01</span><h2>학교급별,<br>대상별 영상</h2><p>가로줄은 학교급, 세로줄은 대상과 쓰는 자리입니다. 받는 사람에 따라 영상의 유형도 다릅니다. 학생용은 주인공이 이끄는 여정, 학부모용은 세 칸으로 보는 절차, 교사용은 점검표의 줄이 카드로 커졌다가 점검 표시가 되어 돌아갑니다. 아래 B 묶음은 같은 가이드라인의 다른 쪽을 사진 콜라주로 만든 것입니다. 생성형 AI로 만든 실물 사진을 오려 붙였고, 편마다 콜라주 유형이 다릅니다.</p></div>
  <div class="vhint"><span><i></i>모두 재생되는 영상입니다</span><em>그림을 누르면 큰 화면에서 소리와 함께 나옵니다. 마우스를 올리면 한 대목을 미리 봅니다.</em></div>
  <div class="seg" id="seg"></div>
  <div id="grid"><div class="mxh" id="mxh"></div></div>
@@ -280,8 +285,9 @@ header b.wm{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;al
 const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const LV=Object.keys(LEVELS),LIVE=CONTENTS.filter(c=>c.status==="live"),pad=n=>String(n).padStart(2,"0");
 const ORDER=[];LV.forEach(l=>TOPICS.forEach((t,ti)=>{const c=LIVE.find(x=>x.level===l&&x.topic===ti);if(c)ORDER.push(c)}));
+const CG=window.COLLAGE||{topics:[],items:[]},ORDER2=[];LV.forEach(l=>CG.topics.forEach((t,ti)=>{const c=CG.items.find(x=>x.level===l&&x.topic===ti);if(c)ORDER2.push(c)}));const REEL=ORDER.concat(ORDER2),TP=c=>(ORDER2.includes(c)?CG.topics:TOPICS)[c.topic];
 const grid=$("#grid"),dlg=$("#dlg"),fr=$("#fr");
-const ALL=ORDER.map(c=>({c,id:c.src.split("/").pop().replace(".html",""),title:LEVELS[c.level]+" "+TOPICS[c.topic].n+"용 · "+TOPICS[c.topic].t,sub:"원문 "+c.pages,src:c.src})).concat((window.EXTRA||[]).map(e=>({c:e,id:e.src.split("/").pop().replace(".html",""),title:e.kind+" · "+e.title,sub:e.sub,src:e.src})));let cur=-1;
+const ALL=ORDER.map(c=>({c,id:c.src.split("/").pop().replace(".html",""),title:LEVELS[c.level]+" "+TOPICS[c.topic].n+"용 · "+TOPICS[c.topic].t,sub:"원문 "+c.pages,src:c.src})).concat(ORDER2.map(c=>({c,id:c.src.split("/").pop().replace(".html","")+"-collage",title:LEVELS[c.level]+" "+CG.topics[c.topic].n+"용 · "+CG.topics[c.topic].t,sub:"사진 콜라주("+c.form+") · 원문 "+c.pages,src:c.src}))).concat((window.EXTRA||[]).map(e=>({c:e,id:e.src.split("/").pop().replace(".html",""),title:e.kind+" · "+e.title,sub:e.sub,src:e.src})));let cur=-1;
 function play(k){cur=(k+ALL.length)%ALL.length;const a=ALL[cur];$("#pn").textContent=pad(cur+1)+" / "+pad(ALL.length);$("#pt").textContent=a.title;$("#ps").textContent=a.sub+" · 소리는 영상 오른쪽 위 기호 · ←→ 5초 · 스페이스 멈춤 · F 전체 화면";fr.src=window.VOICE?a.src.replace("videos/","videos-voice/"):a.src;if(!dlg.open)dlg.showModal();$("#pnext").focus({preventScroll:true});try{history.replaceState(null,"","#v="+a.id)}catch(e){}}
 function open(c){play(ALL.findIndex(a=>a.c===c))}
 function close(){if(isBig()){full(false)}fr.src="about:blank";dlg.close();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
@@ -319,12 +325,13 @@ const mv=$("#mv"),fit=()=>mv.style.setProperty("--sw",Math.round(mv.offsetHeight
 // 대표 영상: 실제 영상의 한 대목이 움직이며 차례로 넘어간다
 const mmss=s=>{const m=/(?:(\d+)분)?\s*(?:(\d+)초)?/.exec(s)||[];return (+(m[1]||0))+":"+String(+(m[2]||0)).padStart(2,"0")},pv=c=>c.thumb.replace("thumbs/","previews/").replace(".jpg",".webp");
 const rbg=$("#rbg"),rmv=$("#rmv");let ri=-1;
-function show(k){ri=(k+ORDER.length)%ORDER.length;const c=ORDER[ri],t=TOPICS[c.topic];rmv.classList.remove("on");rbg.src=c.thumb;const im=new Image();im.onload=()=>{if(ORDER[ri]===c){rmv.src=im.src;rmv.classList.add("on")}};im.src=pv(c);
- $("#rno").textContent=pad(ri+1)+" / "+pad(ORDER.length);$("#rtt").textContent=LEVELS[c.level]+" · "+t.n+"용";$("#rtm").textContent="0:00 / "+mmss(c.len);
+function show(k){ri=(k+REEL.length)%REEL.length;const c=REEL[ri],t=TP(c);rmv.classList.remove("on");rbg.src=c.thumb;const im=new Image();im.onload=()=>{if(REEL[ri]===c){rmv.src=im.src;rmv.classList.add("on")}};im.src=pv(c);
+ $("#rno").textContent=pad(ri+1)+" / "+pad(REEL.length);$("#rtt").textContent=LEVELS[c.level]+" · "+t.n+"용";$("#rtm").textContent="0:00 / "+mmss(c.len);
  const b=$("#rbar");b.classList.remove("go");void b.offsetWidth;b.classList.add("go")}
-show(0);setInterval(()=>{if(!dlg.open)show(ri+1)},5200);$("#reel").onclick=()=>open(ORDER[ri]);
+show(0);setInterval(()=>{if(!dlg.open)show(ri+1)},5200);$("#reel").onclick=()=>open(REEL[ri]);
 
 // 영상 표
+grid.insertBefore(el("div","seth first rv","<em>A</em><b>그림으로 움직이는 편</b><span>마스코트와 그림 · 아홉 편</span>"),$("#mxh"));
 $("#mxh").innerHTML="<span></span>"+TOPICS.map(t=>"<div><b>"+t.n+"용</b>"+t.use+"</div>").join("");
 const NOTE={el:"연필이 이끄는 밝은 원색",mid:"돋보기와 민트·청록",high:"만년필과 남색·겨자"};
 LV.forEach(l=>{const band=el("div","band rv "+l,'<div class="bl"><i></i><b>'+LEVELS[l]+'</b><small>'+NOTE[l]+'</small><img src="mas-'+l+'.png" alt=""></div>');band.dataset.level=l;
@@ -332,6 +339,14 @@ LV.forEach(l=>{const band=el("div","band rv "+l,'<div class="bl"><i></i><b>'+LEV
   const b=el("button","card",'<div class="th" data-pv="'+pv(c)+'"><img loading="lazy" alt="" src="'+c.thumb+'"><img class="mv" alt=""><span class="pbadge"><i></i>'+mmss(c.len)+'</span><span class="pb"></span></div><div class="tt"><em class="num">'+pad(ORDER.indexOf(c)+1)+'</em><b>'+t.t+'</b></div><small><span class="who">'+t.n+'용 · '+t.use+' · </span>'+t.form+' · 원문 '+c.pages+' · '+c.len+'</small>');
   b.type="button";b.setAttribute("aria-label",LEVELS[l]+" "+t.n+"용 "+t.t+" 재생");b.onclick=()=>open(c);band.appendChild(b)});
  grid.appendChild(band)});
+// B 묶음: 사진 콜라주. 아직 없는 칸은 자리만 보여 준다
+if(CG.items.length){grid.appendChild(el("div","seth rv","<em>B</em><b>사진을 오려 붙인 편</b><span>생성형 AI로 만든 실물 사진 콜라주 · "+CG.items.length+"편, 학교급별로 이어서 올립니다</span><u>새로 올림</u>"));
+ grid.appendChild(el("div","mxh","<span></span>"+CG.topics.map(t=>"<div><b>"+t.n+"용</b>"+t.use+"</div>").join("")));
+ LV.forEach(l=>{const has=CG.items.some(x=>x.level===l),band=el("div","band rv "+l,'<div class="bl"><i></i><b>'+LEVELS[l]+'</b><small>'+(has?CG.note[l]:"만드는 중")+'</small></div>');band.dataset.level=l;if(!has)band.classList.add("empty");
+  CG.topics.forEach((t,ti)=>{const c=CG.items.find(x=>x.level===l&&x.topic===ti);if(!c){band.appendChild(el("div","soon","<div><b>"+t.n+"용</b>만드는 중</div>"));return}
+   const b=el("button","card",'<div class="th" data-pv="'+pv(c)+'"><img loading="lazy" alt="" src="'+c.thumb+'"><img class="mv" alt=""><span class="pbadge"><i></i>'+mmss(c.len)+'</span><span class="pb"></span></div><div class="tt"><em class="num">'+pad(ORDER.length+ORDER2.indexOf(c)+1)+'</em><b>'+t.t+'</b></div><small><span class="who">'+t.n+'용 · '+t.use+' · </span>'+c.form+' · 원문 '+c.pages+' · '+c.len+'</small>');
+   b.type="button";b.setAttribute("aria-label",LEVELS[l]+" "+t.n+"용 "+t.t+" 사진 콜라주 재생");b.onclick=()=>open(c);band.appendChild(b)});
+  grid.appendChild(band)})}
 [["all","전체"]].concat(LV.map(l=>[l,LEVELS[l]])).forEach(([k,n],i)=>{const b=el("button","",n);b.type="button";b.setAttribute("aria-pressed",i===0);b.onclick=()=>{document.querySelectorAll("#seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".band").forEach(c=>{c.hidden=k!=="all"&&c.dataset.level!==k;c.classList.add("in")})};$("#seg").appendChild(b)});
 
 // 다른 자료로 만든 예시
