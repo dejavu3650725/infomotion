@@ -29,7 +29,10 @@ window.COLLAGE={note:{el:"스크랩북: 오려 붙이기",mid:"포스터 콜라�
  {level:"el",topic:2,src:"collage/el-teacher.html",thumb:"thumbs/c-el-teacher.jpg",pages:"42~43쪽",len:"44초",form:"스크랩북"},
  {level:"mid",topic:0,src:"collage/mid-student.html",thumb:"thumbs/c-mid-student.jpg",pages:"67~68쪽",len:"54초",form:"포스터 콜라주"},
  {level:"mid",topic:1,src:"collage/mid-parent.html", thumb:"thumbs/c-mid-parent.jpg", pages:"78쪽",len:"48초",form:"포스터 콜라주"},
- {level:"mid",topic:2,src:"collage/mid-teacher.html",thumb:"thumbs/c-mid-teacher.jpg",pages:"49~50쪽",len:"48초",form:"포스터 콜라주"}]};
+ {level:"mid",topic:2,src:"collage/mid-teacher.html",thumb:"thumbs/c-mid-teacher.jpg",pages:"49~50쪽",len:"48초",form:"포스터 콜라주"},
+ {level:"high",topic:0,src:"collage/high-student.html",thumb:"thumbs/c-high-student.jpg",pages:"70~71쪽",len:"56초",form:"흑백 콜라주"},
+ {level:"high",topic:1,src:"collage/high-parent.html", thumb:"thumbs/c-high-parent.jpg", pages:"79쪽",len:"53초",form:"흑백 콜라주"},
+ {level:"high",topic:2,src:"collage/high-teacher.html",thumb:"thumbs/c-high-teacher.jpg",pages:"56~58쪽",len:"52초",form:"흑백 콜라주"}]};
 /* 학생 핵심 가이드 여섯 문장 (원문 그대로) */
 window.GUIDE={cats:["활용 목적","주도적 학습","비판적 검증","사고의 확장","안전과 관계","투명성·윤리"],
  el:["생성형 AI를 쓰기 전, ‘왜’ 쓰는지 말할 수 있어야 해요.","생성형 AI에게 물어보기 전, 내 생각을 먼저 말해요.","생성형 AI가 틀릴 수 있다는 점을 알아요.","생성형 AI와 함께 상상하며 내 생각을 더 크게 키워요.","나의 정보와 비밀을 말하지 않아요.","생성형 AI의 도움을 받았다면 숨기지 않고 정직하게 이야기해요."],
