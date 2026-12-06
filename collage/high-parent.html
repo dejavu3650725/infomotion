@@ -248,10 +248,11 @@ $('#sin').innerHTML=SHEET(960,170,860,760,-2,21,'c',1480,180,330,300,7)+pc('i0',
 const A=[
  SHEET(960,170,860,760,-2,31,'c',1470,200,340,300,6)+pc('p1','micro',1050,220,380,-4,'','b')+pc('p2','hbooks',1360,560,470,5)+DEV('','xlaptop',1420,220,400,6)+el('wsc c1',1010,820,-4,'탐구 및 분석')+SPK(900,160,100,'',8)+BOLT(1700,520,110,10),
  SHEET(960,170,860,760,2,41,'g',980,640,320,280,-6)+pc('p1','scale',1090,220,640,0,'','b')+DEV('','xtab',960,660,380,-6)+el('wsc c1',1420,800,4,'평가 상황')+SPK(1740,180,110,OFFW,0)+SPK(960,200,90,'',0),
- SHEET(960,170,860,760,-2,51,'c',1500,200,320,300,8)+pc('p1','hbooks',1000,280,560,-4,'','b')+pc('p2','news',1200,620,640,4)+DEV('','xphone',1580,180,200,8)+el('wsc c1',1380,540,-4,'교차 검증')+SPK(920,170,100,'',10)+BOLT(1690,840,100,10),
+ SHEET(985,-70,835,1220,-2,51,'c',1500,200,320,300,8)+pc('p1','hbooks',1000,280,560,-4,'','b')+pc('p2','news',1200,620,640,4)+DEV('','xphone',1580,180,200,8)+el('wsc c1',1380,540,-4,'교차 검증')+SPK(920,170,100,'',10)+BOLT(1690,840,100,10),
  SHEET(960,170,860,760,2,61,'g',1500,640,320,280,-6)+pc('p1','news',990,560,680,-3)+pc('p2','lamp',1240,190,560,3,'','b')+DEV('','xlaptop',1480,640,360,6)+el('wsc c1',1010,850,-3,'다양한 시각을 비교')+SPK(900,170,100,OFFW,0)+SPK(1780,480,80,'',0),
  SHEET(960,170,860,760,-2,71,'c',1480,640,340,280,6)+pc('p1','camera',1000,300,540,-4,'','b')+pc('p2','phones',1430,220,400,8)+DEV('','xphone',1570,590,190,8)+el('wsc c1',1010,730,-4,'저작권')+el('wsc c2',1260,880,5,'타인의 권리')+SPK(900,160,100,'',8)+BOLT(1720,880,100,-10)];
-D.steps.forEach((s,k)=>{$('#s'+k).innerHTML=A[k]+HEAD(s.no,'가정에서 이렇게')+LNS(s.lines,290)});
+const AXH=[0, -860, 0, -860, 0],TXH=[0, 900, 0, 900, 0];   // 구도: 사진 판이 장면마다 오른쪽·왼쪽으로 자리를 바꾸고, 한 장면은 위아래로 넘치는 세로 판
+D.steps.forEach((s,k)=>{$('#s'+k).innerHTML='<div class="art" style="left:'+AXH[k]+'px;top:0">'+A[k]+'</div><div class="tx" style="left:'+TXH[k]+'px;top:0">'+HEAD(s.no,'가정에서 이렇게')+LNS(s.lines,290)+'</div>'});
 $('#end').innerHTML=SHEET(1010,150,800,760,2,81,'c',1500,180,320,300,7)+pc('i0','lamp',1080,230,480,-4)+pc('i1','tea',1240,620,680,0,'','b')+SPK(980,640,110,'',8)+SPK(1720,480,100,OFFW,0)+HEAD('가정에서 기억할 한 문장','')+LNS(D.closeL,280)+TAGC;
 
 $('#cr').textContent=D.credit;$('#cn1').style.clipPath=TORN(15,2.4);$('#cn2').style.clipPath=TORN(17,3);gsap.set('#cn1',{rotation:-9});gsap.set('#cn2',{rotation:-2.5});$('#wpa').style.clipPath=TORN(91,1.2);$('#wpa').style.backgroundColor=INK;$('#wpb').style.clipPath=TORN(93,6);$('#wpb').style.backgroundColor=BL;$('#wpw').style.clipPath=TORN(95,9);$('#wpw').style.backgroundColor=WH;

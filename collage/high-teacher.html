@@ -248,8 +248,9 @@ $('#sin').innerHTML=SHEET(960,170,860,760,-2,21,'g',1480,180,330,300,7)+pc('i0',
 const A=[
  SHEET(960,170,860,760,-2,31,'g',1470,200,340,300,6)+pc('p1','blueprint',990,290,680,-4,'','b')+pc('p2','tools',1220,620,600,4)+DEV('','xtab',1450,210,380,6)+el('wsc c1',1010,700,-4,'평가 기준')+el('wsc c2',1340,900,3,'대체 활동과 지원 방안','font-size:38px')+SPK(900,160,100,'',8)+BOLT(1700,480,110,10),
  SHEET(960,170,860,760,2,41,'c',980,640,320,280,-6)+pc('p1','edit',1150,240,800,0,'','b')+pc('p2','stopwatch',1010,430,310,-8)+DEV('','xlaptop',1340,610,440,4)+el('wsc c1',1400,560,4,'검증·반박·보완')+el('wsc c2',1010,880,-3,'필수 절차')+SPK(1740,780,110,OFFW,0)+SPK(960,200,90,'',0),
- SHEET(960,170,860,760,-2,51,'g',1500,200,320,300,8)+pc('p1','folder',990,250,600,-4,'','b')+pc('p2','lockbox',1300,520,540,3)+pc('p3','shredder',1040,600,270,-5)+DEV('','xlaptop',1500,190,340,8)+el('wsc c1',1380,880,4,'보호 원칙')+el('wsc c2',1280,220,-4,'사고 과정')+SPK(920,900,100,'',10)];
-D.steps.forEach((s,k)=>{$('#s'+k).innerHTML=A[k]+HEAD(s.no,s.tg)+LNS(s.lines)});
+ SHEET(985,-70,835,1220,-2,51,'g',1500,200,320,300,8)+pc('p1','folder',990,250,600,-4,'','b')+pc('p2','lockbox',1300,520,540,3)+pc('p3','shredder',1040,600,270,-5)+DEV('','xlaptop',1500,190,340,8)+el('wsc c1',1380,880,4,'보호 원칙')+el('wsc c2',1280,220,-4,'사고 과정')+SPK(920,900,100,'',10)];
+const AXH=[0, -860, 0],TXH=[0, 900, 0];   // 구도: 사진 판이 장면마다 오른쪽·왼쪽으로 자리를 바꾸고, 한 장면은 위아래로 넘치는 세로 판
+D.steps.forEach((s,k)=>{$('#s'+k).innerHTML='<div class="art" style="left:'+AXH[k]+'px;top:0">'+A[k]+'</div><div class="tx" style="left:'+TXH[k]+'px;top:0">'+HEAD(s.no,s.tg)+LNS(s.lines)+'</div>'});
 $('#end').innerHTML=SHEET(1010,150,800,760,2,81,'g',1500,180,320,300,7)+pc('i0','diary',1120,300,500,-5,'','b')+pc('i1','tools',1320,640,520,5)+SPK(980,200,110,'',8)+SPK(1720,480,100,OFFW,0)+HEAD('수업마다 기억할 한 문장','')+LNS(D.closeL,280)+TAGC;
 
 $('#cr').textContent=D.credit;$('#cn1').style.clipPath=TORN(15,2.4);$('#cn2').style.clipPath=TORN(17,3);gsap.set('#cn1',{rotation:-9});gsap.set('#cn2',{rotation:-2.5});$('#wpa').style.clipPath=TORN(91,1.2);$('#wpa').style.backgroundColor=INK;$('#wpb').style.clipPath=TORN(93,6);$('#wpb').style.backgroundColor=BL;$('#wpw').style.clipPath=TORN(95,9);$('#wpw').style.backgroundColor=WH;

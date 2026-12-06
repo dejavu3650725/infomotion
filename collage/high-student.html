@@ -251,10 +251,11 @@ const A=[
  // 과제 수행: 프롬프트 기록을 과제와 함께 제출(묶은 과제, 봉투)
  SHEET(960,170,860,760,2,41,'g',980,620,320,300,-6)+pc('p1','report',1030,230,600,4,'','b')+pc('p2','envelope',1260,560,560,-6)+DEV('','xtab',975,650,400,-6)+el('wsc c1',1040,560,-3,'프롬프트 기록')+el('wsc c2',1500,860,4,'함께 제출')+SPK(1740,180,110,OFFW,0)+tape(1250,210,150,6),
  // 평가 및 시험: 투명하게 밝히고, 주인이 '나'임을 증명(도장)
- SHEET(960,170,860,760,-2,51,'c',1500,200,320,300,8)+pc('p1','report',1000,300,640,-4)+pc('p2','stamp',1310,580,540,3,'','b')+DEV('','xphone',1570,190,210,8)+el('stk s1',1330,330,-8,'나')+el('wsc c1',1010,720,-4,'투명하게')+SPK(920,170,100,'',10)+BOLT(1690,470,110,10),
+ SHEET(985,-70,835,1220,-2,51,'c',1500,200,320,300,8)+pc('p1','report',1000,300,640,-4)+pc('p2','stamp',1310,580,540,3,'','b')+DEV('','xphone',1570,190,210,8)+el('stk s1',1330,330,-8,'나')+el('wsc c1',1010,720,-4,'투명하게')+SPK(920,170,100,'',10)+BOLT(1690,470,110,10),
  // 학교 밖: 보안 설정(노트북, 열쇠), 윤리적 기준(나침반)
  SHEET(960,170,860,760,2,61,'g',1480,600,340,320,-6)+pc('p1','xlaptop',990,300,600,-4,SCRI('xlaptop'),'b')+pc('p2','keys',1490,200,330,10)+pc('p3','compass',1500,560,330,-5)+el('wsc c1',1010,770,-3,'보안 설정')+el('wsc c2',1420,880,4,'윤리적 기준')+SPK(900,170,100,OFFW,0)+SPK(1780,480,80,'',0)];
-D.steps.forEach((s,k)=>{$('#s'+k).innerHTML=A[k]+HEAD(s.title,'0'+(k+1))+LNS(s.lines)});
+const AXH=[0, -860, 0, -860],TXH=[0, 900, 0, 900];   // 구도: 사진 판이 장면마다 오른쪽·왼쪽으로 자리를 바꾸고, 한 장면은 위아래로 넘치는 세로 판
+D.steps.forEach((s,k)=>{$('#s'+k).innerHTML='<div class="art" style="left:'+AXH[k]+'px;top:0">'+A[k]+'</div><div class="tx" style="left:'+TXH[k]+'px;top:0">'+HEAD(s.title,'0'+(k+1))+LNS(s.lines)+'</div>'});
 $('#end').innerHTML=SHEET(1010,150,800,760,2,81,'c',1500,590,320,300,7)+pc('i0','compass',1180,300,480,-5,'','b')+SPK(980,200,110,'',8)+SPK(1720,240,100,OFFW,0)+BOLT(1060,650,120,-12)+HEAD('언제나 기억할 한 문장','')+LNS(D.closeL,290)+TAGC;
 
 $('#cr').textContent=D.credit;$('#cn1').style.clipPath=TORN(15,2.4);$('#cn2').style.clipPath=TORN(17,3);gsap.set('#cn1',{rotation:-9});gsap.set('#cn2',{rotation:-2.5});$('#wpa').style.clipPath=TORN(91,1.2);$('#wpa').style.backgroundColor=INK;$('#wpb').style.clipPath=TORN(93,6);$('#wpb').style.backgroundColor=BL;$('#wpw').style.clipPath=TORN(95,9);$('#wpw').style.backgroundColor=WH;
