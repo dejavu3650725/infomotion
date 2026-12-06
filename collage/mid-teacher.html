@@ -431,7 +431,7 @@ const ENDPAN=(hr)=>{const a=E+D.end.a,m=E+D.end.m,z=D.end.z||1.4,n=$$('#end .c2 
  PIN('#end .mini',m+z+.35,0,-260,{st:.14,d:.55,e:BO});
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.5,ease:EO},m+z+1.3).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.5},m+z+1.5).to('#end',{autoAlpha:0,duration:.4},TOT-.45).set({}, {}, TOT)};
 // 전환을 넘어가는 곳마다 다르게
-TRX[-1]=k=>TWORD(k,{col:BL,fg:WHT});TRX[0]=k=>TDIAG(k,{c1:INK,c2:BL});TRX[1]=k=>TCIRC(k,{col:YL,from:[1300,500],to:[400,800]});TRX[2]=k=>TBARS(k,{cols:[INK,BL,KR]});
+TRX[-1]=k=>TBARS(k,{cols:[BL,INK,YL]});TRX[0]=k=>TDIAG(k,{c1:INK,c2:BL});TRX[1]=k=>TCIRC(k,{col:YL,from:[1300,500],to:[400,800]});TRX[2]=k=>TBARS(k,{cols:[INK,BL,KR]});
 OPENPAN();
 {const [s,t,sc,L]=PSC(0),a=L[1][0],b=L[1][1];   // 활용 전 준비하기
  PIN(Q(sc,'dt'),t+s.ts,0,-900,{spin:-160,sc:1.3,d:.7});tl.fromTo(Q(sc,'pt'),{x:700,y:300,rotation:12,autoAlpha:0},{x:0,y:0,rotation:0,autoAlpha:1,duration:.6,ease:EO},t+WAT(s,0,'역할')-.3)

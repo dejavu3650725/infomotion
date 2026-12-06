@@ -437,7 +437,7 @@ const ENDPAN=(hr)=>{const a=E+D.end.a,m=E+D.end.m,z=D.end.z||1.4,n=$$('#end .c2 
  PIN('#end .mini',m+z+.35,0,-260,{st:.14,d:.55,e:BO});
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.5,ease:EO},m+z+1.3).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.5},m+z+1.5).to('#end',{autoAlpha:0,duration:.4},TOT-.45).set({}, {}, TOT)};
 // 전환을 넘어가는 곳마다 다르게
-TRX[-1]=k=>TWORD(k,{col:INK,fg:KR});TRX[0]=k=>TCIRC(k,{col:INK,from:[1300,560],to:[500,300]});TRX[1]=k=>TBARS(k,{cols:[YL,INK,BL]});TRX[2]=k=>TDIAG(k,{c1:BL,c2:INK});TRX[4]=k=>TCIRC(k,{col:BL,from:[960,540],to:[1500,700]});
+TRX[-1]=k=>TDIAG(k,{c1:INK,c2:KR});TRX[0]=k=>TCIRC(k,{col:INK,from:[1300,560],to:[500,300]});TRX[1]=k=>TBARS(k,{cols:[YL,INK,BL]});TRX[2]=k=>TDIAG(k,{c1:BL,c2:INK});TRX[4]=k=>TCIRC(k,{col:BL,from:[960,540],to:[1500,700]});
 OPENPAN();
 {const [s,t,sc,L]=PSC(0),a=L[0][0],b=L[0][1];   // 첫째 대화로 합의
  PIN(Q(sc,'ck'),t+s.ts,0,-800,{spin:-14,sc:1.4});POPIN(sc+' .ck .onp',t+WAT(s,0,'목적'),.3);PIN(Q(sc,'mg'),t+WAT(s,0,'대화')-.3,800,0,{spin:14,sc:1.3});

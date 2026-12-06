@@ -330,6 +330,10 @@ const TSCREEN=(k,rect)=>{const t=TS[k+2],[x,y,w,h]=rect||[760,390,400,300],e=TXE
 // 3 쪽 넘기기: 모눈종이 한 장이 아래에서 올라와 덮고 위로 넘어간다
 const TFLIP=(k,o)=>{const t=TS[k+2],e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div><u></u>');
  tl.set(e,{autoAlpha:1},t-.3).fromTo(e,{y:1200,rotation:5},{y:-60,rotation:-1.5,duration:.3,ease:'steps(5)'},t-.3);SWAP(k,t);tl.to(e,{y:-1420,rotation:-6,duration:.34,ease:'steps(5)'},t+.1).set(e,{autoAlpha:0},t+.46)};
+// 3-1 종이 한 장: 글자 없이, 종이 한 장이 천천히 지나가며 덮고 걷힌다. 초등 스크랩북용. dir: up(아래에서 위로) left(오른쪽에서 왼쪽으로) down
+const TSHEET=(k,o)=>{const t=TS[k+2],d=(o&&o.dir)||'up',e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),((o&&o.grid)?'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div>':'')+'<u></u>'),
+ A=d==='up'?{x:0,y:1260}:d==='down'?{x:0,y:-1380}:{x:2260,y:-60},Z=d==='up'?{y:-1440}:d==='down'?{y:1260}:{x:-2300};
+ tl.set(e,{autoAlpha:1},t-.52).fromTo(e,{...A,rotation:d==='left'?1.2:2},{x:0,y:-60,rotation:0,duration:.48,ease:'power2.inOut'},t-.52);SWAP(k,t);tl.to(e,{...Z,rotation:-1.5,duration:.52,ease:'power2.inOut'},t+.1).set(e,{autoAlpha:0,x:0,y:0},t+.64)};
 // 4 찢고 맞물리기: 찢긴 종이 두 장이 양쪽에서 닫혔다가 다시 갈라진다
 const TTEAR=(k,o)=>{const t=TS[k+2],c=(o&&o.col)||INK,a=TXE('tta cr','left:-80px;width:1090px;background-color:'+c+';clip-path:'+JAG(71+k,0)),b=TXE('tta cr','left:930px;width:1090px;background-color:'+((o&&o.col2)||c)+';clip-path:'+JAG(83+k,1));
  tl.set([a,b],{autoAlpha:1},t-.26).fromTo(a,{x:-1150},{x:0,duration:.26,ease:ST4},t-.26).fromTo(b,{x:1150},{x:0,duration:.26,ease:ST4},t-.26);SWAP(k,t);
@@ -390,7 +394,7 @@ const ENDY=()=>{const a=E+D.end.a,m=E+D.end.m,z=D.end.z||1.4,hit=m+z+.12;UNFOLD(
  ZOOM('#end',m-.05,hit);BURST('#end',hit,D.bx||1420,D.by||520);REACT('#end',hit+.02,.1);IN('#end .spk',hit+.2,0,-90,{st:.16,spin:40,sc:1.8});
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.3,ease:ST4},hit+1.2).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.3,ease:ST3},hit+1.4).to('#end',{autoAlpha:0,duration:.4,ease:ST4},TOT-.45).set({}, {}, TOT)};
 // 전환을 넘어가는 곳마다 다르게: 셔터 / 필름 한 칸 / 지직거림 / 구겨진 종이
-TRX[-1]=k=>TSHUT(k);TRX[0]=k=>TFILM(k);TRX[1]=k=>TGLITCH(k,{cols:['#fff',D.ac,'#0e0e12']});TRX[3]=k=>TGLITCH(k,{cols:['#fff',D.ac,'#0e0e12']});
+TRX[-1]=k=>TSHUT(k);TRX[0]=k=>TFILM(k);TRX[1]=k=>TSHUT(k);TRX[3]=k=>TFILM(k);
 OPENY();
 {const [s,t,sc,L]=YSC(0);PH(sc,'p1',t+s.ts+.3,-500,-300,-18);CP(sc,'c1',t+WAT(s,0,'논리')+.15);PH(sc,'p2',t+WAT(s,1,'비판적')-.4,500,-400,20);CP(sc,'c2',t+WAT(s,1,'토론')+.2);BOP(Q(sc,'p2'),t+L[1][1],t+s.dur-.5,{y:-14});SCRS(sc+' .dv',t,'off');SCRS(sc+' .dv',t+WAT(s,1,'생성형'),'chat')}   // 먼저 정리한 뒤에야 화면이 켜진다
 {const [s,t,sc,L]=YSC(1);PH(sc,'p1',t+s.ts+.3,-500,-300,-18);CP(sc,'c1',t+WAT(s,0,'프롬프트')+.2);PH(sc,'p2',t+WAT(s,0,'과제와')-.4,600,400,20);tl.to(Q(sc,'p1'),{x:70,y:60,duration:.3,ease:ST4},t+WAT(s,0,'제출'));CP(sc,'c2',t+WAT(s,0,'제출')+.25);BOP(Q(sc,'p2'),t+L[1][0],t+s.dur-.5,{y:-14});SCRS(sc+' .dv',t,'chat');SCRS(sc+' .dv',t+WAT(s,0,'제출')+.3,'ok')}

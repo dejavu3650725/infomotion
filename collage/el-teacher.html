@@ -359,8 +359,8 @@ FRAG('#sin .i0',BT);[1,2,3,4,5].forEach((n,i)=>IN('#sin .i'+n,BT*3+i*BT,[-500,50
 IN('#sin .tape',1.4,0,-60);IN('#sin .star,#sin .bar2',2.4,0,-90,{st:.16,spin:40,sc:1.8});BOP('#sin .i3',4,T0-.6,{y:-20});
 OPENAN();
 D.steps.forEach((s,k)=>{const t=TS[k+1],sc='#s'+k,T1=s.t1,T2=s.t2,TE=s.te,TT=s.tt,Sd=s.dur;
- TXT(sc,t,s);CAM(sc,t,Sd);IN(sc+' .bk',t+.12,k===1?-700:k===2?0:700,k===2?-700:0,{spin:k===2?-3:-8});IN(sc+' .q1',t+T1+.15,0,-80,{spin:14});IN(sc+' .q2',t+T2+.15,0,-80,{spin:-14});
- tl.fromTo(sc+' .ht',{scale:0},{scale:1,duration:.3,ease:ST4},t+.3).set(sc+' .chk',{scale:0},t);IN(sc+' .nw,'+sc+' .gp',t+.4,300,300,{spin:16});
+ TXT(sc,t,s);CAM(sc,t,Sd);IN(sc+' .bk',t+.5,k===1?-700:k===2?0:700,k===2?-700:0,{spin:k===2?-3:-8});IN(sc+' .q1',t+T1+.15,0,-80,{spin:14});IN(sc+' .q2',t+T2+.15,0,-80,{spin:-14});
+ tl.fromTo(sc+' .ht',{scale:0},{scale:1,duration:.3,ease:ST4},t+.75).set(sc+' .chk',{scale:0},t);IN(sc+' .nw,'+sc+' .gp',t+.4,300,300,{spin:16});
  if(k===0){SCRS(sc+' .dv',t,'off');SCRS(sc+' .dv',t+TE,'ask');FRAG(sc+' .dk',t+TT-.1);FRAG(sc+' .st',t+TT+BT*2-.1);
   tl.set(sc+' .cp',{autoAlpha:0},t).set(sc+' .il',{scaleX:0},t);DRAW(sc+' .lk',t+T1+.1,.5);
   tl.to(sc+' .dk',{x:26,rotation:'+=3',duration:.12,yoyo:true,repeat:3,ease:'steps(2)'},t+T1+.7).to(sc+' .st',{x:-26,rotation:'-=3',duration:.12,yoyo:true,repeat:3,ease:'steps(2)'},t+T1+.7)
