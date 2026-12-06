@@ -236,6 +236,13 @@ header b.wm{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;al
 .ld .ring{position:relative;width:54px;height:54px;border-radius:50%;border:3px solid rgba(243,240,232,.25);border-top-color:var(--acc);animation:ldr .8s linear infinite}
 .ld em{position:absolute;left:0;right:0;top:calc(50% + 44px);text-align:center;font-style:normal;font-size:13px;font-weight:600;color:rgba(243,240,232,.86);letter-spacing:-.01em}
 @keyframes ldr{to{transform:rotate(360deg)}}
+.tg{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(14,14,16,.62);z-index:3;opacity:0;pointer-events:none}
+.tg::before{content:"";position:absolute;left:50%;top:50%}
+.tg.p::before{margin:-15px 0 0 -9px;border-left:26px solid #F3F0E8;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.tg.s::before{margin:-14px 0 0 -12px;width:8px;height:28px;background:#F3F0E8;box-shadow:16px 0 0 #F3F0E8}
+.tg.go{animation:tgf .55s ease-out both}
+@keyframes tgf{0%{opacity:.95;transform:scale(.8)}100%{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.tg.go{animation:tgf .55s ease-out both!important}}
 body.dlgon main,body.dlgon footer,body.dlgon>header{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.ld .ring{animation:ldr .8s linear infinite!important}}
 </style></head><body class="top zero">
@@ -291,7 +298,7 @@ body.dlgon main,body.dlgon footer,body.dlgon>header{visibility:hidden}
  <p>출처: 서울특별시교육청 「AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0」. 영상 속 문장은 원문 그대로이며, 여는 말과 닫는 말, 장면 속 짧은 딱지는 만든 사람이 원문을 줄여 지었습니다. ‘다른 자료’의 두 편은 각 수업 자료의 글을 따랐습니다. 그림, 사진, 음악, 목소리는 생성형 AI로 제작했습니다. 이 페이지는 이름이나 연락처 같은 개인정보를 받지 않습니다.<br>강사: 서울고덕초등학교 교사 금정민</p>
 </footer>
 <audio id="pa" preload="auto"></audio>
-<dialog id="dlg" aria-label="영상 재생"><div class="pl"><div class="fr"><iframe id="fr" title="영상" allow="autoplay"></iframe><div class="ld off" id="ld" aria-live="polite"><img id="ldi" alt=""><span class="ring" aria-hidden="true"></span><em>영상을 준비하고 있습니다</em></div></div><div class="ctl2" id="ctl2"><button type="button" id="cpp" aria-label="멈춤"><svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg><svg class="i-pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.3v13.4a.8.8 0 0 0 1.2.7l10.4-6.7a.8.8 0 0 0 0-1.4L9.4 4.6a.8.8 0 0 0-1.2.7z"/></svg></button><button type="button" id="cbk" aria-label="5초 뒤로">« 5초</button><button type="button" id="cfw" aria-label="5초 앞으로">5초 »</button><input type="range" id="csk" min="0" max="1000" value="0" aria-label="재생 위치"><span class="num" id="ctm">0:00 / 0:00</span><button type="button" id="crs" aria-label="처음부터">처음부터</button><button type="button" id="cfs" aria-label="전체 화면" title="전체 화면 (F)"><svg class="i-fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="i-fx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div><div class="bar"><span class="pn num" id="pn"></span><b id="pt"></b><small id="ps"></small><span class="nav"><button type="button" id="pprev" aria-label="앞 영상">← 앞</button><button type="button" id="pnext" aria-label="다음 영상">다음 →</button><button type="button" id="plink">링크 복사</button><button class="x" id="px" type="button">닫기</button></span></div></div></dialog>
+<dialog id="dlg" aria-label="영상 재생"><div class="pl"><div class="fr"><iframe id="fr" title="영상" allow="autoplay"></iframe><div class="tg" id="tg" aria-hidden="true"></div><div class="ld off" id="ld" aria-live="polite"><img id="ldi" alt=""><span class="ring" aria-hidden="true"></span><em>영상을 준비하고 있습니다</em></div></div><div class="ctl2" id="ctl2"><button type="button" id="cpp" aria-label="멈춤"><svg class="i-pa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg><svg class="i-pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.3v13.4a.8.8 0 0 0 1.2.7l10.4-6.7a.8.8 0 0 0 0-1.4L9.4 4.6a.8.8 0 0 0-1.2.7z"/></svg></button><button type="button" id="cbk" aria-label="5초 뒤로">« 5초</button><button type="button" id="cfw" aria-label="5초 앞으로">5초 »</button><input type="range" id="csk" min="0" max="1000" value="0" aria-label="재생 위치"><span class="num" id="ctm">0:00 / 0:00</span><button type="button" id="crs" aria-label="처음부터">처음부터</button><button type="button" id="cfs" aria-label="전체 화면" title="전체 화면 (F)"><svg class="i-fo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="i-fx" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div><div class="bar"><span class="pn num" id="pn"></span><b id="pt"></b><small id="ps"></small><span class="nav"><button type="button" id="pprev" aria-label="앞 영상">← 앞</button><button type="button" id="pnext" aria-label="다음 영상">다음 →</button><button type="button" id="plink">링크 복사</button><button class="x" id="px" type="button">닫기</button></span></div></div></dialog>
 <script src="contents.js"></script>
 <script>
 const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
@@ -318,15 +325,19 @@ function prep(k,w){
  const d=w.document,a=d.getElementById("trk");
  if(LITE){const s=d.createElement("style");s.textContent="#grain{display:none!important}";d.head.appendChild(s)}   // 휴대전화: 화면 전체에 겹쳐 그리는 종이결을 뺀다(가장 무거운 효과)
  // 영상 안을 눌렀을 때 영상이 제멋대로 처음부터 다시 시작하지 않게, 대신 틀기 중에는 누름을 바깥에서 받는다
- w.addEventListener("click",e=>{if(!px)return;e.stopImmediatePropagation();e.preventDefault();const mb=d.getElementById("mute");if(mb&&mb.contains(e.target)){pxMute=!pxMute;pa.muted=pxMute;icon(d)}else if(w.__start)toggle()},true);
+ w.addEventListener("click",e=>{if(gating)return;const mb=d.getElementById("mute"),onM=mb&&mb.contains(e.target);
+  if(px){e.stopImmediatePropagation();e.preventDefault();if(onM){pxMute=!pxMute;pa.muted=pxMute;icon(d)}else tap()}
+  else if(!onM){if(w.__start){setTimeout(()=>flash(!a||!a.paused),60)}else{e.stopImmediatePropagation();tap()}}},true);   // 화면을 누르면 멈춤과 재생. 소리 단추는 소리만
  const ready=Promise.all([after(d.fonts?d.fonts.ready:Promise.resolve(),2500),new Promise(r=>setTimeout(r,LITE?900:350)),after(new Promise(r=>{if(!a||a.readyState>2)r();else a.addEventListener("canplaythrough",r,{once:true})}),2500)]);
  ready.then(()=>{if(k!==pxK||!dlg.open)return;try{w.dispatchEvent(new w.Event("pointerdown"))}catch(e){}   // 영상이 걸어 둔 "처음 누르면 다시 시작"을 미리 써 버린다
   const viaPx=()=>{if(k!==pxK)return;px=true;gating=true;try{a.muted=true;pa.src=a.src}catch(e){}
    const go=()=>{if(k!==pxK||!gating)return;const v=V();try{pa.currentTime=0}catch(e){}pa.muted=pxMute;const q=pa.play();q&&q.catch&&q.catch(()=>{});if(v){v.tl.timeScale(1);v.tl.play(0)}pxS=performance.now();icon(d);reveal()};
    if(pa.readyState>2)go();else{pa.addEventListener("canplaythrough",go,{once:true});setTimeout(go,1600)}};
   if(!a){gating=false;w.__tl.play(0);reveal();return}
-  if(w.__start){gating=false;w.__start(true);setTimeout(()=>{if(k!==pxK)return;if(a.paused)viaPx();else reveal()},320)}
+  if(w.__start){gating=false;const mb=d.getElementById("mute");if(mb&&mb.classList.contains("wait")){try{w.dispatchEvent(new w.KeyboardEvent("keydown",{key:"m"}))}catch(e){w.__start(true)}}else w.__start(true);setTimeout(()=>{if(k!==pxK)return;if(a.paused)viaPx();else reveal()},320)}
   else{gating=false;let p;try{a.currentTime=0;p=a.play()}catch(e){}(p&&p.then?p:Promise.reject()).then(()=>{if(k!==pxK)return;w.__tl.play(0);reveal()}).catch(viaPx)}})}
+function tap(){toggle();const v=V();if(v)flash(!v.tl.paused())}
+function flash(playing){const t=$("#tg");t.className="tg "+(playing?"p":"s");void t.offsetWidth;t.classList.add("go")}
 function icon(d){const mb=d.getElementById("mute");if(!mb)return;mb.classList.remove("wait");mb.classList.toggle("off",pxMute);const a=d.getElementById("mOn"),b=d.getElementById("mOff");if(a&&b){a.style.display=pxMute?"none":"";b.style.display=pxMute?"":"none"}mb.setAttribute("aria-label",pxMute?"소리 켜기":"소리 끄기")}
 function hold(v){if(!v.tl.paused())v.tl.pause();if(v.tl.time()>.03)v.tl.time(0);if(v.a&&!v.a.paused)v.a.pause()}
 function pxTick(v){if(!v.a)return;v.a.muted=true;if(!v.a.paused)v.a.pause();pa.muted=pxMute;   // 대신 트는 동안 영상 쪽 소리는 잠가 둔다(겹쳐 나거나 중간에 넘겨받으며 튀지 않게)
