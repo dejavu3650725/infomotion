@@ -526,7 +526,7 @@ tl.set({}, {}, END);
     shade.style.transform=`translate(${(p.x+22).toFixed(1)}px,${(gy+6).toFixed(1)}px) scale(${ss.toFixed(3)})`;
     shade.style.opacity=(seg?(.9*ss):0).toFixed(2);
     // 연필이 긋는 선
-    for(const s of strokes){const w=Math.min(1,Math.max(0,(t-s.t0)/(s.t1-s.t0)));s.path.style.strokeDashoffset=((s.rev?-1:1)*s.L*(1-s.ef(w))).toFixed(1);}
+    for(const s of strokes){const w=Math.min(1,Math.max(0,(t-s.t0)/(s.t1-s.t0)));s.path.style.strokeDashoffset=((s.rev?-1:1)*s.L*(1-s.ef(w))).toFixed(1);/*DOT1 아직 긋지 않은 선은 숨긴다(사파리는 길이 0인 선 끝을 점으로 그린다)*/const hv=s.ef(w)*s.L<1;if(hv!==s.hv){s.hv=hv;s.path.style.visibility=hv?"hidden":"visible"}}
     // 카메라: 옮겨 갈 때 멀어졌다 다가오고 살짝 기운다
     let c=center(0), sc=1, ang=0;
     for(let n=0;n<camTrack.length;n++){const k=camTrack[n]; if(t>=k.t1) c=k.to; else if(t>=k.t0){const w=(t-k.t0)/(k.t1-k.t0),e=inOut(w);c={x:k.from.x+(k.to.x-k.from.x)*e,y:k.from.y+(k.to.y-k.from.y)*e+70*Math.sin(Math.PI*w)};sc=1-.27*Math.sin(Math.PI*w);ang=(n%2?1.5:-1.5)*Math.sin(Math.PI*w);break;} }
