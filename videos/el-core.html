@@ -25,7 +25,10 @@ html,body{height:100%;background:var(--ink);color:var(--ink);font-family:var(--t
 .o{stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
 svg text{font-family:var(--display);text-anchor:middle}
 </style>
-</head>
+<style>/*wkfix1*/
+/* 사파리(아이폰): br에 위치 지정이 걸리면 줄이 바뀌지 않는다 */
+br{position:static!important}
+</style></head>
 <body>
 <div id="fit">
 <div id="stage" role="img" aria-label="연필이 긴 종이 위를 달리며 초등학생용 생성형 AI 핵심 가이드 여섯 가지를 차례로 보여 주는 움직이는 안내 화면">
