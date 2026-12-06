@@ -26,7 +26,7 @@ html,body{height:100%;background:var(--ink);color:var(--ink);font-family:var(--t
 svg text{font-family:var(--display);text-anchor:middle}
 </style>
 <style>/*wkfix1*/
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
 /* 사파리(아이폰): br에 위치 지정이 걸리면 줄이 바뀌지 않는다 */
 br{position:static!important}
 </style></head>
@@ -245,6 +245,15 @@ const stage=document.getElementById("stage");
 /*ZM1*/const ZM=(matchMedia('(pointer:coarse)').matches||/[?&]zm=1/.test(location.search))&&!/[?&]zm=0/.test(location.search)&&('zoom' in document.documentElement.style);   // 휴대전화는 화면을 줄여서 그릴 때 줄이기 전 크기로 그려 두는 탓에 메모리가 모자라 꺼진다. 처음부터 작게 그리게 한다
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);if(ZM){stage.style.zoom=s;stage.style.transform='translate(-50%,-50%)'}else stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener("resize",fit);fit();
+/*ZM2*/ // 아이폰은 설정에 따라 글자만 줄지 않는 일이 있다. 글자가 제대로 줄었는지 재 보고, 맞는 설정을 고른다. 끝내 안 맞으면 예전 방식으로 돌아간다
+if(ZM){const tsa=document.createElement("style");document.head.appendChild(tsa);
+  const pr=document.createElement("div");pr.style.cssText="position:absolute;left:0;top:0;visibility:hidden;pointer-events:none";
+  pr.innerHTML='<div id="zmr" style="width:400px;height:10px"></div><span id="zmt" style="display:inline-block;font:400 100px/1 sans-serif;white-space:nowrap">가가가가</span>';stage.appendChild(pr);
+  const okText=()=>{const r=pr.querySelector("#zmr").getBoundingClientRect().width,t=pr.querySelector("#zmt").getBoundingClientRect().width;return r>0&&t/r>.6&&t/r<1.6};
+  let good=false;for(const v of ["none","auto","100%"]){tsa.textContent="html,body,#stage,#stage *{-webkit-text-size-adjust:"+v+"!important;text-size-adjust:"+v+"!important}";if(okText()){good=true;break}}
+  pr.remove();window.__zm=good;
+  if(!good){tsa.remove();stage.style.zoom="";fit=function(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`};fit()}}
+
 
 // ───── 소리: 음악과 내레이션은 한 파일(trk), 효과음만 합성 ─────
 let AC=null, master=null, sndOn=false, noiseBuf=null;
