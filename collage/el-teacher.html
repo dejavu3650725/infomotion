@@ -99,6 +99,11 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .aiscr .ba{display:block;background:#fff;border-radius:16px 16px 16px 4px}
 .aiscr .ba::after{content:"";position:absolute;left:24%;right:10%;top:22%;bottom:22%;background:repeating-linear-gradient(#c9ced9 0 22%,transparent 22% 39%)}
 .aiscr .bq::after{content:"";position:absolute;left:12%;right:12%;top:30%;bottom:30%;background:repeating-linear-gradient(rgba(255,255,255,.9) 0 34%,transparent 34% 66%)}
+#tx{position:absolute;inset:0;z-index:55;pointer-events:none}#tx>div{position:absolute;visibility:hidden}
+#tx .tz{inset:-60px;display:grid;place-items:center}#tx .tzt{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;gap:26px;white-space:nowrap}#tx .tzt *{position:relative}
+#tx .tsn i{position:absolute;left:8%;right:8%;bottom:9%;height:8%;border-radius:99px;background:#2c3550}
+#tx .tfp{left:-110px;top:0;width:2140px;height:1300px;box-shadow:0 30px 0 rgba(22,22,26,.25)}#tx .tfp u{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,rgba(22,22,26,.16))}
+#tx .tta{top:-60px;height:1200px}
 .aiscr .dim{position:absolute;inset:0;background:linear-gradient(118deg,#0b0d13 0 46%,#161a25 46% 58%,#0b0d13 58%);opacity:0;visibility:hidden}
 .aiscr .g{position:absolute;inset:0;opacity:0;visibility:hidden}.aiscr .g svg{position:absolute;left:50%;top:50%;height:64%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
 .aiscr .g-ok{inset:auto 5% 20% auto;width:26%;height:auto;aspect-ratio:1}.aiscr .g-ok svg{height:100%}
@@ -203,7 +208,7 @@ const DEV=(cls,n,x,y,w,rot,sil)=>pc('dv '+cls,n,x,y,w,rot,SCRI(n),sil);
 // 조각 맞추기: 사진마다 세 조각으로 잘라 두었다가 박자에 맞춰 맞춘다
 const KR='#F7F4EC';
 const SHEET=(rh,inner)=>'<div class="sheet" style="--rh:'+rh+'px"></div><img class="ct" alt="" src="'+PHS.clip+'">'+(inner||'');
-const steps3=D.steps.map((s,k)=>el('lab st',110,180,-3,s.st)+el('lab tg',112,270,1.5,s.tg,'font-size:40px')+el('l1',110,410,-1.2,W(s.l1),s.l1.length>9?'font-size:'+(s.l1.length>12?56:62)+'px':'')+el('ran',104,560,0,RAN(s.key,128,31+k*7),'width:860px')+SU(110,920)+NUM(k,700,120,[7,-6,8][k],['b','','b'][k]));
+const steps3=D.steps.map((s,k)=>el('lab st',110,180,-3,s.st)+el('lab tg',112,270,1.5,s.tg,'font-size:40px')+el('l1',110,410,-1.2,W(s.l1),s.l1.length>9?'font-size:'+(s.l1.length>12?56:62)+'px':'')+el('ran',104,560,0,RAN(s.key,128,31+k*7),'width:960px')+SU(110,920)+NUM(k,700,120,[7,-6,8][k],['b','','b'][k]));
 $('#sin').innerHTML=paper('bk',930,140,890,790,BL,21,-2)+paper('bk',1500,560,360,330,KR,23,6)+'<div class="ht" style="left:1560px;top:90px;width:300px;height:300px"></div>'
  +pcF('i0','board',1130,190,560,-3,'','b')+pc('i1','desk',950,560,420,-6,'','b')+pc('i2','seat',1340,600,380,5,'','b')+pc('i3','globe',1610,330,240,8,'','b')+pc('i4','clip',960,200,210,-10,SHEET(26),'b')+pc('i5','etab',1540,770,300,-5,SCRI('etab'),'b')
  +tape(1300,176,160,4)+star(905,470,110,AC2,-12)+star(1770,720,90,WH,14)+'<div class="bar2" data-r="-6" style="left:1250px;top:900px;width:180px"></div>'
@@ -214,12 +219,12 @@ $('#s0').innerHTML=paper('bk',920,150,900,790,BL,41,-2)+'<div class="ht" style="
  +pc('cp','clip',1560,150,220,8,SHEET(30,RIG('sw',52,84,126,150,5,31,'#16161A')),'k')
  +DEV('','etab',1000,150,290,-6,'k')+el('wsc k q1',985,620,-6,'관계','font-size:76px')+el('wsc q2',1390,210,6,'설계','font-size:70px')+star(960,170,100,AC2,10)+check(1250,800,160)
  +steps3[0];
-$('#s1').innerHTML=paper('bk',920,150,900,790,KR,51,2)+paper('gp',1430,560,380,330,WH,53,6,'<div class="gridp" style="inset:0"></div>')
+$('#s1').innerHTML='<div class="art" style="left:-860px;top:0">'+paper('bk',920,150,900,790,KR,51,2)+paper('gp',1430,560,380,330,WH,53,6,'<div class="gridp" style="inset:0"></div>')
  +pcF('bd','board',985,210,640,-3,'<svg class="scr y up" style="left:14%;top:16%;width:72%;height:66%;stroke-width:11" viewBox="0 0 300 200"><path pathLength="1" d="M10 180c50-10 80-50 110-70s50 10 80-20 50-50 80-70M280 20l-44 6M280 20l-10 42"/></svg>','b')+tape(1230,196,160,5)
  +pc('se','seat',1010,600,330,-5,'','b')+pc('gl','lock',1480,520,300,6,'','b')+pc('lz','lens',1260,300,380,-10,'','b')+pc('ck','etab',1290,750,310,4,SCRI('etab'),'b')
  +el('wsc b q1',1420,410,-6,'안전','font-size:76px')+el('wsc q2',1600,300,7,'성장','font-size:70px')+star(1750,180,100,AC2,12)+star(960,880,70,WH,-10)
- +steps3[1];
-$('#s2').innerHTML=paper('bk',920,150,900,790,BL,61,-1.5)+paper('gp',960,620,360,300,KR,63,-5)+'<div class="ht" style="left:1560px;top:140px;width:260px;height:260px"></div>'
++'</div><div class="tx" style="left:870px;top:0">'+steps3[1]+'</div>';
+$('#s2').innerHTML=paper('bk',940,-70,890,1230,BL,61,-1.5)+paper('gp',960,620,360,300,KR,63,-5)+'<div class="ht" style="left:1560px;top:140px;width:260px;height:260px"></div>'
  +pcF('cp','clip',1090,170,470,-4,SHEET(54,RIG('w1',112,126,262,270,5,41,'#16161A','pen',340,.809,[.03,.88],0)),'k')
  +pc('lk','lock',965,620,340,-6,'','k')
  +DEV('','etab',1490,560,330,6,'k')+el('wsc k q1',1560,200,6,'과정','font-size:70px')+el('wsc q2',1010,560,-6,'안전','font-size:76px')+star(1700,860,100,AC2,10)+check(1180,820,170)
@@ -283,7 +288,27 @@ const TXL=(sc,t,s)=>{const cs=$$(sc+' .ran .rc');IN(sc+' .num',t+s.ts-.1,0,-420,
  $$(sc+' .ln').forEach((ln,i)=>{const [a,b]=s.L[i],ws=[...ln.querySelectorAll('.w')];tl.fromTo(ln,{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.26,ease:ST4},t+a-.28);const lw=s.LW&&s.LW[i];if(lw&&lw.length===ws.length)ws.forEach((w,j)=>tl.fromTo(w,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)'},t+lw[j]-.06));else tl.fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(b-a-.25)/ws.length},t+a-.02)})};
 tl.set('.sc',{autoAlpha:0},0).set('#sin',{autoAlpha:1},0).set('#wp',{autoAlpha:0},0).set('.scr path',{strokeDashoffset:1},0);
 const SID=k=>k<0?'#sin':k>=NS?'#end':'#s'+k;
-const NEXT=k=>{const t=TS[k+2];WIPE(t);tl.set(SID(k),{autoAlpha:0},t-.05).set(SID(k+1),{autoAlpha:1},t-.05)};   // k=-1: 여는 장면 → 첫 장면
+// ── 장면 전환 여러 가지. 장면 파일의 움직임 맨 위에서 TRX[k]=k=>TFLIP(k)처럼 고른다(k: 떠나는 장면, -1은 여는 장면). 고르지 않으면 종이 판이 쓸고 지나간다.
+const TRX={},TXO=(()=>{const d=document.createElement('div');d.id='tx';$('#stage').appendChild(d);return d})(),
+ TXE=(cls,st,html)=>{const e=document.createElement('div');e.className=cls;e.style.cssText=st||'';e.innerHTML=html||'';TXO.appendChild(e);return e},
+ SWAP=(k,t)=>tl.set(SID(k),{autoAlpha:0},t).set(SID(k+1),{autoAlpha:1},t),
+ JAG=(seed,side)=>{const r=RND(seed),P=[];let y=0;while(y<100){P.push((side?r()*5:100-r()*5).toFixed(1)+'% '+y.toFixed(1)+'%');y+=2+r()*5}P.push((side?2:98)+'% 100%');return 'polygon('+(side?'100% 0,':'0 0,')+P.join(',')+(side?',100% 100%)':',0 100%)')};
+// 1 낱말 줌: 다음 장면의 구분 이름이 화면을 덮을 만큼 커졌다가 위로 빠진다
+const TZOOM=(k,o)=>{const t=TS[k+2],s=D.steps[k+1],ttl=(o&&o.text)||(s&&s.title)||'',e=TXE('tz cr','background-color:'+((o&&o.col)||AC2),'<div class="tzt">'+RAN(ttl,(o&&o.size)||(ttl.length>5?270:340),91+k)+'</div>');
+ tl.set(e,{autoAlpha:1},t-.28).fromTo(e,{scale:.04,rotation:-10},{scale:1,rotation:0,duration:.28,ease:'power3.in'},t-.28).fromTo(e.querySelector('.tzt'),{scale:.7},{scale:1.08,duration:.5,ease:'none'},t-.2);SWAP(k,t);
+ tl.to(e,{yPercent:-118,rotation:5,duration:.34,ease:ST4},t+.2).set(e,{autoAlpha:0,yPercent:0},t+.56)};
+// 2 화면 속으로: 기기 화면이 커져 전체를 덮고, 꺼지듯 한 줄로 접히며 다음 장면이 나온다. rect=[x,y,w,h] 화면이 있는 자리(무대 좌표)
+const TSCREEN=(k,rect)=>{const t=TS[k+2],[x,y,w,h]=rect||[760,390,400,300],e=TXE('tsn','','<i></i>');
+ tl.set(e,{autoAlpha:1,left:x,top:y,width:w,height:h,borderRadius:26,scaleX:1,scaleY:1,backgroundColor:'#1b2233'},t-.34).to(e,{left:-40,top:-40,width:2000,height:1160,borderRadius:0,duration:.32,ease:'power3.in'},t-.34);SWAP(k,t);
+ tl.to(e,{scaleY:.008,backgroundColor:'#ffffff',duration:.16,ease:'power2.in'},t+.08).to(e,{scaleX:0,duration:.14,ease:'power2.in'},t+.24).set(e,{autoAlpha:0},t+.4)};
+// 3 쪽 넘기기: 모눈종이 한 장이 아래에서 올라와 덮고 위로 넘어간다
+const TFLIP=(k,o)=>{const t=TS[k+2],e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div><u></u>');
+ tl.set(e,{autoAlpha:1},t-.3).fromTo(e,{y:1200,rotation:5},{y:-60,rotation:-1.5,duration:.3,ease:'steps(5)'},t-.3);SWAP(k,t);tl.to(e,{y:-1420,rotation:-6,duration:.34,ease:'steps(5)'},t+.1).set(e,{autoAlpha:0},t+.46)};
+// 4 찢고 맞물리기: 찢긴 종이 두 장이 양쪽에서 닫혔다가 다시 갈라진다
+const TTEAR=(k,o)=>{const t=TS[k+2],c=(o&&o.col)||INK,a=TXE('tta cr','left:-80px;width:1090px;background-color:'+c+';clip-path:'+JAG(71+k,0)),b=TXE('tta cr','left:930px;width:1090px;background-color:'+((o&&o.col2)||c)+';clip-path:'+JAG(83+k,1));
+ tl.set([a,b],{autoAlpha:1},t-.26).fromTo(a,{x:-1150},{x:0,duration:.26,ease:ST4},t-.26).fromTo(b,{x:1150},{x:0,duration:.26,ease:ST4},t-.26);SWAP(k,t);
+ tl.to(a,{x:-1150,rotation:-3,duration:.32,ease:ST4},t+.14).to(b,{x:1150,rotation:3,duration:.32,ease:ST4},t+.14).set([a,b],{autoAlpha:0,rotation:0},t+.48)};
+const NEXT=k=>{if(TRX[k]){TRX[k](k);return}const t=TS[k+2];WIPE(t);tl.set(SID(k),{autoAlpha:0},t-.05).set(SID(k+1),{autoAlpha:1},t-.05)};   // k=-1: 여는 장면 → 첫 장면
 const OPENAN=()=>{const ws=$$('#sin .o1 .w'),cs=$$('#sin .o2 .rc'),a=D.intro.a,m=D.intro.m;
  IN('#sin .lab.sm',.15,-300,0);CAM('#sin',0,T0);
  tl.fromTo('#sin .o1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
@@ -297,12 +322,14 @@ const ENDAN=()=>{const ws=$$('#end .c1 .w'),cs=$$('#end .c2 .rc'),a=E+D.end.a,m=
  DRAW('#end .su',m+z+.1,.4);IN('#end .mini',m+z+.3,0,-600,{st:.3,spin:20,sc:1.4});
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.3,ease:ST4},m+z+1.3).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.3,ease:ST3},m+z+1.5)
    .to('#end',{autoAlpha:0,duration:.4,ease:ST4},TOT-.45).set({}, {}, TOT)};
+// 구도: 1 오른쪽 판 / 2 왼쪽 판(글이 오른쪽) / 3 위아래로 넘치는 세로 띠. 전환: 낱말 줌 → 화면 속으로 → 쪽 넘기기 → 찢고 맞물리기
+TRX[-1]=k=>TZOOM(k,{text:D.steps[0].st,col:BL});TRX[0]=k=>TSCREEN(k,[1029,165,232,140]);TRX[1]=k=>TFLIP(k,{col:KR});TRX[2]=k=>TTEAR(k,{col:INK,col2:BL});
 IN('#sin .bk',.05,500,0,{st:.12,spin:-6});tl.fromTo('#sin .ht',{scale:0},{scale:1,duration:.3,ease:ST4},.3);
 FRAG('#sin .i0',BT);[1,2,3,4,5].forEach((n,i)=>IN('#sin .i'+n,BT*3+i*BT,[-500,500,500,-400,0][i],[300,300,-300,-400,400][i],{spin:[-20,18,24,-22,10][i],sc:1.5}));
 IN('#sin .tape',1.4,0,-60);IN('#sin .star,#sin .bar2',2.4,0,-90,{st:.16,spin:40,sc:1.8});BOP('#sin .i3',4,T0-.6,{y:-20});
 OPENAN();
 D.steps.forEach((s,k)=>{const t=TS[k+1],sc='#s'+k,T1=s.t1,T2=s.t2,TE=s.te,TT=s.tt,Sd=s.dur;
- TXT(sc,t,s);CAM(sc,t,Sd);IN(sc+' .bk',t+.12,700,0,{spin:-8});IN(sc+' .q1',t+T1+.15,0,-80,{spin:14});IN(sc+' .q2',t+T2+.15,0,-80,{spin:-14});
+ TXT(sc,t,s);CAM(sc,t,Sd);IN(sc+' .bk',t+.12,k===1?-700:k===2?0:700,k===2?-700:0,{spin:k===2?-3:-8});IN(sc+' .q1',t+T1+.15,0,-80,{spin:14});IN(sc+' .q2',t+T2+.15,0,-80,{spin:-14});
  tl.fromTo(sc+' .ht',{scale:0},{scale:1,duration:.3,ease:ST4},t+.3).set(sc+' .chk',{scale:0},t);IN(sc+' .nw,'+sc+' .gp',t+.4,300,300,{spin:16});
  if(k===0){SCRS(sc+' .dv',t,'off');SCRS(sc+' .dv',t+TE,'ask');FRAG(sc+' .dk',t+TT-.1);FRAG(sc+' .st',t+TT+BT*2-.1);
   tl.set(sc+' .cp',{autoAlpha:0},t).set(sc+' .il',{scaleX:0},t);DRAW(sc+' .lk',t+T1+.1,.5);
