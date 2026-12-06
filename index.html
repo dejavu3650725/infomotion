@@ -308,7 +308,7 @@ const ORDER=[];LV.forEach(l=>TOPICS.forEach((t,ti)=>{const c=LIVE.find(x=>x.leve
 const CG=window.COLLAGE||{topics:[],items:[]},ORDER2=[];LV.forEach(l=>CG.topics.forEach((t,ti)=>{const c=CG.items.find(x=>x.level===l&&x.topic===ti);if(c)ORDER2.push(c)}));const REEL=ORDER.concat(ORDER2),TP=c=>(ORDER2.includes(c)?CG.topics:TOPICS)[c.topic];
 const grid=$("#grid"),dlg=$("#dlg"),fr=$("#fr");
 const ALL=ORDER.map(c=>({c,id:c.src.split("/").pop().replace(".html",""),title:LEVELS[c.level]+" "+TOPICS[c.topic].n+"용 · "+TOPICS[c.topic].t,sub:"A 그림 · 원문 "+c.pages,src:c.src})).concat(ORDER2.map(c=>({c,id:c.src.split("/").pop().replace(".html","")+"-collage",title:LEVELS[c.level]+" "+CG.topics[c.topic].n+"용 · "+CG.topics[c.topic].t,sub:"B 사진 · "+c.form+" · 원문 "+c.pages,src:c.src}))).concat((window.EXTRA||[]).map(e=>({c:e,id:e.src.split("/").pop().replace(".html",""),title:e.kind+" · "+e.title,sub:e.sub,src:e.src})));let cur=-1;
-function play(k){cur=(k+ALL.length)%ALL.length;const a=ALL[cur];$("#pn").textContent=pad(cur+1)+" / "+pad(ALL.length);$("#pt").textContent=a.title;$("#ps").textContent=a.sub+" · 소리는 영상 오른쪽 위 기호 · ←→ 5초 · 스페이스 멈춤 · F 전체 화면";pxOff();gating=true;ld.classList.remove("off");$("#ldi").src=a.c.thumb||"";document.body.classList.add("dlgon");try{pa.muted=false;pa.src=SIL;const q=pa.play();q&&q.catch&&q.catch(()=>{})}catch(e){}fr.src=(window.VOICE?a.src.replace("videos/","videos-voice/"):a.src)+"?v=1206d";if(!dlg.open)dlg.showModal();$("#pnext").focus({preventScroll:true});try{history.replaceState(null,"","#v="+a.id)}catch(e){}}
+function play(k){cur=(k+ALL.length)%ALL.length;const a=ALL[cur];$("#pn").textContent=pad(cur+1)+" / "+pad(ALL.length);$("#pt").textContent=a.title;$("#ps").textContent=a.sub+" · 소리는 영상 오른쪽 위 기호 · ←→ 5초 · 스페이스 멈춤 · F 전체 화면";pxOff();gating=true;uPause=false;ld.classList.remove("off");$("#ldi").src=a.c.thumb||"";document.body.classList.add("dlgon");try{pa.muted=false;pa.src=SIL;const q=pa.play();q&&q.catch&&q.catch(()=>{})}catch(e){}fr.src=(window.VOICE?a.src.replace("videos/","videos-voice/"):a.src)+"?v=1206e";if(!dlg.open)dlg.showModal();$("#pnext").focus({preventScroll:true});try{history.replaceState(null,"","#v="+a.id)}catch(e){}}
 function open(c){play(ALL.findIndex(a=>a.c===c))}
 function close(){pxOff();document.body.classList.remove("dlgon");if(isBig()){full(false)}fr.src="about:blank";dlg.close();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 $("#px").onclick=close;dlg.addEventListener("cancel",e=>{e.preventDefault();if(isBig())full(false);else close()});dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
@@ -326,9 +326,13 @@ function prep(k,w){
  const d=w.document,a=d.getElementById("trk");
  if(LITE){const s=d.createElement("style");s.textContent="#grain{display:none!important}";d.head.appendChild(s)}   // 휴대전화: 화면 전체에 겹쳐 그리는 종이결을 뺀다(가장 무거운 효과)
  // 영상 안을 눌렀을 때 영상이 제멋대로 처음부터 다시 시작하지 않게, 대신 틀기 중에는 누름을 바깥에서 받는다
- w.addEventListener("click",e=>{if(gating)return;const mb=d.getElementById("mute"),onM=mb&&mb.contains(e.target);
-  if(px){e.stopImmediatePropagation();e.preventDefault();if(onM){pxMute=!pxMute;pa.muted=pxMute;icon(d)}else tap()}
-  else if(!onM){if(w.__start){setTimeout(()=>flash(!a||!a.paused),60)}else{e.stopImmediatePropagation();tap()}}},true);   // 화면을 누르면 멈춤과 재생. 소리 단추는 소리만
+ {const cs=d.createElement("style");cs.textContent="html,body,#stage,#fit{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}";d.head.appendChild(cs)}   // 아이폰은 누를 수 있다고 표시된 곳에서만 누름을 알려 준다
+ const act=e=>{const mb=d.getElementById("mute"),onM=mb&&mb.contains(e.target);if(px){if(onM){pxMute=!pxMute;pa.muted=pxMute;icon(d)}else tap();return true}if(onM)return false;tap();return true};
+ let pd=null,lastTap=0;
+ w.addEventListener("pointerdown",e=>{pd={x:e.clientX,y:e.clientY,t:performance.now()}},true);
+ w.addEventListener("pointerup",e=>{if(!pd)return;const ok=Math.hypot(e.clientX-pd.x,e.clientY-pd.y)<14&&performance.now()-pd.t<700;pd=null;if(!ok||gating)return;if(act(e))lastTap=performance.now()},true);   // 손가락을 뗄 때 바로 받는다
+ w.addEventListener("pointercancel",()=>{pd=null},true);
+ w.addEventListener("click",e=>{if(gating)return;if(performance.now()-lastTap<800){e.stopImmediatePropagation();e.preventDefault();return}if(act(e)){e.stopImmediatePropagation();e.preventDefault()}},true);   // 화면을 누르면 멈춤과 재생. 소리 단추는 소리만
  const ready=Promise.all([after(d.fonts?d.fonts.ready:Promise.resolve(),2500),new Promise(r=>setTimeout(r,LITE?900:350)),after(new Promise(r=>{if(!a||a.readyState>2)r();else a.addEventListener("canplaythrough",r,{once:true})}),2500)]);
  ready.then(()=>{if(k!==pxK||!dlg.open)return;try{w.dispatchEvent(new w.Event("pointerdown"))}catch(e){}   // 영상이 걸어 둔 "처음 누르면 다시 시작"을 미리 써 버린다
   const viaPx=()=>{if(k!==pxK)return;px=true;gating=true;try{a.muted=true;pa.src=a.src}catch(e){}
@@ -352,7 +356,7 @@ function pxTick(v){if(!v.a)return;v.a.muted=true;if(!v.a.paused)v.a.pause();pa.m
 const V=()=>{try{const w=fr.contentWindow;return w&&w.__tl?{tl:w.__tl,a:w.document.getElementById("trk")}:null}catch(e){return null}},f2=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 let drag=false;
 function seek(t){const v=V();if(!v)return;const d=v.tl.duration();t=Math.max(0,Math.min(d-.05,t));v.tl.time(t);if(v.a){try{v.a.currentTime=t}catch(e){}if(!v.tl.paused()&&!v.a.muted&&v.a.paused)v.a.play().catch(()=>{})}}
-function toggle(){const v=V();if(!v)return;if(v.tl.paused()){v.tl.play();if(v.a&&!v.a.muted){try{v.a.currentTime=v.tl.time()}catch(e){}v.a.play().catch(()=>{})}}else{v.tl.pause();v.a&&v.a.pause()}}
+let uPause=false,wdT=-1,wdN=0;function toggle(){const v=V();if(!v)return;uPause=!v.tl.paused();if(v.tl.paused()){v.tl.play();if(v.a&&!v.a.muted){try{v.a.currentTime=v.tl.time()}catch(e){}v.a.play().catch(()=>{})}}else{v.tl.pause();v.a&&v.a.pause()}}
 const keys=e=>{if(!dlg.open)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const s=e.key==="ArrowRight"?1:-1;if(e.shiftKey)play(cur+s);else{const v=V();v&&seek(v.tl.time()+5*s)}}else if(e.key===" "&&!(e.target&&e.target.tagName==="BUTTON")){e.preventDefault();toggle()}else if(e.key==="f"||e.key==="F"||e.key==="ㄹ"){e.preventDefault();full()}};
 addEventListener("keydown",keys);fr.addEventListener("load",()=>{try{fr.contentWindow.addEventListener("keydown",keys)}catch(e){}});
 // 전체 화면: 브라우저가 허락하면 진짜 전체 화면, 아니면 창을 가득 채운다
@@ -367,7 +371,7 @@ $("#ctl2").addEventListener("mouseenter",()=>overCtl=true);$("#ctl2").addEventLi
 fr.addEventListener("load",()=>{try{["mousemove","pointerdown","touchstart"].forEach(n=>fr.contentWindow.addEventListener(n,wake,{passive:true}))}catch(e){}});
 $("#cpp").onclick=toggle;$("#cbk").onclick=()=>{const v=V();v&&seek(v.tl.time()-5)};$("#cfw").onclick=()=>{const v=V();v&&seek(v.tl.time()+5)};$("#crs").onclick=()=>{seek(0);const v=V();v&&v.tl.paused()&&toggle()};
 const csk=$("#csk");csk.addEventListener("pointerdown",()=>drag=true);csk.addEventListener("input",()=>{const v=V();v&&seek(csk.value/1000*v.tl.duration())});["pointerup","change","blur"].forEach(n=>csk.addEventListener(n,()=>drag=false));
-(function tick(){if(dlg.open){const v=V();$("#ctl2").classList.toggle("off",!v&&fr.src.indexOf("about:blank")<0&&false);if(v&&gating)hold(v);else if(v&&px)pxTick(v);if(v){const d=v.tl.duration(),t=v.tl.time();if(!drag)csk.value=Math.round(t/d*1000);$("#ctm").textContent=f2(t)+" / "+f2(d);const p=v.tl.paused();$("#cpp").classList.toggle("p",p);$("#cpp").setAttribute("aria-label",p?"재생":"멈춤")}}requestAnimationFrame(tick)})();
+(function tick(){if(dlg.open){const v=V();$("#ctl2").classList.toggle("off",!v&&fr.src.indexOf("about:blank")<0&&false);if(v&&gating)hold(v);else if(v&&px)pxTick(v);if(v&&!gating&&!uPause&&!drag){const t=v.tl.time(),n=performance.now();if(Math.abs(t-wdT)>.02||n-wdN>6000){wdT=t;wdN=n}else if(n-wdN>1300){wdN=n;try{v.tl.timeScale(1);v.tl.paused(false)}catch(e){}}}else{wdN=performance.now()}if(v){const d=v.tl.duration(),t=v.tl.time();if(!drag)csk.value=Math.round(t/d*1000);$("#ctm").textContent=f2(t)+" / "+f2(d);const p=v.tl.paused();$("#cpp").classList.toggle("p",p);$("#cpp").setAttribute("aria-label",p?"재생":"멈춤")}}requestAnimationFrame(tick)})();
 $("#plink").onclick=async()=>{const u=location.href.split("#")[0]+"#v="+ALL[cur].id;try{await navigator.clipboard.writeText(u);$("#plink").textContent="복사했어요"}catch(e){prompt("이 주소를 복사하세요",u)}setTimeout(()=>$("#plink").textContent="링크 복사",1600)};
 
 // 여는 장면의 빽빽한 글
