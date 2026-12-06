@@ -481,7 +481,7 @@ tl.set({}, {}, END);
     if(seg){u=Math.min(1,Math.max(0,(t-seg.t0)/(seg.t1-seg.t0))); p=seg.at(u);}
     /*AV1 글자 피하기: 주인공이 글자 위에 머물면 가장 가까운 빈자리로 비켜선다(선을 긋는 동안은 그대로) */
     {const A=window.__av||(window.__av={x:0,y:0,tx:0,ty:0,els:null,n:0});
-     if(!A.els){const stg=document.getElementById("stage");A.stg=stg;A.els=[...stg.querySelectorAll("*")].filter(e=>e!==pen&&!pen.contains(e)&&!e.closest("button,#fit>button")&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>0));}
+     if(!A.els){const stg=document.getElementById("stage");A.stg=stg;A.els=[...stg.querySelectorAll("*")].filter(e=>e!==pen&&!pen.contains(e)&&!e.closest("button,#fit>button")&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>0)); }
      if((A.n++&1)===0){const im=A.im||(A.im=pen.querySelector("img")||pen),b=im.getBoundingClientRect(),sr=A.stg.getBoundingClientRect(),sc=(b.width/(im.offsetWidth||1))||1,m=b.width*.05,g=14*sr.width/1920;
       const R={l:b.left+m-A.x,r:b.right-m-A.x,t:b.top+m-A.y,b:b.bottom-m-A.y};A.sc=sc;
       const drawing=seg&&seg.follow&&u<1;let tx=0,ty=0;
@@ -537,13 +537,15 @@ tl.set({}, {}, END);
         const p=trk.play(); if(p&&p.catch) p.catch(()=>{ sndOn=false; blocked=true; icon(); tl.paused(!playing); }); } } else trk.pause(); }
     else { trk.pause(); tl.paused(!playing); }
   }
-  function setSound(on){ sndOn=!!on; if(on){ try{ if(!AC) audioInit(); AC.resume(); }catch(_){ } } icon(); sync(); }
-  function unblock(){ blocked=false; tl.time(0); trk.currentTime=0; playing=true; setSound(true); }   // 처음 누르면 소리와 함께 처음부터
+  function setSound(on){ sndOn=EMB?false:!!on; if(on){ try{ if(!AC) audioInit(); AC.resume(); }catch(_){ } } icon(); sync(); }
+  /*EMB1*/const EMB=(()=>{try{return window.parent!==window}catch(e){return true}})();   // 상영관 안에 들어가 있으면 소리는 바깥이 맡는다. 안쪽 소리와 '처음부터 다시'는 쓰지 않는다
+  function unblock(){ if(EMB){blocked=false;icon();return;} blocked=false; tl.time(0); trk.currentTime=0; playing=true; setSound(true); }   // 처음 누르면 소리와 함께 처음부터
   trk.addEventListener("ended",()=>{ trk.currentTime=0; if(sndOn&&playing) trk.play(); });
   const toggle=()=>{ if(blocked){unblock();return;} playing=!playing; sync(); };
   stage.addEventListener("click",toggle);
   btn.addEventListener("click",e=>{e.stopPropagation(); if(blocked) unblock(); else setSound(!sndOn);});
   addEventListener("keydown",e=>{
+    if(EMB)return;
     if(e.code==="Space"){e.preventDefault();toggle();}
     if(e.key==="m"||e.key==="M"||e.key==="ㅡ"){ if(blocked) unblock(); else setSound(!sndOn); }
     if(e.key==="r"||e.key==="R"||e.key==="ㄱ"){ tl.time(0); trk.currentTime=0; playing=true; sync(); }
