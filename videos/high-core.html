@@ -26,6 +26,7 @@ html,body{height:100%;background:var(--ink);color:var(--ink);font-family:var(--t
 svg text{font-family:var(--display);text-anchor:middle}
 </style>
 <style>/*wkfix1*/
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* 사파리(아이폰): br에 위치 지정이 걸리면 줄이 바뀌지 않는다 */
 br{position:static!important}
 </style></head>
@@ -241,7 +242,8 @@ addStation(N+1,`<p class="abs eyebrow">오늘의 약속</p>
   document.getElementById("far").innerHTML=`<svg id="doodles" width="16000" height="2400" style="position:absolute;left:0;top:0;opacity:0">${h}</svg>`;})();
 
 const stage=document.getElementById("stage");
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+/*ZM1*/const ZM=(matchMedia('(pointer:coarse)').matches||/[?&]zm=1/.test(location.search))&&!/[?&]zm=0/.test(location.search)&&('zoom' in document.documentElement.style);   // 휴대전화는 화면을 줄여서 그릴 때 줄이기 전 크기로 그려 두는 탓에 메모리가 모자라 꺼진다. 처음부터 작게 그리게 한다
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);if(ZM){stage.style.zoom=s;stage.style.transform='translate(-50%,-50%)'}else stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener("resize",fit);fit();
 
 // ───── 소리: 음악과 내레이션은 한 파일(trk), 효과음만 합성 ─────
