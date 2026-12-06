@@ -201,12 +201,12 @@ const AISCR=(l,t,w,h,r)=>'<div class="aiscr" style="left:'+l+'%;top:'+t+'%;width
 const SCRI=n=>AISCR(...SCRN[n]);
 const DEV=(cls,n,x,y,w,rot,sil)=>pc('dv '+cls,n,x,y,w,rot,SCRI(n),sil);
 // 스크랩북: 장면마다 종이 색이 바뀌고, 사진과 글이 좌우로 자리를 바꾼다
-const BLU='#2F6BFF',AX=[60,-860,60,-860],TX=[0,870,0,870];
+const BLU='#2F6BFF',AX=[60,0,60,-860],TX=[0,0,0,870],LX=[110,1010,110,110],LY=[486,150,486,486];   // 장면마다 구도가 다르다: 1 큰 주인공 / 2 아래로 깔린 책상 / 3 위아래로 넘치는 세로 띠 / 4 왼쪽 판
 const ART=(k,h)=>'<div class="art" style="left:'+AX[k]+'px">'+h+'</div>';
 const il3='<i class="il" style="left:22%;top:34%;width:52%"></i><i class="il" style="left:22%;top:48%;width:40%"></i><i class="il" style="left:22%;top:62%;width:46%"></i>';
 const TXS=(s,k)=>'<div class="tx" style="left:'+TX[k]+'px">'+el('lab st',110,120,-3,'상황 '+(k+1))+el('lab tg',290,128,2,'실천해요')
  +el('ran',104,220,0,RAN(s.title,s.title.length>5?128:156,31+k*7),'width:900px')+SU(110,440,560)
- +(()=>{let y=486;return s.lines.map((l,i)=>{const r=l.split('/').length,h=el('ln',110,y,[-1.2,.8,-.6][i],l.split('/').map(x=>W(x.trim())).join('<br>'));y+=r*80+16+22;return h}).join('')})()+'</div>';
+ +(()=>{let y=LY[k];return s.lines.map((l,i)=>{const r=l.split('/').length,h=el('ln',LX[k],y,[-1.2,.8,-.6][i],l.split('/').map(x=>W(x.trim())).join('<br>'));y+=r*80+16+22;return h}).join('')})()+'</div>';
 $('#sin').innerHTML=paper('bk',930,140,900,790,AC2,21,-2)+paper('bk',1480,540,380,360,BL,23,6)+'<div class="ht" style="left:1560px;top:90px;width:300px;height:300px"></div>'
  +pc('i0','bag',990,170,340,-8)+pc('i1','note',1330,160,300,7)+pc('i2','test',1570,330,260,10)+pc('i3','etab',955,540,300,-8,SCRI('etab'))+pc('i4','glass',1430,480,180,-6)+pc('i5','key',1630,660,210,12)+pc('i6','pencils',1275,440,110,20)+pc('i7','kid',1180,560,250,-4)
  +tape(1040,160,150,-20)+tape(1650,320,140,14)+star(905,440,120,WH,-12)+star(1770,160,90,BL,14)+'<div class="bar2" data-r="-6" style="left:1250px;top:905px;width:180px"></div>'
@@ -216,15 +216,16 @@ const A=[
  paper('bk',920,140,900,790,AC2,41,-2)+'<div class="ht" style="left:1560px;top:120px;width:280px;height:280px"></div>'
  +pc('nt','note',1470,170,300,8)+DEV('','etab',985,360,600,-5)+pc('kd','kid',1500,470,300,3)
  +el('stk s1',1090,215,-10,'허락!')+star(1740,890,80,WH,10),
- // 2 과제 수행: 태블릿은 꺼져 옆으로 물러나고, 공책에 글이 써진다
- paper('bk',920,140,900,790,BL,51,2)+paper('gp',1380,170,400,300,WH,53,6,'<div class="gridp" style="inset:0"></div>')
- +DEV('','etab',960,165,330,-12)+pc('nt','note',1150,330,560,4,RIG('w1',108,112,270,250,4,11,'#35353f','pencil',96,2.8,[.2,.05],205))+pc('pcs','pencils',1010,600,120,-14)
- +el('stk y s1',1420,200,8,'스스로!')+star(960,860,90,AC2,-10),
- // 3 평가 및 시험: 시험지에 "내 실력" 동그라미, 태블릿은 금지 표시와 함께 밀려난다
- paper('bk',920,140,900,790,WH,61,-1.5,'<div class="gridp" style="inset:0;opacity:.6"></div>')+'<div class="ht" style="left:1560px;top:560px;width:260px;height:260px"></div>'
- +pc('ts','test',1010,190,480,-4)+tape(1170,180,160,-4)+pc('gl','glass',1560,190,200,7)+DEV('','etab',1440,560,340,8)
- +'<svg class="scr r rg" style="left:960px;top:170px;width:590px;height:640px;stroke-width:10" viewBox="0 0 590 640"><path pathLength="1" d="M300 14c170-10 280 120 276 306S470 630 290 624 12 500 18 316 110 26 320 18"/></svg>'
- +el('stk y s1',1300,150,8,'내 실력')+el('stk s2',1000,740,-8,'스스로!')+star(1740,860,90,AC2,10),
+ // 2 과제 수행: 책상을 위에서 내려다본 구도. 태블릿은 꺼져 옆으로 물러나고, 공책에 글이 써진다
+ paper('bk',30,520,1860,640,BL,51,-1)+paper('gp',1290,470,470,340,WH,53,5,'<div class="gridp" style="inset:0"></div>')
+ +pc('bg','bag',80,560,370,-8)+pc('pcs','pencils',480,650,130,-14)+DEV('','etab',1370,610,400,9)
+ +pc('nt','note',650,460,640,3,RIG('w1',154,160,384,356,4,11,'#35353f','pencil',136,2.8,[.2,.05],205))
+ +el('stk y s1',1150,455,8,'스스로!')+star(1780,930,90,AC2,-10),
+ // 3 평가 및 시험: 위아래로 넘치는 세로 띠. 시험지에 "내 실력" 동그라미, 태블릿은 금지 표시와 함께 밀려난다
+ paper('bk',1040,-70,770,1230,WH,61,-1.5,'<div class="gridp" style="inset:0;opacity:.6"></div>')+'<div class="ht" style="left:1500px;top:690px;width:280px;height:280px"></div>'
+ +pc('ts','test',1090,150,590,-4)+tape(1290,140,160,-4)+pc('gl','glass',1570,600,190,7)+DEV('','etab',1090,720,400,-7)
+ +'<svg class="scr r rg" style="left:1030px;top:110px;width:720px;height:790px;stroke-width:10" viewBox="0 0 590 640"><path pathLength="1" d="M300 14c170-10 280 120 276 306S470 630 290 624 12 500 18 316 110 26 320 18"/></svg>'
+ +el('stk y s1',1500,95,8,'내 실력')+el('stk s2',1500,900,-8,'스스로!')+star(1070,620,90,AC2,10),
  // 4 학교 밖: 잠겨 있던 태블릿이 "허락"과 "함께"에서 열린다
  paper('bk',920,140,900,790,BLU,71,2)+'<div class="sunc cr" style="left:1440px;top:160px;width:340px;height:340px;border-radius:50%;background-color:'+AC2+'"></div>'
  +pc('ky','key',975,170,270,-8)+DEV('','etab',980,440,560,-5)+pc('sh','pinky',1400,230,420,4)
@@ -309,20 +310,20 @@ IN('#sin .i7',D.intro.m+.1,0,620,{spin:0,sc:1,d:.3});tl.to('#sin .i7',{rotation:
 IN('#sin .tape',1.3,0,-60,{st:.2});IN('#sin .star,#sin .bar2',2.0,0,-90,{st:.16,spin:40,sc:1.8});OPENAN();
 D.steps.forEach((s,k)=>{const t=TS[k+1],sc='#s'+k,L=s.L,LE=L[L.length-1][1],Sd=s.dur,d=k%2?-1:1;
  TXL(sc,t,s);CAM(sc,t,Sd);IN(sc+' .lab.st',t+.15,-260*d,0,{spin:-8});IN(sc+' .lab.tg',t+.35,-200*d,0,{spin:6});
- IN(sc+' .bk',t+.12,700*d,0,{spin:-8});IN(sc+' .gp',t+.35,300,-300,{spin:16});tl.fromTo(sc+' .ht,'+sc+' .sunc',{scale:0},{scale:1,duration:.3,ease:ST4},t+.3).set(sc+' .stk',{autoAlpha:0},t);
+ IN(sc+' .bk',t+.12,k===1?0:700*d,k===1?700:0,{spin:k===1?-3:-8});IN(sc+' .gp',t+.35,300,-300,{spin:16});tl.fromTo(sc+' .ht,'+sc+' .sunc',{scale:0},{scale:1,duration:.3,ease:ST4},t+.3).set(sc+' .stk,'+sc+' .star',{autoAlpha:0},t);
  const dv=sc+' .dv';
  if(k===0){SCRS(dv,t,'off');IN(dv,t+s.ts,-600,200,{spin:-14,sc:1.3});
   tl.set(sc+' .kd',{autoAlpha:0},t);IN(sc+' .kd',t+L[0][0]+.1,0,700,{spin:0,sc:1,d:.3});tl.to(sc+' .kd',{rotation:'+=7',duration:.14,yoyo:true,repeat:5,ease:'steps(2)',transformOrigin:'50% 90%'},t+L[0][0]+.5);
   const ta=t+WAT(s,0,'허락')+.12;POP(sc+' .s1',ta);SCRS(dv,ta+.2,'chat');tl.to(dv,{scale:1.06,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},ta+.2);
   IN(sc+' .nt',t+WAT(s,1,'설명'),500,-300,{spin:18,sc:1.4});tl.to(sc+' .nt',{rotation:'+=4',duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+WAT(s,1,'학습'));
   SCRS(dv,t+WAT(s,2,'알맞게')+.15,'ok');IN(sc+' .star',t+LE+.25,0,-90,{spin:40,sc:1.8});BOP(sc+' .kd',t+LE+.3,t+Sd-.5,{y:-22})}
- if(k===1){SCRS(dv,t,'chat');IN(dv,t+s.ts,-500,-300,{spin:-18,sc:1.4});IN(sc+' .nt',t+L[0][0],500,300,{spin:16,sc:1.4});IN(sc+' .pcs',t+L[0][0]+.3,-300,300,{spin:-20});
-  const ta=t+WAT(s,0,'스스로');SCRS(dv,ta,'off');tl.to(dv,{x:-70,y:-30,rotation:'-=10',scale:.86,duration:.3,ease:ST4},ta);POP(sc+' .s1',ta+.15);
+ if(k===1){SCRS(dv,t,'chat');IN(sc+' .bg',t+s.ts,-500,300,{spin:-18,sc:1.4});IN(dv,t+s.ts+BT/2,500,300,{spin:18,sc:1.4});IN(sc+' .nt',t+L[0][0],0,600,{spin:10,sc:1.3});IN(sc+' .pcs',t+L[0][0]+.3,-300,300,{spin:-20});
+  const ta=t+WAT(s,0,'스스로');SCRS(dv,ta,'off');tl.to(dv,{x:90,y:50,rotation:'+=9',scale:.86,duration:.3,ease:ST4},ta);POP(sc+' .s1',ta+.15);
   WRITE(sc,'w1',ta+.2,t+LE-.1);tl.to(sc+' .nt',{scale:1.05,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+WAT(s,1,'약속'));
   IN(sc+' .star',t+LE+.25,0,-90,{spin:40,sc:1.8});BOP(sc+' .nt',t+LE+.3,t+Sd-.5,{y:-14})}
  if(k===2){SCRS(dv,t,'chat');IN(sc+' .ts',t+s.ts,-300,-600,{spin:-18,sc:1.4});IN(sc+' .tape',t+s.ts+.4,0,-60);IN(dv,t+s.ts+BT,500,400,{spin:16,sc:1.3});
   const tb=t+WAT(s,0,'실력');DRAW(sc+' .rg',tb,.6);POP(sc+' .s1',tb+.35);IN(sc+' .gl',t+WAT(s,1,'소중한'),500,0,{spin:18});tl.to(sc+' .gl',{rotation:'+=180',duration:.4,ease:ST4},t+WAT(s,1,'과정')+.1);
-  const tc=t+WAT(s,2,'스스로');SCRS(dv,tc-.25,'no');tl.to(dv,{x:70,y:70,rotation:'+=12',scale:.86,duration:.3,ease:ST4},tc);POP(sc+' .s2',tc+.1);
+  const tc=t+WAT(s,2,'스스로');SCRS(dv,tc-.25,'no');tl.to(dv,{x:-30,y:70,rotation:'-=9',scale:.86,duration:.3,ease:ST4},tc);POP(sc+' .s2',tc+.1);
   tl.to(sc+' .ts',{scale:1.06,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+LE+.05);IN(sc+' .star',t+LE+.25,0,-90,{spin:40,sc:1.8});BOP(sc+' .ts',t+LE+.4,t+Sd-.5,{y:-14})}
  if(k===3){SCRS(dv,t,'lock');IN(sc+' .ky',t+s.ts,-300,-600,{spin:-24,sc:1.4});tl.to(sc+' .ky',{rotation:'+=14',duration:BT/2,yoyo:true,repeat:5,ease:'steps(3)',transformOrigin:'40% 8%'},t+s.ts+.4);
   IN(dv,t+WAT(s,0,'생성형'),-500,400,{spin:-14,sc:1.3});IN(sc+' .sh',t+WAT(s,1,'부모님'),600,0,{spin:16});tl.to(sc+' .sh',{y:-40,duration:.12,yoyo:true,repeat:3,ease:'steps(2)'},t+WAT(s,1,'부모님')+.35);
