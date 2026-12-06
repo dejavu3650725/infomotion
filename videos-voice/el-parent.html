@@ -166,7 +166,7 @@ const VFX=({el:VFX_EL,
 D.steps.forEach((s,k)=>{const t=T0+k*S,c='#c'+k,x0=120+k*570,T1=s.t1||1.4,T2=s.t2||2.6,TE=s.te||3.4;
  // 칸이 화면 가득 커진다
  tl.set(c,{zIndex:5},t).to(c+' .fill',{scaleY:1,duration:.5,ease:'power2.out'},t)
-   .to(c,{left:120,width:1680,duration:.6,ease:'power3.inOut'},t+.12)
+   .to(c,{left:120,width:1680,duration:.6,ease:'power3.inOut'},t+.12).to('.col:not('+c+'),.arr',{opacity:0,duration:.12},t+.6)
    .to(c+' .sum',{autoAlpha:0,duration:.2},t+.1)
    .set(c+' .big',{color:FG[k]},t).fromTo(c+' .big',{autoAlpha:0},{autoAlpha:1,duration:.3},t+.45)
    .fromTo(c+' .big .st',{scale:0,transformOrigin:'0% 50%'},{scale:1,duration:.4,ease:'back.out(2.4)'},t+.5)
@@ -182,7 +182,7 @@ D.steps.forEach((s,k)=>{const t=T0+k*S,c='#c'+k,x0=120+k*570,T1=s.t1||1.4,T2=s.t
  tl.call(()=>mas.src=WOW,null,t+TE+.3).call(()=>mas.src=SM,null,t+TE+2).to('#mas',{y:206,duration:.2,yoyo:true,repeat:1,ease:'power2.out'},t+TE+.3);
  // 제자리로 줄어들고, 요약만 남는다
  tl.to(c+' .big',{autoAlpha:0,duration:.22},t+S-.95).to('#mas',{autoAlpha:0,y:150,duration:.2},t+S-.95)
-   .to(c,{left:x0,width:540,duration:.5,ease:'power3.inOut'},t+S-.8)
+   .to('.col:not('+c+'),.arr',{opacity:1,duration:.12},t+S-.86).to(c,{left:x0,width:540,duration:.5,ease:'power3.inOut'},t+S-.8)
    .set(c+' .sum',{color:FG[k]},t+S-.8).set(c+' .sk',{autoAlpha:1},t+S-.8).set(c+' .ic',{autoAlpha:1},t+S-.8).to(c+' .sum',{autoAlpha:1,duration:.3},t+S-.5)
    .to(c+' .ic svg *',{strokeDashoffset:0,duration:.5,stagger:.06,ease:'power2.inOut'},t+S-.5).set(c,{zIndex:1},t+S-.25);
  if(k<2) tl.fromTo('#a'+k,{autoAlpha:0,scale:0},{autoAlpha:1,scale:1,duration:.35,ease:POP},t+S-.3);

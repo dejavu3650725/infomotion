@@ -127,7 +127,7 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .tx{color:var(--fg)}
 .ran.big{gap:0;flex-wrap:nowrap}
 .ran.big .rc{padding:0;box-shadow:none;font-family:var(--d4);letter-spacing:-.03em;line-height:.98}
-.ran.big .rc.iv{background:var(--hl);color:var(--hlf);padding:.02em .08em 0;margin:0 .03em}
+.ran.big .rc.iv{background:none;color:var(--hl);padding:0;margin:0}.ran.big .ivg{position:relative!important;display:inline-flex;gap:inherit}.ran.big .ivg::after{content:'';position:absolute;left:6px;right:6px;bottom:12px;height:15px;background:var(--hl)}#end .credit{right:auto!important;width:1030px!important}
 .ran.big .sp{width:.26em}
 .pno2{font-family:var(--d4);font-size:50px;line-height:1;padding:12px 22px 8px;border:5px solid var(--fg);color:var(--fg);white-space:nowrap}
 .ptg{font-family:var(--d4);font-size:50px;line-height:1;padding:17px 24px 13px;background:var(--fg);color:var(--bgc);white-space:nowrap}
@@ -248,7 +248,7 @@ const HT=(x,y,s)=>'<div class="ht" style="left:'+x+'px;top:'+y+'px;width:'+s+'px
 const BLK=(cls,x,y,r,t,fs)=>el('blk '+cls,x,y,r,t,fs?'font-size:'+fs+'px':'');
 const ONP=(x,y,t,fs,col,r)=>'<b class="onp" style="left:'+x+'%;top:'+y+'%;font-size:'+fs+'px;color:'+(col||INK)+';rotate:'+(r||0)+'deg">'+t+'</b>';
 // 통글자 제목. |낱말| 은 색을 뒤집는다
-const BIG=(str,size)=>{let iv=0;return [...str].map(ch=>{if(ch==='|'){iv=!iv;return ''}if(ch===' ')return '<span class="sp" style="width:'+Math.round(size*.26)+'px"></span>';if(ch==='/')return '<span class="br"></span>';return '<span class="rc'+(iv?' iv':'')+'" data-r="0" style="font-size:'+size+'px">'+ch+'</span>'}).join('')};
+const BIG=(str,size)=>{let iv=0;return [...str].map(ch=>{if(ch==='|'){iv=!iv;return iv?'<span class="ivg">':'</span>'}if(ch===' ')return '<span class="sp" style="width:'+Math.round(size*.26)+'px"></span>';if(ch==='/')return '<span class="br"></span>';return '<span class="rc'+(iv?' iv':'')+'" data-r="0" style="font-size:'+size+'px">'+ch+'</span>'}).join('')};
 // 바탕 구성 세 가지: 0 큰 원과 사선 띠, 1 기운 네모와 줄무늬, 2 화면 밖으로 나간 반원
 const BGV=(v,t,L)=>[SH('c1',1000,100,840,840,t[4],0,1)+SH('b2',L?960:1730,-160,110,760,t[1],L?-24:24)+HT(1500,620,420),
  SH('c1',1040,150,760,760,t[4],-9)+[0,1,2,3,4].map(i=>SH('b2',920+i*46,860,22,260,t[1],0)).join('')+HT(1560,40,320),
@@ -358,6 +358,10 @@ const TSCREEN=(k,rect)=>{const t=TS[k+2],[x,y,w,h]=rect||[760,390,400,300],e=TXE
 // 3 쪽 넘기기: 모눈종이 한 장이 아래에서 올라와 덮고 위로 넘어간다
 const TFLIP=(k,o)=>{const t=TS[k+2],e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div><u></u>');
  tl.set(e,{autoAlpha:1},t-.3).fromTo(e,{y:1200,rotation:5},{y:-60,rotation:-1.5,duration:.3,ease:'steps(5)'},t-.3);SWAP(k,t);tl.to(e,{y:-1420,rotation:-6,duration:.34,ease:'steps(5)'},t+.1).set(e,{autoAlpha:0},t+.46)};
+// 3-1 종이 한 장: 글자 없이, 종이 한 장이 천천히 지나가며 덮고 걷힌다. 초등 스크랩북용. dir: up(아래에서 위로) left(오른쪽에서 왼쪽으로) down
+const TSHEET=(k,o)=>{const t=TS[k+2],d=(o&&o.dir)||'up',e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),((o&&o.grid)?'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div>':'')+'<u></u>'),
+ A=d==='up'?{x:0,y:1260}:d==='down'?{x:0,y:-1380}:{x:2260,y:-60},Z=d==='up'?{y:-1440}:d==='down'?{y:1260}:{x:-2300};
+ tl.set(e,{autoAlpha:1},t-.52).fromTo(e,{...A,rotation:d==='left'?1.2:2},{x:0,y:-60,rotation:0,duration:.48,ease:'power2.inOut'},t-.52);SWAP(k,t);tl.to(e,{...Z,rotation:-1.5,duration:.52,ease:'power2.inOut'},t+.1).set(e,{autoAlpha:0,x:0,y:0},t+.64)};
 // 4 찢고 맞물리기: 찢긴 종이 두 장이 양쪽에서 닫혔다가 다시 갈라진다
 const TTEAR=(k,o)=>{const t=TS[k+2],c=(o&&o.col)||INK,a=TXE('tta cr','left:-80px;width:1090px;background-color:'+c+';clip-path:'+JAG(71+k,0)),b=TXE('tta cr','left:930px;width:1090px;background-color:'+((o&&o.col2)||c)+';clip-path:'+JAG(83+k,1));
  tl.set([a,b],{autoAlpha:1},t-.26).fromTo(a,{x:-1150},{x:0,duration:.26,ease:ST4},t-.26).fromTo(b,{x:1150},{x:0,duration:.26,ease:ST4},t-.26);SWAP(k,t);

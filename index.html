@@ -245,12 +245,13 @@ header b.wm{font-weight:800;font-size:18px;letter-spacing:-.03em;display:flex;al
 @media (prefers-reduced-motion:reduce){.tg.go{animation:tgf .55s ease-out both!important}}
 body.dlgon main,body.dlgon footer,body.dlgon>header{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.ld .ring{animation:ldr .8s linear infinite!important}}
+.nw{white-space:nowrap}@media (max-width:640px){.pcx{display:none}}
 </style></head><body class="top zero">
 <div class="intro" aria-hidden="true"><span class="cap num">안내문 1 / 1</span><div class="txt" id="itxt"></div><div class="q"><span>끝까지 읽으셨나요?</span></div></div>
 <header><img src="mark.svg" alt=""><b class="wm">Infomotion<span>상영관</span></b><nav><a href="#videos">영상</a><a href="#more">다른 자료</a><a href="#grow">문장</a><a href="#how">방법</a><a class="hcta" href="#videos"><i></i>영상 보기</a></nav></header>
 <main>
 <section class="hero" id="top">
- <div class="meta fd num" style="--d:2.35s"><span>가이드라인 v1.0의 문장, 원문 그대로</span><span>초등학교 · 중학교 · 고등학교</span><span>모션 그래픽 18편 · A 그림 9 · B 사진 9</span></div>
+ <div class="meta fd num" style="--d:2.35s"><span class="nw">가이드라인<i class="pcx"> v1.0의 문장,</i> 원문 그대로</span><span>초등학교 · 중학교 · 고등학교</span><span class="nw">모션 그래픽 18편<i class="pcx"> · A 그림 9 · B 사진 9</i></span></div>
  <h1 aria-label="정보를 살아 움직이게 하다, AI 모션 그래픽 디자인"><span class="ln" aria-hidden="true"><span style="--d:1.75s">정보를</span></span><span class="ln" aria-hidden="true"><span class="mv" id="mv" style="--d:1.9s">살아 움직이게</span><span class="hd" style="--d:2.02s"> 하다,</span></span></h1>
  <div class="hrow">
   <p class="tag fd" style="--d:2.45s">읽히지 않는 안내문을,<br>한눈에 이해되는 영상과 웹앱으로.</p>
@@ -334,7 +335,7 @@ function prep(k,w){
    const go=()=>{if(k!==pxK||!gating)return;const v=V();try{pa.currentTime=0}catch(e){}pa.muted=pxMute;const q=pa.play();q&&q.catch&&q.catch(()=>{});if(v){v.tl.timeScale(1);v.tl.play(0)}pxS=performance.now();icon(d);reveal()};
    if(pa.readyState>2)go();else{pa.addEventListener("canplaythrough",go,{once:true});setTimeout(go,1600)}};
   if(!a){gating=false;w.__tl.play(0);reveal();return}
-  if(w.__start){gating=false;const mb=d.getElementById("mute");if(mb&&mb.classList.contains("wait")){try{w.dispatchEvent(new w.KeyboardEvent("keydown",{key:"m"}))}catch(e){w.__start(true)}}else w.__start(true);setTimeout(()=>{if(k!==pxK)return;if(a.paused)viaPx();else reveal()},320)}
+  if(w.__start){try{w.__start(false)}catch(e){}try{w.__tl.pause(0)}catch(e){}viaPx()}   // 학생용 그림 영상은 소리가 시계라, 안쪽 소리가 늦게 막히면 멈추거나 처음으로 돌아갔다. 언제나 바깥에서 대신 튼다
   else{gating=false;let p;try{a.currentTime=0;p=a.play()}catch(e){}(p&&p.then?p:Promise.reject()).then(()=>{if(k!==pxK)return;w.__tl.play(0);reveal()}).catch(viaPx)}})}
 function tap(){toggle();const v=V();if(v)flash(!v.tl.paused())}
 function flash(playing){const t=$("#tg");t.className="tg "+(playing?"p":"s");void t.offsetWidth;t.classList.add("go")}

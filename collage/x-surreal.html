@@ -344,6 +344,10 @@ const TSCREEN=(k,rect)=>{const t=TS[k+2],[x,y,w,h]=rect||[760,390,400,300],e=TXE
 // 3 쪽 넘기기: 모눈종이 한 장이 아래에서 올라와 덮고 위로 넘어간다
 const TFLIP=(k,o)=>{const t=TS[k+2],e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div><u></u>');
  tl.set(e,{autoAlpha:1},t-.3).fromTo(e,{y:1200,rotation:5},{y:-60,rotation:-1.5,duration:.3,ease:'steps(5)'},t-.3);SWAP(k,t);tl.to(e,{y:-1420,rotation:-6,duration:.34,ease:'steps(5)'},t+.1).set(e,{autoAlpha:0},t+.46)};
+// 3-1 종이 한 장: 글자 없이, 종이 한 장이 천천히 지나가며 덮고 걷힌다. 초등 스크랩북용. dir: up(아래에서 위로) left(오른쪽에서 왼쪽으로) down
+const TSHEET=(k,o)=>{const t=TS[k+2],d=(o&&o.dir)||'up',e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),((o&&o.grid)?'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div>':'')+'<u></u>'),
+ A=d==='up'?{x:0,y:1260}:d==='down'?{x:0,y:-1380}:{x:2260,y:-60},Z=d==='up'?{y:-1440}:d==='down'?{y:1260}:{x:-2300};
+ tl.set(e,{autoAlpha:1},t-.52).fromTo(e,{...A,rotation:d==='left'?1.2:2},{x:0,y:-60,rotation:0,duration:.48,ease:'power2.inOut'},t-.52);SWAP(k,t);tl.to(e,{...Z,rotation:-1.5,duration:.52,ease:'power2.inOut'},t+.1).set(e,{autoAlpha:0,x:0,y:0},t+.64)};
 // 4 찢고 맞물리기: 찢긴 종이 두 장이 양쪽에서 닫혔다가 다시 갈라진다
 const TTEAR=(k,o)=>{const t=TS[k+2],c=(o&&o.col)||INK,a=TXE('tta cr','left:-80px;width:1090px;background-color:'+c+';clip-path:'+JAG(71+k,0)),b=TXE('tta cr','left:930px;width:1090px;background-color:'+((o&&o.col2)||c)+';clip-path:'+JAG(83+k,1));
  tl.set([a,b],{autoAlpha:1},t-.26).fromTo(a,{x:-1150},{x:0,duration:.26,ease:ST4},t-.26).fromTo(b,{x:1150},{x:0,duration:.26,ease:ST4},t-.26);SWAP(k,t);
@@ -403,17 +407,14 @@ const TMAG=(k,p)=>{const t=TS[k+2],A=SID(k),B=SID(k+1),o=p[0]+'px '+p[1]+'px';tl
 // 낯선 위치에 놓기: 앞 장면이 떠올라 나가고, 다음 장면이 기울어진 채 옆에서 와서 놓인다
 const TPLACE=k=>{const t=TS[k+2],A=SID(k),B=SID(k+1);tl.to(A,{y:-1250,rotation:-6,transformOrigin:'50% 50%',duration:.32,ease:'power2.in'},t-.32);SWAP(k,t);
  tl.fromTo(B,{x:2100,rotation:9,transformOrigin:'50% 50%'},{x:0,rotation:0,duration:.34,ease:'steps(6)',immediateRender:false},t)};
-// 복사: 머그잔 카드가 하나, 둘, 넷, 여덟으로 늘며 화면을 덮는다
-const TCOPY=k=>{const t=TS[k+2],es=[0,1,2,3,4,5,6,7].map(i=>TXE('tcp','left:'+((i%4)*480-1)+'px;top:'+(Math.floor(i/4)*540-1)+'px;background:'+((i+Math.floor(i/4))%2?AC2:'#FBF8F0'),'<img alt="" src="'+PHS.mug+'">'));
- [[0],[1],[2,3],[4,5,6,7]].forEach((g,n)=>g.forEach(i=>tl.set(es[i],{autoAlpha:1,scale:0},t-.44).to(es[i],{scale:1,duration:.09,ease:'steps(2)'},t-.44+n*.1)));
- es.forEach((e,i)=>tl.to(e,{scale:0,rotation:i%2?12:-12,duration:.14,ease:'steps(3)'},t+.08+(7-i)*.035).set(e,{autoAlpha:0,rotation:0},t+.5));SWAP(k,t)};
-// 데칼코마니: 종이를 반으로 접었다 펴면 다음 장면이 찍혀 있다
-const TFOLD=k=>{const t=TS[k+2],bl=m=>'<i style="left:'+(m?210:560)+'px;top:520px;width:230px;height:230px;background:'+INK+'"></i><i style="left:'+(m?230:640)+'px;top:260px;width:130px;height:130px;background:'+AC2+'"></i>',
- a=TXE('tfd','left:-40px',bl(0)),b=TXE('tfd','left:960px',bl(1)),l=TXE('tfl','');
- tl.set([a,b],{autoAlpha:1},t-.36).fromTo(a,{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.3,ease:'steps(5)'},t-.36).fromTo(b,{scaleX:0,transformOrigin:'100% 50%'},{scaleX:1,duration:.3,ease:'steps(5)'},t-.36).set(l,{autoAlpha:1},t-.06);SWAP(k,t);
- tl.set(a,{transformOrigin:'100% 50%'},t+.07).set(b,{transformOrigin:'0% 50%'},t+.07).set(l,{autoAlpha:0},t+.08).to(a,{scaleX:0,duration:.3,ease:'steps(5)'},t+.08).to(b,{scaleX:0,duration:.3,ease:'steps(5)'},t+.08).set([a,b],{autoAlpha:0},t+.4)};
+// 복사: 앞 장면이 왼쪽으로 밀려 나가고, 다음 장면이 오른쪽에서 밀고 들어온다
+const TPUSH=k=>{const t=TS[k+2],A=SID(k),B=SID(k+1);tl.to(A,{x:-2000,duration:.36,ease:'power2.in'},t-.36);SWAP(k,t);tl.fromTo(B,{x:2000},{x:0,duration:.4,ease:'power2.out',immediateRender:false},t)};
+// 데칼코마니: 종이 두 쪽이 가운데에서 만나 접혔다가, 가운데부터 다시 펴진다
+const TFOLD=k=>{const t=TS[k+2],a=TXE('tfd','left:-40px'),b=TXE('tfd','left:960px'),l=TXE('tfl','');
+ tl.set([a,b],{autoAlpha:1},t-.42).fromTo(a,{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.38,ease:'power2.inOut'},t-.42).fromTo(b,{scaleX:0,transformOrigin:'100% 50%'},{scaleX:1,duration:.38,ease:'power2.inOut'},t-.42).set(l,{autoAlpha:1},t-.05);SWAP(k,t);
+ tl.set(l,{autoAlpha:0},t+.1).to([a,b],{scaleX:0,duration:.42,ease:'power2.inOut'},t+.1).set([a,b],{autoAlpha:0},t+.54)};
 TRX[-1]=k=>TCLOUDS(k,1);TRX[0]=k=>TCIRC(k,{col:AC2,from:[1655,245],to:[1710,210]});TRX[1]=k=>TCHECK(k);TRX[2]=k=>TFLIP(k,{col:'#FBF8F0'});
-TRX[3]=k=>TMAG(k,[1405,560]);TRX[4]=k=>TPLACE(k);TRX[5]=k=>TCOPY(k);TRX[6]=k=>TFOLD(k);TRX[7]=k=>TCLOUDS(k,-1);
+TRX[3]=k=>TMAG(k,[1405,560]);TRX[4]=k=>TPLACE(k);TRX[5]=k=>TPUSH(k);TRX[6]=k=>TFOLD(k);TRX[7]=k=>TCLOUDS(k,-1);
 gsap.set('.mir',{scaleX:-1,transformOrigin:'0 0'});
 [0,1,2,3].forEach((n,i)=>IN('#sin .i'+n,.5+i*BT,[400,-400,500,-300][i],[500,400,300,500][i],{spin:[-22,20,24,-20][i],sc:1.5}));IN('#sin .moon',.2,0,-400,{spin:0,sc:1});IN('#sin .cl',.3,-300,0,{st:.2,spin:0,sc:1});IN('#sin .star',1.6,0,-90,{st:.16,spin:40,sc:1.8});
 FLOAT('#sin .pc',2.4,T0,-26);OPENAN();

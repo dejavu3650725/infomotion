@@ -105,6 +105,9 @@ html,body{height:100%;background:#101216;overflow:hidden}
 #tx .tfp{left:-110px;top:0;width:2140px;height:1300px;box-shadow:0 30px 0 rgba(22,22,26,.25)}#tx .tfp u{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,rgba(22,22,26,.16))}
 #tx .tdg{inset:-60px}#tx .tcc{width:100px;height:100px;border-radius:50%}#tx .tbr{left:-60px;width:2040px;height:400px}
 #tx .twd{inset:-60px;display:grid;place-items:center}#tx .twd b{position:relative;font-family:var(--d4);font-weight:400;font-size:330px;line-height:1;white-space:nowrap}
+#tx .tsh{left:-40px;width:2000px;height:590px;background:#0b0b0e}#tx .tsf{inset:0;background:#fff}
+#tx .tgl{left:-200px;width:2320px}
+#tx .tfm{left:-40px;top:0;width:2000px;height:160px;background:#0b0b0e}#tx .tfm i{position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;background:repeating-linear-gradient(90deg,#e9e6dc 0 56px,transparent 56px 120px);border-radius:8px}
 #tx .tta{top:-60px;height:1200px}
 .aiscr .dim{position:absolute;inset:0;background:linear-gradient(118deg,#0b0d13 0 46%,#161a25 46% 58%,#0b0d13 58%);opacity:0;visibility:hidden}
 .aiscr .g{position:absolute;inset:0;opacity:0;visibility:hidden}.aiscr .g svg{position:absolute;left:50%;top:50%;height:64%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
@@ -124,7 +127,7 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .tx{color:var(--fg)}
 .ran.big{gap:0;flex-wrap:nowrap}
 .ran.big .rc{padding:0;box-shadow:none;font-family:var(--d4);letter-spacing:-.03em;line-height:.98}
-.ran.big .rc.iv{background:var(--hl);color:var(--hlf);padding:.02em .08em 0;margin:0 .03em}
+.ran.big .rc.iv{background:none;color:var(--hl);padding:0;margin:0}.ran.big .ivg{position:relative!important;display:inline-flex;gap:inherit}.ran.big .ivg::after{content:'';position:absolute;left:6px;right:6px;bottom:12px;height:15px;background:var(--hl)}#end .credit{right:auto!important;width:1030px!important}
 .ran.big .sp{width:.26em}
 .pno2{font-family:var(--d4);font-size:50px;line-height:1;padding:12px 22px 8px;border:5px solid var(--fg);color:var(--fg);white-space:nowrap}
 .ptg{font-family:var(--d4);font-size:50px;line-height:1;padding:17px 24px 13px;background:var(--fg);color:var(--bgc);white-space:nowrap}
@@ -246,7 +249,7 @@ const HT=(x,y,s)=>'<div class="ht" style="left:'+x+'px;top:'+y+'px;width:'+s+'px
 const BLK=(cls,x,y,r,t,fs)=>el('blk '+cls,x,y,r,t,fs?'font-size:'+fs+'px':'');
 const ONP=(x,y,t,fs,col,r)=>'<b class="onp" style="left:'+x+'%;top:'+y+'%;font-size:'+fs+'px;color:'+(col||INK)+';rotate:'+(r||0)+'deg">'+t+'</b>';
 // 통글자 제목. |낱말| 은 색을 뒤집는다
-const BIG=(str,size)=>{let iv=0;return [...str].map(ch=>{if(ch==='|'){iv=!iv;return ''}if(ch===' ')return '<span class="sp" style="width:'+Math.round(size*.26)+'px"></span>';if(ch==='/')return '<span class="br"></span>';return '<span class="rc'+(iv?' iv':'')+'" data-r="0" style="font-size:'+size+'px">'+ch+'</span>'}).join('')};
+const BIG=(str,size)=>{let iv=0;return [...str].map(ch=>{if(ch==='|'){iv=!iv;return iv?'<span class="ivg">':'</span>'}if(ch===' ')return '<span class="sp" style="width:'+Math.round(size*.26)+'px"></span>';if(ch==='/')return '<span class="br"></span>';return '<span class="rc'+(iv?' iv':'')+'" data-r="0" style="font-size:'+size+'px">'+ch+'</span>'}).join('')};
 // 바탕 구성 세 가지: 0 큰 원과 사선 띠, 1 기운 네모와 줄무늬, 2 화면 밖으로 나간 반원
 const BGV=(v,t,L)=>[SH('c1',1000,100,840,840,t[4],0,1)+SH('b2',L?960:1730,-160,110,760,t[1],L?-24:24)+HT(1500,620,420),
  SH('c1',1040,150,760,760,t[4],-9)+[0,1,2,3,4].map(i=>SH('b2',920+i*46,860,22,260,t[1],0)).join('')+HT(1560,40,320),
@@ -358,6 +361,10 @@ const TSCREEN=(k,rect)=>{const t=TS[k+2],[x,y,w,h]=rect||[760,390,400,300],e=TXE
 // 3 쪽 넘기기: 모눈종이 한 장이 아래에서 올라와 덮고 위로 넘어간다
 const TFLIP=(k,o)=>{const t=TS[k+2],e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div><u></u>');
  tl.set(e,{autoAlpha:1},t-.3).fromTo(e,{y:1200,rotation:5},{y:-60,rotation:-1.5,duration:.3,ease:'steps(5)'},t-.3);SWAP(k,t);tl.to(e,{y:-1420,rotation:-6,duration:.34,ease:'steps(5)'},t+.1).set(e,{autoAlpha:0},t+.46)};
+// 3-1 종이 한 장: 글자 없이, 종이 한 장이 천천히 지나가며 덮고 걷힌다. 초등 스크랩북용. dir: up(아래에서 위로) left(오른쪽에서 왼쪽으로) down
+const TSHEET=(k,o)=>{const t=TS[k+2],d=(o&&o.dir)||'up',e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),((o&&o.grid)?'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div>':'')+'<u></u>'),
+ A=d==='up'?{x:0,y:1260}:d==='down'?{x:0,y:-1380}:{x:2260,y:-60},Z=d==='up'?{y:-1440}:d==='down'?{y:1260}:{x:-2300};
+ tl.set(e,{autoAlpha:1},t-.52).fromTo(e,{...A,rotation:d==='left'?1.2:2},{x:0,y:-60,rotation:0,duration:.48,ease:'power2.inOut'},t-.52);SWAP(k,t);tl.to(e,{...Z,rotation:-1.5,duration:.52,ease:'power2.inOut'},t+.1).set(e,{autoAlpha:0,x:0,y:0},t+.64)};
 // 4 찢고 맞물리기: 찢긴 종이 두 장이 양쪽에서 닫혔다가 다시 갈라진다
 const TTEAR=(k,o)=>{const t=TS[k+2],c=(o&&o.col)||INK,a=TXE('tta cr','left:-80px;width:1090px;background-color:'+c+';clip-path:'+JAG(71+k,0)),b=TXE('tta cr','left:930px;width:1090px;background-color:'+((o&&o.col2)||c)+';clip-path:'+JAG(83+k,1));
  tl.set([a,b],{autoAlpha:1},t-.26).fromTo(a,{x:-1150},{x:0,duration:.26,ease:ST4},t-.26).fromTo(b,{x:1150},{x:0,duration:.26,ease:ST4},t-.26);SWAP(k,t);
@@ -373,6 +380,16 @@ const TBARS=(k,o)=>{const t=TS[k+2],cs=(o&&o.cols)||[INK,AC2,WH],es=cs.map((c,i)
 const TWORD=(k,o)=>{const t=TS[k+2],s=D.steps[k+1],ttl=(o&&o.text)||(s&&s.title)||'',e=TXE('twd','background:'+((o&&o.col)||INK)+';color:'+((o&&o.fg)||WH),'<b style="font-size:'+Math.min(330,Math.floor(1500/Math.max(1,ttl.length)))+'px">'+ttl+'</b>');
  tl.set(e,{autoAlpha:1,xPercent:0},t-.26).fromTo(e,{scaleY:0},{scaleY:1,duration:.24,ease:'power3.in'},t-.26).fromTo(e.querySelector('b'),{scale:.6,letterSpacing:'.1em'},{scale:1,letterSpacing:'-.03em',duration:.5,ease:'power3.out'},t-.16);SWAP(k,t);
  tl.to(e,{xPercent:-112,duration:.34,ease:'power3.inOut'},t+.26).set(e,{autoAlpha:0},t+.62)};
+// ── 캠코더(Y2K)용 전환: 셔터 / 지직거림 / 필름 한 칸
+const TSHUT=(k)=>{const t=TS[k+2],a=TXE('tsh','top:-40px'),b=TXE('tsh','bottom:-40px'),f=TXE('tsf','');
+ tl.set([a,b],{autoAlpha:1},t-.16).fromTo(a,{yPercent:-100},{yPercent:0,duration:.16,ease:'steps(4)'},t-.16).fromTo(b,{yPercent:100},{yPercent:0,duration:.16,ease:'steps(4)'},t-.16);SWAP(k,t);
+ tl.set(f,{autoAlpha:.9},t+.06).to(f,{autoAlpha:0,duration:.22,ease:'power2.out'},t+.08).to(a,{yPercent:-100,duration:.2,ease:'steps(4)'},t+.1).to(b,{yPercent:100,duration:.2,ease:'steps(4)'},t+.1).set([a,b],{autoAlpha:0},t+.32)};
+const TGLITCH=(k,o)=>{const t=TS[k+2],cs=(o&&o.cols)||['#fff',AC2,'#0e0e12'],r=RND(41+k),A=SID(k),B=SID(k+1);
+ for(let i=0;i<10;i++){const e=TXE('tgl','background:'+cs[i%cs.length]+';top:'+Math.round(r()*1000)+'px;height:'+Math.round(24+r()*150)+'px'),t0=t-.24+i*.045;tl.set(e,{autoAlpha:i%3===2?.92:1,x:Math.round(r()*300-150)},t0).set(e,{x:Math.round(r()*300-150)},t0+.05).set(e,{autoAlpha:0},t0+.1+r()*.06)}
+ tl.to(A,{x:46,duration:.04,yoyo:true,repeat:5,ease:'steps(1)'},t-.24).set(A,{x:0},t);SWAP(k,t);tl.fromTo(B,{x:-40},{x:0,duration:.04,yoyo:true,repeat:3,ease:'steps(1)',immediateRender:false},t+.01).set(B,{x:0},t+.2)};
+const TFILM=(k)=>{const t=TS[k+2],A=SID(k),B=SID(k+1),e=TXE('tfm','','<i></i>'),d=.44;
+ tl.set(B,{autoAlpha:1,y:1240},t-d/2).set(e,{autoAlpha:1},t-d/2).to(A,{y:-1240,duration:d,ease:'power3.inOut'},t-d/2).to(B,{y:0,duration:d,ease:'power3.inOut'},t-d/2).fromTo(e,{y:1080},{y:-160,duration:d,ease:'power3.inOut'},t-d/2)
+  .set(A,{autoAlpha:0,y:0},t+d/2).set(e,{autoAlpha:0},t+d/2)};
 const NEXT=k=>{if(TRX[k]){TRX[k](k);return}const t=TS[k+2];WIPE(t);tl.set(SID(k),{autoAlpha:0},t-.05).set(SID(k+1),{autoAlpha:1},t-.05)};   // k=-1: 여는 장면 → 첫 장면
 const OPENAN=()=>{const ws=$$('#sin .o1 .w'),cs=$$('#sin .o2 .rc'),a=D.intro.a,m=D.intro.m;
  IN('#sin .lab.sm',.15,-300,0);CAM('#sin',0,T0);
