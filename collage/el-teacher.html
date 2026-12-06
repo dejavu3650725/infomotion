@@ -99,6 +99,10 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .aiscr .ba{display:block;background:#fff;border-radius:16px 16px 16px 4px}
 .aiscr .ba::after{content:"";position:absolute;left:24%;right:10%;top:22%;bottom:22%;background:repeating-linear-gradient(#c9ced9 0 22%,transparent 22% 39%)}
 .aiscr .bq::after{content:"";position:absolute;left:12%;right:12%;top:30%;bottom:30%;background:repeating-linear-gradient(rgba(255,255,255,.9) 0 34%,transparent 34% 66%)}
+.aiscr .dim{position:absolute;inset:0;background:linear-gradient(118deg,#0b0d13 0 46%,#161a25 46% 58%,#0b0d13 58%);opacity:0;visibility:hidden}
+.aiscr .g{position:absolute;inset:0;opacity:0;visibility:hidden}.aiscr .g svg{position:absolute;left:50%;top:50%;height:64%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+.aiscr .g-ok{inset:auto 5% 20% auto;width:26%;height:auto;aspect-ratio:1}.aiscr .g-ok svg{height:100%}
+.aiscr .bi{position:absolute}.aiscr .car{position:absolute;left:7%;top:22%;bottom:22%;width:2.2%;min-width:3px;background:#fff;border-radius:2px;opacity:0;visibility:hidden}
 .aiscr .bi{display:block;background:#2c3550;border-radius:99px}
 .aiscr svg{overflow:visible}
 #end .mini .lab{font-size:27px}
@@ -108,7 +112,7 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .lab.tg{background:var(--ink)}
 .scr.y{stroke:var(--bl)}
 
-</style><style>/*wkfix1*/
+/*wkfix1*/
 /* 사파리(아이폰): br에 위치 지정이 걸리면 줄이 바뀌지 않는다 */
 br{position:static!important}
 /* 사파리(아이폰): 배경 합성(multiply)이 적용되지 않아 종이 색이 사라진다. 그림자만 남긴 투명 질감 그림(이음매 없음)으로 바꿔 합성 없이 같은 결과를 낸다 */
@@ -119,7 +123,7 @@ br{position:static!important}
  <div id="kr"></div>
  <div class="cnr cr" id="cn1" style="left:-160px;top:-210px;width:520px;height:330px;background-color:#1F5FFF"></div><div class="cnr cr" id="cn2" style="left:-120px;top:1010px;width:900px;height:200px;background-color:#16161A"></div><div class="ht" id="htc" style="position:absolute;left:640px;top:965px;width:190px;height:190px"></div>
  <div class="sc" id="sin"></div>
- <div class="sc" id="s0"></div><div class="sc" id="s1"></div><div class="sc" id="s2"></div><div class="sc" id="s3"></div><div class="sc" id="s4"></div>
+ <div class="sc" id="s0"></div><div class="sc" id="s1"></div><div class="sc" id="s2"></div><div class="sc" id="s3"></div><div class="sc" id="s4"></div><div class="sc" id="s5"></div><div class="sc" id="s6"></div><div class="sc" id="s7"></div>
  <div class="sc" id="end"></div>
  <div id="wp"><i class="cr" id="wpb"></i><i class="cr" id="wpa"></i><i class="cr" id="wpw"></i></div>
  <div id="grain"></div>
@@ -186,8 +190,14 @@ const RIG=(cls,x,y,w,h,rows,seed,col,tool,tw,ar,tip,rot,custom)=>'<svg class="sc
  +(tool?'<div class="pno '+cls+'p" style="left:'+x+'px;top:'+y+'px"><div class="pnw" style="left:0;top:0"><div class="pc" style="left:'+(-tip[0]*tw).toFixed(1)+'px;top:'+(-tip[1]*tw*ar).toFixed(1)+'px;width:'+tw+'px;transform-origin:'+tip[0]*100+'% '+tip[1]*100+'%;rotate:'+rot+'deg"><img class="bl" alt="" src="'+PHS[tool]+'"></div></div></div>':'');
 // 기기 화면: 글자 없는 AI 대화 화면(질문 말풍선, 반짝이 표시가 붙은 답 말풍선, 입력 칸). 실제 서비스 화면을 본뜨지 않는다
 const SCRN={etab:[10,14,80,65],xlaptop:[15,9,70,64],xphone:[15,10,70,80],xtab:[7.5,11,76,77],mtab:[10.5,3,78,66],ctab:[2.5,4,66,88],phone:[4,6,90,84],phone2:[3,6,93,84],tab:[3,5,93,86],laptop:[10,5,80,68.6]};
+const GLY={lock:'<svg viewBox="0 0 100 100"><rect x="22" y="44" width="56" height="44" rx="9" fill="#FFD23F"/><path d="M34 46V33a16 16 0 0 1 32 0v13" fill="none" stroke="#FFD23F" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="64" r="6" fill="#1b2233"/><rect x="47.5" y="64" width="5" height="12" rx="2" fill="#1b2233"/></svg>',
+ ok:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#35C46B"/><path d="m30 52 14 14 27-32" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ q:'<svg viewBox="0 0 100 100"><path d="M33 36c0-12 8-19 18-19s18 7 18 17c0 14-17 15-17 30" fill="none" stroke="#FFD23F" stroke-width="12" stroke-linecap="round"/><circle cx="52" cy="82" r="7.5" fill="#FFD23F"/></svg>',
+ no:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#FF5A4E" stroke-width="10"/><path d="M24 76 76 24" stroke="#FF5A4E" stroke-width="10" stroke-linecap="round"/></svg>'};
+// 기기 화면: 꺼짐(off) / 묻기 전(ask: 입력 칸만) / 물음(q) / 문답(chat) / 잠김(lock) / 확인(ok) / 의심(doubt) / 쓰지 않음(no). 장면 코드에서 SCRS로 바꾼다.
 const AISCR=(l,t,w,h,r)=>'<div class="aiscr" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%;rotate:'+(r||0)+'deg"><i class="bq" style="right:6%;top:9%;width:44%;height:21%"></i><i class="ba" style="left:6%;top:38%;width:64%;height:36%"></i>'
- +'<svg viewBox="0 0 100 100" style="left:8.5%;top:46%;width:9%;height:20%"><path d="M50 2C54 34 66 46 98 50 66 54 54 66 50 98 46 66 34 54 2 50 34 46 46 34 50 2Z" fill="#FFD23F"/></svg><i class="bi" style="left:6%;right:6%;bottom:7%;height:11%"></i></div>';
+ +'<svg class="sp" viewBox="0 0 100 100" style="left:8.5%;top:46%;width:9%;height:20%"><path d="M50 2C54 34 66 46 98 50 66 54 54 66 50 98 46 66 34 54 2 50 34 46 46 34 50 2Z" fill="#FFD23F"/></svg><i class="bi" style="left:6%;right:6%;bottom:7%;height:11%"><em class="car"></em></i>'
+ +'<u class="dim"></u>'+Object.keys(GLY).map(k=>'<b class="g g-'+k+'">'+GLY[k]+'</b>').join('')+'</div>';
 const SCRI=n=>AISCR(...SCRN[n]);
 const DEV=(cls,n,x,y,w,rot,sil)=>pc('dv '+cls,n,x,y,w,rot,SCRI(n),sil);
 // 조각 맞추기: 사진마다 세 조각으로 잘라 두었다가 박자에 맞춰 맞춘다
@@ -232,6 +242,17 @@ const FRAG=(sel,t)=>{const F=[[-320,-200,-22],[40,-520,14],[340,220,20]];$$(sel+
 const CAM=(sc,t,d)=>tl.fromTo(sc,{scale:1,rotation:0,transformOrigin:'62% 52%'},{scale:1.05,rotation:-.5,duration:d,ease:'steps('+Math.round(d*2)+')'},t);
 const DRAW=(sel,t,d)=>tl.fromTo(sel+' path',{strokeDashoffset:1},{strokeDashoffset:0,duration:d||.45,ease:'steps(6)'},t);
 const WIPE=t=>tl.set('#wp',{autoAlpha:1,x:2000,rotation:-3},t-.42).to('#wp',{x:-2800,duration:.74,ease:'steps(8)'},t-.42).set('#wp',{autoAlpha:0},t+.34);
+// 그 낱말이 들리는 시각(장면 시작 기준). 낱말 시각이 없으면 그 줄의 시작
+const WAT=(s,i,sub)=>{const ws=s.lines[i].split('/').flatMap(x=>x.trim().replace(/^\^/,'').split(' ')).filter(Boolean).map(w=>w.replace(/\|/g,'')),j=ws.findIndex(w=>w.includes(sub));return (s.LW&&s.LW[i]&&j>=0&&s.LW[i][j]!=null)?s.LW[i][j]:s.L[i][0]};
+const SCRST={off:{dim:1},ask:{bi:1,car:1},q:{bq:1,bi:1},chat:{bq:1,ba:1,sp:1,bi:1},lock:{bq:1,ba:1,sp:1,bi:1,dim:.86,'g-lock':1},ok:{bq:1,ba:1,sp:1,bi:1,'g-ok':1},doubt:{bq:1,ba:1,sp:1,bi:1,dim:.55,'g-q':1},no:{bq:1,ba:1,sp:1,bi:1,dim:.8,'g-no':1}},SCRPT=['bq','ba','sp','bi','car','dim','g-lock','g-ok','g-q','g-no'];
+// 화면 상태 바꾸기: SCRS('#s0 .dv',t,'chat'). 켜질 때는 번쩍, 물음 말풍선이 먼저, 답이 0.32초 뒤. t가 0이면 처음 상태로 둔다.
+const SCRS=(sel,t,st,o)=>{const S=SCRST[st],now=!t||(o&&o.now),sc=sel+' .aiscr';SCRPT.forEach(p=>{const v=S[p]||0,e=sc+' .'+p;if(now){tl.set(e,{autoAlpha:v,scale:1},t||0);return}
+  if(p==='ba'&&v)tl.fromTo(e,{scale:.5,transformOrigin:'0 100%'},{autoAlpha:1,scale:1,duration:.24,ease:'back.out(2.4)'},t+(st==='chat'||st==='ok'?.32:0));
+  else if(p==='bq'&&v)tl.to(e,{autoAlpha:1,duration:.01},t).fromTo(e,{scale:.5,transformOrigin:'100% 100%'},{scale:1,duration:.22,ease:'back.out(2.4)',immediateRender:false},t);
+  else if(p[0]==='g'&&v)tl.fromTo(e,{scale:.3,rotation:-20},{autoAlpha:1,scale:1,rotation:0,duration:.26,ease:'back.out(3)'},t+.05);
+  else tl.to(e,{autoAlpha:v,duration:p==='dim'?.18:.14},t)});
+ if(!now&&!S.dim)tl.fromTo(sc,{filter:'brightness(1.9)'},{filter:'brightness(1)',duration:.3,ease:'power2.out'},t);   // 켜질 때 번쩍
+ if(S.car)tl.to(sc+' .car',{autoAlpha:0,duration:.01,repeat:9,yoyo:true,repeatDelay:.3},(t||0)+.4)};
 const POP=(sel,t,o)=>$$(sel).forEach((e,i)=>{const r=R(e);tl.fromTo(e,{scale:0,rotation:r-30,autoAlpha:1},{autoAlpha:1,scale:1,rotation:r,duration:.22,ease:ST3},t+i*((o&&o.st)||0)).to(e,{scale:1.18,duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t+.24+i*((o&&o.st)||0))});
 const WRITE=(sc,cls,t0,t1)=>{const ps=$$(sc+' .wr.'+cls+' path'),pen=$(sc+' .'+cls+'p .pnw'),out=sc+' .'+cls+'p',n=ps.length,d=(t1-t0)/n;
  if(pen){const p0=ps[0].getPointAtLength(0);tl.set(out,{autoAlpha:0,x:0,y:0,rotation:0},0).set(pen,{x:p0.x,y:p0.y},0).fromTo(out,{autoAlpha:0,x:240,y:-180},{autoAlpha:1,x:0,y:0,duration:.3,ease:ST4,immediateRender:false},t0-.36)}
@@ -283,19 +304,19 @@ OPENAN();
 D.steps.forEach((s,k)=>{const t=TS[k+1],sc='#s'+k,T1=s.t1,T2=s.t2,TE=s.te,TT=s.tt,Sd=s.dur;
  TXT(sc,t,s);CAM(sc,t,Sd);IN(sc+' .bk',t+.12,700,0,{spin:-8});IN(sc+' .q1',t+T1+.15,0,-80,{spin:14});IN(sc+' .q2',t+T2+.15,0,-80,{spin:-14});
  tl.fromTo(sc+' .ht',{scale:0},{scale:1,duration:.3,ease:ST4},t+.3).set(sc+' .chk',{scale:0},t);IN(sc+' .nw,'+sc+' .gp',t+.4,300,300,{spin:16});
- if(k===0){FRAG(sc+' .dk',t+TT-.1);FRAG(sc+' .st',t+TT+BT*2-.1);
+ if(k===0){SCRS(sc+' .dv',t,'off');SCRS(sc+' .dv',t+TE,'ask');FRAG(sc+' .dk',t+TT-.1);FRAG(sc+' .st',t+TT+BT*2-.1);
   tl.set(sc+' .cp',{autoAlpha:0},t).set(sc+' .il',{scaleX:0},t);DRAW(sc+' .lk',t+T1+.1,.5);
   tl.to(sc+' .dk',{x:26,rotation:'+=3',duration:.12,yoyo:true,repeat:3,ease:'steps(2)'},t+T1+.7).to(sc+' .st',{x:-26,rotation:'-=3',duration:.12,yoyo:true,repeat:3,ease:'steps(2)'},t+T1+.7)
    .fromTo(sc+' .cp',{y:-700,autoAlpha:1,rotation:30,scale:1.4},{autoAlpha:1,y:0,rotation:8,scale:1,duration:.34,ease:ST4},t+T2-.1);
   tl.to(sc+' .chk',{scale:1,duration:.2,ease:ST3},t+TE+.1).fromTo(sc+' .chk',{rotation:-40},{rotation:-8,duration:.2,ease:ST3},t+TE+.1);IN(sc+' .star',t+TE+.3,0,-90,{spin:40,sc:1.8});BOP(sc+' .cp',t+TE+.5,t+Sd-.5,{y:-14})}
- if(k===1){FRAG(sc+' .bd',t+TT-.5);IN(sc+' .tape',t+TT+.3,0,-60);IN(sc+' .se',t+TT+.4,-500,200,{spin:-18,sc:1.4});IN(sc+' .ck',t+TT+.8,0,300,{spin:12});
+ if(k===1){SCRS(sc+' .ck',t,'chat');SCRS(sc+' .ck',t+T1+.5,'ok');tl.to(sc+' .ck',{scale:1.08,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+T1+.5);FRAG(sc+' .bd',t+TT-.5);IN(sc+' .tape',t+TT+.3,0,-60);IN(sc+' .se',t+TT+.4,-500,200,{spin:-18,sc:1.4});IN(sc+' .ck',t+TT+.8,0,300,{spin:12});
   tl.set(sc+' .gl',{autoAlpha:0},t).set(sc+' .up path',{strokeDashoffset:1},t)
    .fromTo(sc+' .lz',{x:560,y:300,autoAlpha:0,rotation:14},{x:0,y:0,autoAlpha:1,rotation:-10,duration:.4,ease:ST4},t+TT+BT*2)
    .to(sc+' .lz',{x:-210,y:60,duration:BT,ease:'steps(4)',yoyo:true,repeat:Math.max(1,Math.round((T1+1.4-TT-BT*3)/BT/2)*2-1)},t+TT+BT*3)
    .to(sc+' .lz',{x:-120,y:120,rotation:-60,scale:0,duration:.3,ease:ST4},t+T2-.4);
   DRAW(sc+' .up',t+T2,.9);tl.fromTo(sc+' .gl',{scale:0,autoAlpha:1,rotation:-30},{autoAlpha:1,scale:1,rotation:6,duration:.3,ease:ST4},t+T1+.3).to(sc+' .bd',{scale:1.04,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+TE+.1);
   IN(sc+' .star',t+TE+.3,0,-90,{st:.15,spin:40,sc:1.8});BOP(sc+' .gl',t+TE+.4,t+Sd-.5,{y:-18,r:6})}
- if(k===2){FRAG(sc+' .cp',t+TT-.3);tl.set(sc+' .sheet,'+sc+' .ct',{autoAlpha:0},t).set(sc+' .ct',{autoAlpha:1},t+TT+.5).fromTo(sc+' .sheet',{y:520,autoAlpha:0,rotation:8},{y:0,autoAlpha:1,rotation:0,duration:.36,ease:ST4},t+TT+.5).to(sc+' .cp',{y:-10,duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t+TT+.86);WRITE(sc,'w1',t+T1-.1,t+T2+.9);tl.set(sc+' .lk',{autoAlpha:0},t)
+ if(k===2){SCRS(sc+' .dv',t,'chat');SCRS(sc+' .dv',t+T2+.3,'lock');tl.to(sc+' .dv',{scale:1.08,duration:.12,yoyo:true,repeat:1,ease:'steps(2)'},t+T2+.3);FRAG(sc+' .cp',t+TT-.3);tl.set(sc+' .sheet,'+sc+' .ct',{autoAlpha:0},t).set(sc+' .ct',{autoAlpha:1},t+TT+.5).fromTo(sc+' .sheet',{y:520,autoAlpha:0,rotation:8},{y:0,autoAlpha:1,rotation:0,duration:.36,ease:ST4},t+TT+.5).to(sc+' .cp',{y:-10,duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t+TT+.86);WRITE(sc,'w1',t+T1-.1,t+T2+.9);tl.set(sc+' .lk',{autoAlpha:0},t)
    .fromTo(sc+' .lk',{y:-800,autoAlpha:1,rotation:20,scale:1.5},{autoAlpha:1,y:0,rotation:-6,scale:1,duration:.3,ease:ST4},t+T2+.1).to(sc+' .lk',{scale:1.12,duration:.1,yoyo:true,repeat:3,ease:'steps(2)'},t+T2+.45)
    .to(sc+' .chk',{scale:1,duration:.2,ease:ST3},t+TE+.1).fromTo(sc+' .chk',{rotation:-40},{rotation:-8,duration:.2,ease:ST3},t+TE+.1);IN(sc+' .star',t+TE+.3,0,-90,{spin:40,sc:1.8});BOP(sc+' .lk',t+TE+.5,t+Sd-.5,{y:-14})}
  NEXT(k)});
