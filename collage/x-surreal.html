@@ -99,6 +99,20 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .aiscr .ba{display:block;background:#fff;border-radius:16px 16px 16px 4px}
 .aiscr .ba::after{content:"";position:absolute;left:24%;right:10%;top:22%;bottom:22%;background:repeating-linear-gradient(#c9ced9 0 22%,transparent 22% 39%)}
 .aiscr .bq::after{content:"";position:absolute;left:12%;right:12%;top:30%;bottom:30%;background:repeating-linear-gradient(rgba(255,255,255,.9) 0 34%,transparent 34% 66%)}
+#tx{position:absolute;inset:0;z-index:55;pointer-events:none}#tx>div{position:absolute;visibility:hidden}
+#tx .tz{inset:-60px;display:grid;place-items:center}#tx .tzt{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;gap:26px;white-space:nowrap}#tx .tzt *{position:relative}
+#tx .tsn i{position:absolute;left:8%;right:8%;bottom:9%;height:8%;border-radius:99px;background:#2c3550}
+#tx .tfp{left:-110px;top:0;width:2140px;height:1300px;box-shadow:0 30px 0 rgba(22,22,26,.25)}#tx .tfp u{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,rgba(22,22,26,.16))}
+#tx .tdg{inset:-60px}#tx .tcc{width:100px;height:100px;border-radius:50%}#tx .tbr{left:-60px;width:2040px;height:400px}
+#tx .twd{inset:-60px;display:grid;place-items:center}#tx .twd b{position:relative;font-family:var(--d4);font-weight:400;font-size:330px;line-height:1;white-space:nowrap}
+#tx .tsh{left:-40px;width:2000px;height:590px;background:#0b0b0e}#tx .tsf{inset:0;background:#fff}
+#tx .tgl{left:-200px;width:2320px}
+#tx .tfm{left:-40px;top:0;width:2000px;height:160px;background:#0b0b0e}#tx .tfm i{position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;background:repeating-linear-gradient(90deg,#e9e6dc 0 56px,transparent 56px 120px);border-radius:8px}
+#tx .tta{top:-60px;height:1200px}
+.aiscr .dim{position:absolute;inset:0;background:linear-gradient(118deg,#0b0d13 0 46%,#161a25 46% 58%,#0b0d13 58%);opacity:0;visibility:hidden}
+.aiscr .g{position:absolute;inset:0;opacity:0;visibility:hidden}.aiscr .g svg{position:absolute;left:50%;top:50%;height:64%;width:auto;aspect-ratio:1;transform:translate(-50%,-50%)}
+.aiscr .g-ok{inset:auto 5% 20% auto;width:26%;height:auto;aspect-ratio:1}.aiscr .g-ok svg{height:100%}
+.aiscr .bi{position:absolute}.aiscr .car{position:absolute;left:7%;top:22%;bottom:22%;width:2.2%;min-width:3px;background:#fff;border-radius:2px;opacity:0;visibility:hidden}
 .aiscr .bi{display:block;background:#2c3550;border-radius:99px}
 .aiscr svg{overflow:visible}
 /* 꿈 콜라주: 하늘색 종이, 종이 구름, 바둑판 바닥. 평범한 물건 사진을 낯선 자리에 붙인다 */
@@ -130,8 +144,12 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .plq i{display:block;left:22px;top:-14px;width:120px;height:34px;background:rgba(238,226,190,.9);rotate:-4deg}
 #end .credit{background:#F7F4EC;padding:8px 16px;right:auto;max-width:1700px;top:948px;box-shadow:4px 5px 0 rgba(22,22,26,.2)}
 #end .tagimg{top:830px}
+#tx .tcl{width:0;height:0}#tx .tcl *{position:absolute}#tx .tcb{inset:-40px;background:#FBF8F0}
+#tx .tck{width:242px;height:242px}
+#tx .tcp{width:482px;height:542px;box-shadow:inset 0 0 0 5px #16161a}#tx .tcp img{position:absolute;left:24%;top:17%;width:52%}
+#tx .tfd{top:-40px;width:1000px;height:1160px;background:#FBF8F0}#tx .tfd i{position:absolute;border-radius:50%}#tx .tfl{left:957px;top:-40px;width:6px;height:1160px;background:#16161a}
 
-</style><style>/*wkfix1*/
+/*wkfix1*/
 /* 사파리(아이폰): br에 위치 지정이 걸리면 줄이 바뀌지 않는다 */
 br{position:static!important}
 /* 사파리(아이폰): 배경 합성(multiply)이 적용되지 않아 종이 색이 사라진다. 그림자만 남긴 투명 질감 그림(이음매 없음)으로 바꿔 합성 없이 같은 결과를 낸다 */
@@ -209,8 +227,14 @@ const RIG=(cls,x,y,w,h,rows,seed,col,tool,tw,ar,tip,rot,custom)=>'<svg class="sc
  +(tool?'<div class="pno '+cls+'p" style="left:'+x+'px;top:'+y+'px"><div class="pnw" style="left:0;top:0"><div class="pc" style="left:'+(-tip[0]*tw).toFixed(1)+'px;top:'+(-tip[1]*tw*ar).toFixed(1)+'px;width:'+tw+'px;transform-origin:'+tip[0]*100+'% '+tip[1]*100+'%;rotate:'+rot+'deg"><img class="bl" alt="" src="'+PHS[tool]+'"></div></div></div>':'');
 // 기기 화면: 글자 없는 AI 대화 화면(질문 말풍선, 반짝이 표시가 붙은 답 말풍선, 입력 칸). 실제 서비스 화면을 본뜨지 않는다
 const SCRN={etab:[10,14,80,65],xlaptop:[15,9,70,64],xphone:[15,10,70,80],xtab:[7.5,11,76,77],mtab:[10.5,3,78,66],ctab:[2.5,4,66,88],phone:[4,6,90,84],phone2:[3,6,93,84],tab:[3,5,93,86],laptop:[10,5,80,68.6]};
+const GLY={lock:'<svg viewBox="0 0 100 100"><rect x="22" y="44" width="56" height="44" rx="9" fill="#FFD23F"/><path d="M34 46V33a16 16 0 0 1 32 0v13" fill="none" stroke="#FFD23F" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="64" r="6" fill="#1b2233"/><rect x="47.5" y="64" width="5" height="12" rx="2" fill="#1b2233"/></svg>',
+ ok:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#35C46B"/><path d="m30 52 14 14 27-32" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ q:'<svg viewBox="0 0 100 100"><path d="M33 36c0-12 8-19 18-19s18 7 18 17c0 14-17 15-17 30" fill="none" stroke="#FFD23F" stroke-width="12" stroke-linecap="round"/><circle cx="52" cy="82" r="7.5" fill="#FFD23F"/></svg>',
+ no:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#FF5A4E" stroke-width="10"/><path d="M24 76 76 24" stroke="#FF5A4E" stroke-width="10" stroke-linecap="round"/></svg>'};
+// 기기 화면: 꺼짐(off) / 묻기 전(ask: 입력 칸만) / 물음(q) / 문답(chat) / 잠김(lock) / 확인(ok) / 의심(doubt) / 쓰지 않음(no). 장면 코드에서 SCRS로 바꾼다.
 const AISCR=(l,t,w,h,r)=>'<div class="aiscr" style="left:'+l+'%;top:'+t+'%;width:'+w+'%;height:'+h+'%;rotate:'+(r||0)+'deg"><i class="bq" style="right:6%;top:9%;width:44%;height:21%"></i><i class="ba" style="left:6%;top:38%;width:64%;height:36%"></i>'
- +'<svg viewBox="0 0 100 100" style="left:8.5%;top:46%;width:9%;height:20%"><path d="M50 2C54 34 66 46 98 50 66 54 54 66 50 98 46 66 34 54 2 50 34 46 46 34 50 2Z" fill="#FFD23F"/></svg><i class="bi" style="left:6%;right:6%;bottom:7%;height:11%"></i></div>';
+ +'<svg class="sp" viewBox="0 0 100 100" style="left:8.5%;top:46%;width:9%;height:20%"><path d="M50 2C54 34 66 46 98 50 66 54 54 66 50 98 46 66 34 54 2 50 34 46 46 34 50 2Z" fill="#FFD23F"/></svg><i class="bi" style="left:6%;right:6%;bottom:7%;height:11%"><em class="car"></em></i>'
+ +'<u class="dim"></u>'+Object.keys(GLY).map(k=>'<b class="g g-'+k+'">'+GLY[k]+'</b>').join('')+'</div>';
 const SCRI=n=>AISCR(...SCRN[n]);
 const DEV=(cls,n,x,y,w,rot,sil)=>pc('dv '+cls,n,x,y,w,rot,SCRI(n),sil);
 {const st=$('#stage'),b=document.createElement('div');b.id='sky';b.className='cr';b.innerHTML='<div class="glow"></div><div class="fcw"></div><div class="flr"></div><div class="hz"></div>';st.insertBefore(b,st.firstChild)}
@@ -263,6 +287,17 @@ const FRAG=(sel,t)=>{const F=[[-320,-200,-22],[40,-520,14],[340,220,20]];$$(sel+
 const CAM=(sc,t,d)=>tl.fromTo(sc,{scale:1,rotation:0,transformOrigin:'62% 52%'},{scale:1.05,rotation:-.5,duration:d,ease:'steps('+Math.round(d*2)+')'},t);
 const DRAW=(sel,t,d)=>tl.fromTo(sel+' path',{strokeDashoffset:1},{strokeDashoffset:0,duration:d||.45,ease:'steps(6)'},t);
 const WIPE=t=>tl.set('#wp',{autoAlpha:1,x:2000,rotation:-3},t-.42).to('#wp',{x:-2800,duration:.74,ease:'steps(8)'},t-.42).set('#wp',{autoAlpha:0},t+.34);
+// 그 낱말이 들리는 시각(장면 시작 기준). 낱말 시각이 없으면 그 줄의 시작
+const WAT=(s,i,sub)=>{const ws=s.lines[i].split('/').flatMap(x=>x.trim().replace(/^\^/,'').split(' ')).filter(Boolean).map(w=>w.replace(/\|/g,'')),j=ws.findIndex(w=>w.includes(sub));return (s.LW&&s.LW[i]&&j>=0&&s.LW[i][j]!=null)?s.LW[i][j]:s.L[i][0]};
+const SCRST={off:{dim:1},ask:{bi:1,car:1},q:{bq:1,bi:1},chat:{bq:1,ba:1,sp:1,bi:1},lock:{bq:1,ba:1,sp:1,bi:1,dim:.86,'g-lock':1},ok:{bq:1,ba:1,sp:1,bi:1,'g-ok':1},doubt:{bq:1,ba:1,sp:1,bi:1,dim:.55,'g-q':1},no:{bq:1,ba:1,sp:1,bi:1,dim:.8,'g-no':1}},SCRPT=['bq','ba','sp','bi','car','dim','g-lock','g-ok','g-q','g-no'];
+// 화면 상태 바꾸기: SCRS('#s0 .dv',t,'chat'). 켜질 때는 번쩍, 물음 말풍선이 먼저, 답이 0.32초 뒤. t가 0이면 처음 상태로 둔다.
+const SCRS=(sel,t,st,o)=>{const S=SCRST[st],now=!t||(o&&o.now),sc=sel+' .aiscr';SCRPT.forEach(p=>{const v=S[p]||0,e=sc+' .'+p;if(now){tl.set(e,{autoAlpha:v,scale:1},t||0);return}
+  if(p==='ba'&&v)tl.fromTo(e,{scale:.5,transformOrigin:'0 100%'},{autoAlpha:1,scale:1,duration:.24,ease:'back.out(2.4)'},t+(st==='chat'||st==='ok'?.32:0));
+  else if(p==='bq'&&v)tl.to(e,{autoAlpha:1,duration:.01},t).fromTo(e,{scale:.5,transformOrigin:'100% 100%'},{scale:1,duration:.22,ease:'back.out(2.4)',immediateRender:false},t);
+  else if(p[0]==='g'&&v)tl.fromTo(e,{scale:.3,rotation:-20},{autoAlpha:1,scale:1,rotation:0,duration:.26,ease:'back.out(3)'},t+.05);
+  else tl.to(e,{autoAlpha:v,duration:p==='dim'?.18:.14},t)});
+ if(!now&&!S.dim)tl.fromTo(sc,{filter:'brightness(1.9)'},{filter:'brightness(1)',duration:.3,ease:'power2.out'},t);   // 켜질 때 번쩍
+ if(S.car)tl.to(sc+' .car',{autoAlpha:0,duration:.01,repeat:9,yoyo:true,repeatDelay:.3},(t||0)+.4)};
 const POP=(sel,t,o)=>$$(sel).forEach((e,i)=>{const r=R(e);tl.fromTo(e,{scale:0,rotation:r-30,autoAlpha:1},{autoAlpha:1,scale:1,rotation:r,duration:.22,ease:ST3},t+i*((o&&o.st)||0)).to(e,{scale:1.18,duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t+.24+i*((o&&o.st)||0))});
 const WRITE=(sc,cls,t0,t1)=>{const ps=$$(sc+' .wr.'+cls+' path'),pen=$(sc+' .'+cls+'p .pnw'),out=sc+' .'+cls+'p',n=ps.length,d=(t1-t0)/n;
  if(pen){const p0=ps[0].getPointAtLength(0);tl.set(out,{autoAlpha:0,x:0,y:0,rotation:0},0).set(pen,{x:p0.x,y:p0.y},0).fromTo(out,{autoAlpha:0,x:240,y:-180},{autoAlpha:1,x:0,y:0,duration:.3,ease:ST4,immediateRender:false},t0-.36)}
@@ -293,7 +328,48 @@ const TXL=(sc,t,s)=>{const cs=$$(sc+' .ran .rc');IN(sc+' .num',t+s.ts-.1,0,-420,
  $$(sc+' .ln').forEach((ln,i)=>{const [a,b]=s.L[i],ws=[...ln.querySelectorAll('.w')];tl.fromTo(ln,{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.26,ease:ST4},t+a-.28);const lw=s.LW&&s.LW[i];if(lw&&lw.length===ws.length)ws.forEach((w,j)=>tl.fromTo(w,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)'},t+lw[j]-.06));else tl.fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(b-a-.25)/ws.length},t+a-.02)})};
 tl.set('.sc',{autoAlpha:0},0).set('#sin',{autoAlpha:1},0).set('#wp',{autoAlpha:0},0).set('.scr path',{strokeDashoffset:1},0);
 const SID=k=>k<0?'#sin':k>=NS?'#end':'#s'+k;
-const NEXT=k=>{const t=TS[k+2];WIPE(t);tl.set(SID(k),{autoAlpha:0},t-.05).set(SID(k+1),{autoAlpha:1},t-.05)};   // k=-1: 여는 장면 → 첫 장면
+// ── 장면 전환 여러 가지. 장면 파일의 움직임 맨 위에서 TRX[k]=k=>TFLIP(k)처럼 고른다(k: 떠나는 장면, -1은 여는 장면). 고르지 않으면 종이 판이 쓸고 지나간다.
+const TRX={},TXO=(()=>{const d=document.createElement('div');d.id='tx';$('#stage').appendChild(d);return d})(),
+ TXE=(cls,st,html)=>{const e=document.createElement('div');e.className=cls;e.style.cssText=st||'';e.innerHTML=html||'';TXO.appendChild(e);return e},
+ SWAP=(k,t)=>tl.set(SID(k),{autoAlpha:0},t).set(SID(k+1),{autoAlpha:1},t),
+ JAG=(seed,side)=>{const r=RND(seed),P=[];let y=0;while(y<100){P.push((side?r()*5:100-r()*5).toFixed(1)+'% '+y.toFixed(1)+'%');y+=2+r()*5}P.push((side?2:98)+'% 100%');return 'polygon('+(side?'100% 0,':'0 0,')+P.join(',')+(side?',100% 100%)':',0 100%)')};
+// 1 낱말 줌: 다음 장면의 구분 이름이 화면을 덮을 만큼 커졌다가 위로 빠진다
+const TZOOM=(k,o)=>{const t=TS[k+2],s=D.steps[k+1],ttl=(o&&o.text)||(s&&s.title)||'',e=TXE('tz cr','background-color:'+((o&&o.col)||AC2),'<div class="tzt">'+RAN(ttl,(o&&o.size)||(ttl.length>5?270:340),91+k)+'</div>');
+ tl.set(e,{autoAlpha:1},t-.28).fromTo(e,{scale:.04,rotation:-10},{scale:1,rotation:0,duration:.28,ease:'power3.in'},t-.28).fromTo(e.querySelector('.tzt'),{scale:.7},{scale:1.08,duration:.5,ease:'none'},t-.2);SWAP(k,t);
+ tl.to(e,{yPercent:-118,rotation:5,duration:.34,ease:ST4},t+.2).set(e,{autoAlpha:0,yPercent:0},t+.56)};
+// 2 화면 속으로: 기기 화면이 커져 전체를 덮고, 꺼지듯 한 줄로 접히며 다음 장면이 나온다. rect=[x,y,w,h] 화면이 있는 자리(무대 좌표)
+const TSCREEN=(k,rect)=>{const t=TS[k+2],[x,y,w,h]=rect||[760,390,400,300],e=TXE('tsn','','<i></i>');
+ tl.set(e,{autoAlpha:1,left:x,top:y,width:w,height:h,borderRadius:26,scaleX:1,scaleY:1,backgroundColor:'#1b2233'},t-.34).to(e,{left:-40,top:-40,width:2000,height:1160,borderRadius:0,duration:.32,ease:'power3.in'},t-.34);SWAP(k,t);
+ tl.to(e,{scaleY:.008,backgroundColor:'#ffffff',duration:.16,ease:'power2.in'},t+.08).to(e,{scaleX:0,duration:.14,ease:'power2.in'},t+.24).set(e,{autoAlpha:0},t+.4)};
+// 3 쪽 넘기기: 모눈종이 한 장이 아래에서 올라와 덮고 위로 넘어간다
+const TFLIP=(k,o)=>{const t=TS[k+2],e=TXE('tfp cr','background-color:'+((o&&o.col)||WH),'<div class="gridp" style="position:absolute;inset:0;opacity:.7"></div><u></u>');
+ tl.set(e,{autoAlpha:1},t-.3).fromTo(e,{y:1200,rotation:5},{y:-60,rotation:-1.5,duration:.3,ease:'steps(5)'},t-.3);SWAP(k,t);tl.to(e,{y:-1420,rotation:-6,duration:.34,ease:'steps(5)'},t+.1).set(e,{autoAlpha:0},t+.46)};
+// 4 찢고 맞물리기: 찢긴 종이 두 장이 양쪽에서 닫혔다가 다시 갈라진다
+const TTEAR=(k,o)=>{const t=TS[k+2],c=(o&&o.col)||INK,a=TXE('tta cr','left:-80px;width:1090px;background-color:'+c+';clip-path:'+JAG(71+k,0)),b=TXE('tta cr','left:930px;width:1090px;background-color:'+((o&&o.col2)||c)+';clip-path:'+JAG(83+k,1));
+ tl.set([a,b],{autoAlpha:1},t-.26).fromTo(a,{x:-1150},{x:0,duration:.26,ease:ST4},t-.26).fromTo(b,{x:1150},{x:0,duration:.26,ease:ST4},t-.26);SWAP(k,t);
+ tl.to(a,{x:-1150,rotation:-3,duration:.32,ease:ST4},t+.14).to(b,{x:1150,rotation:3,duration:.32,ease:ST4},t+.14).set([a,b],{autoAlpha:0,rotation:0},t+.48)};
+// ── 포스터용 전환(색 면): 대각선으로 가르기 / 원이 커지며 덮기 / 색 띠 셋 / 낱말 한 장
+const TDIAG=(k,o)=>{const t=TS[k+2],a=TXE('tdg','background:'+((o&&o.c1)||INK)+';clip-path:polygon(0 0,100% 0,0 100%)'),b=TXE('tdg','background:'+((o&&o.c2)||AC2)+';clip-path:polygon(100% 0,100% 100%,0 100%)');
+ tl.set([a,b],{autoAlpha:1},t-.3).fromTo(a,{x:-2100,y:-1180},{x:0,y:0,duration:.3,ease:'power3.in'},t-.3).fromTo(b,{x:2100,y:1180},{x:0,y:0,duration:.3,ease:'power3.in'},t-.3);SWAP(k,t);
+ tl.to(a,{x:-2100,y:-1180,duration:.34,ease:'power3.out'},t+.1).to(b,{x:2100,y:1180,duration:.34,ease:'power3.out'},t+.1).set([a,b],{autoAlpha:0},t+.46)};
+const TCIRC=(k,o)=>{const t=TS[k+2],e=TXE('tcc','background:'+((o&&o.col)||AC2)),p=(o&&o.from)||[1400,420],q=(o&&o.to)||[420,760];
+ tl.set(e,{autoAlpha:1,left:p[0]-50,top:p[1]-50,scale:0},t-.32).to(e,{scale:48,duration:.32,ease:'power3.in'},t-.32);SWAP(k,t);tl.set(e,{left:q[0]-50,top:q[1]-50},t+.08).to(e,{scale:0,duration:.36,ease:'power3.out'},t+.1).set(e,{autoAlpha:0},t+.48)};
+const TBARS=(k,o)=>{const t=TS[k+2],cs=(o&&o.cols)||[INK,AC2,WH],es=cs.map((c,i)=>TXE('tbr','background:'+c+';top:'+(i*380-30)+'px'));
+ es.forEach((e,i)=>{tl.set(e,{autoAlpha:1},t-.34).fromTo(e,{x:i%2?2100:-2100},{x:0,duration:.24,ease:'power3.in'},t-.34+i*.05).to(e,{x:i%2?-2100:2100,duration:.3,ease:'power3.out'},t+.08+i*.05).set(e,{autoAlpha:0},t+.5)});SWAP(k,t)};
+const TWORD=(k,o)=>{const t=TS[k+2],s=D.steps[k+1],ttl=(o&&o.text)||(s&&s.title)||'',e=TXE('twd','background:'+((o&&o.col)||INK)+';color:'+((o&&o.fg)||WH),'<b style="font-size:'+Math.min(330,Math.floor(1500/Math.max(1,ttl.length)))+'px">'+ttl+'</b>');
+ tl.set(e,{autoAlpha:1,xPercent:0},t-.26).fromTo(e,{scaleY:0},{scaleY:1,duration:.24,ease:'power3.in'},t-.26).fromTo(e.querySelector('b'),{scale:.6,letterSpacing:'.1em'},{scale:1,letterSpacing:'-.03em',duration:.5,ease:'power3.out'},t-.16);SWAP(k,t);
+ tl.to(e,{xPercent:-112,duration:.34,ease:'power3.inOut'},t+.26).set(e,{autoAlpha:0},t+.62)};
+// ── 캠코더(Y2K)용 전환: 셔터 / 지직거림 / 필름 한 칸
+const TSHUT=(k)=>{const t=TS[k+2],a=TXE('tsh','top:-40px'),b=TXE('tsh','bottom:-40px'),f=TXE('tsf','');
+ tl.set([a,b],{autoAlpha:1},t-.16).fromTo(a,{yPercent:-100},{yPercent:0,duration:.16,ease:'steps(4)'},t-.16).fromTo(b,{yPercent:100},{yPercent:0,duration:.16,ease:'steps(4)'},t-.16);SWAP(k,t);
+ tl.set(f,{autoAlpha:.9},t+.06).to(f,{autoAlpha:0,duration:.22,ease:'power2.out'},t+.08).to(a,{yPercent:-100,duration:.2,ease:'steps(4)'},t+.1).to(b,{yPercent:100,duration:.2,ease:'steps(4)'},t+.1).set([a,b],{autoAlpha:0},t+.32)};
+const TGLITCH=(k,o)=>{const t=TS[k+2],cs=(o&&o.cols)||['#fff',AC2,'#0e0e12'],r=RND(41+k),A=SID(k),B=SID(k+1);
+ for(let i=0;i<10;i++){const e=TXE('tgl','background:'+cs[i%cs.length]+';top:'+Math.round(r()*1000)+'px;height:'+Math.round(24+r()*150)+'px'),t0=t-.24+i*.045;tl.set(e,{autoAlpha:i%3===2?.92:1,x:Math.round(r()*300-150)},t0).set(e,{x:Math.round(r()*300-150)},t0+.05).set(e,{autoAlpha:0},t0+.1+r()*.06)}
+ tl.to(A,{x:46,duration:.04,yoyo:true,repeat:5,ease:'steps(1)'},t-.24).set(A,{x:0},t);SWAP(k,t);tl.fromTo(B,{x:-40},{x:0,duration:.04,yoyo:true,repeat:3,ease:'steps(1)',immediateRender:false},t+.01).set(B,{x:0},t+.2)};
+const TFILM=(k)=>{const t=TS[k+2],A=SID(k),B=SID(k+1),e=TXE('tfm','','<i></i>'),d=.44;
+ tl.set(B,{autoAlpha:1,y:1240},t-d/2).set(e,{autoAlpha:1},t-d/2).to(A,{y:-1240,duration:d,ease:'power3.inOut'},t-d/2).to(B,{y:0,duration:d,ease:'power3.inOut'},t-d/2).fromTo(e,{y:1080},{y:-160,duration:d,ease:'power3.inOut'},t-d/2)
+  .set(A,{autoAlpha:0,y:0},t+d/2).set(e,{autoAlpha:0},t+d/2)};
+const NEXT=k=>{if(TRX[k]){TRX[k](k);return}const t=TS[k+2];WIPE(t);tl.set(SID(k),{autoAlpha:0},t-.05).set(SID(k+1),{autoAlpha:1},t-.05)};   // k=-1: 여는 장면 → 첫 장면
 const OPENAN=()=>{const ws=$$('#sin .o1 .w'),cs=$$('#sin .o2 .rc'),a=D.intro.a,m=D.intro.m;
  IN('#sin .lab.sm',.15,-300,0);CAM('#sin',0,T0);
  tl.fromTo('#sin .o1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
@@ -315,6 +391,29 @@ const DSC=k=>{const s=D.steps[k],t=TS[k+1],sc='#s'+k,bt=s.bt,cs=$$(sc+' .ran:not
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.9,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},t+bt[1]-.05+i*.5/cs.length)});DRAW(sc+' .su',t+bt[2],.35);
  $$(sc+' .ln').forEach((ln,i)=>{const ws=[...ln.querySelectorAll('.w')],a=t+bt[Math.min(bt.length-2,3+i*3)];tl.fromTo(ln,{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.26,ease:ST4},a-.28).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:.16},a)});
  IN(sc+' .cl',t+.2,-300,0,{st:.2,spin:0,sc:1});tl.to(sc+' .cl',{x:40,duration:s.dur,ease:'none'},t+.8);IN(sc+' .star',t+bt[3],0,-90,{st:.14,spin:40,sc:1.8});NEXT(k);return [s,t,sc,bt]};
+// ── 전환: 꿈의 재료(구름, 달, 체스판)와 오늘 배우는 네 기법으로 넘어간다
+const TCLOUDS=(k,d)=>{const t=TS[k+2],b=TXE('tcb',''),es=[[-150,-120,3.3],[640,-60,3.6],[1330,-140,3.3],[-260,380,3.7],[520,330,3.9],[1240,420,3.6],[150,760,3.4],[980,800,3.5]].map(([x,y,z])=>TXE('tcl','left:'+x+'px;top:'+y+'px',CLOUD(0,0,z)));
+ es.forEach((e,i)=>{tl.set(e,{autoAlpha:1},t-.42).fromTo(e,{x:d*(2300+(i%3)*260)},{x:0,duration:.32,ease:'steps(6)'},t-.42+(i%3)*.02).to(e,{x:-d*(2500+(i%3)*240),duration:.36,ease:'steps(6)'},t+.1+(i%3)*.02).set(e,{autoAlpha:0},t+.52)});
+ tl.set(b,{autoAlpha:1},t-.09).set(b,{autoAlpha:0},t+.1);SWAP(k,t)};
+const TCHECK=k=>{const t=TS[k+2];for(let r=0;r<5;r++)for(let c=0;c<8;c++){const e=TXE('tck','left:'+(c*240-1)+'px;top:'+(r*240-61)+'px;background:'+((r+c)%2?INK:'#FBF8F0')),n=r+c;
+ tl.set(e,{autoAlpha:1,scale:0},t-.42).to(e,{scale:1.01,duration:.12,ease:'steps(2)'},t-.42+n*.022).to(e,{scale:0,duration:.12,ease:'steps(2)'},t+.07+n*.022).set(e,{autoAlpha:0},t+.5)}SWAP(k,t)};
+// 확대: 화면이 열쇠 자리로 빨려 들어가듯 커진다
+const TMAG=(k,p)=>{const t=TS[k+2],A=SID(k),B=SID(k+1),o=p[0]+'px '+p[1]+'px';tl.to(A,{scale:8,transformOrigin:o,duration:.3,ease:'power3.in'},t-.3);SWAP(k,t);
+ tl.fromTo(B,{scale:1.35,transformOrigin:o},{scale:1,duration:.28,ease:'steps(4)',immediateRender:false},t)};
+// 낯선 위치에 놓기: 앞 장면이 떠올라 나가고, 다음 장면이 기울어진 채 옆에서 와서 놓인다
+const TPLACE=k=>{const t=TS[k+2],A=SID(k),B=SID(k+1);tl.to(A,{y:-1250,rotation:-6,transformOrigin:'50% 50%',duration:.32,ease:'power2.in'},t-.32);SWAP(k,t);
+ tl.fromTo(B,{x:2100,rotation:9,transformOrigin:'50% 50%'},{x:0,rotation:0,duration:.34,ease:'steps(6)',immediateRender:false},t)};
+// 복사: 머그잔 카드가 하나, 둘, 넷, 여덟으로 늘며 화면을 덮는다
+const TCOPY=k=>{const t=TS[k+2],es=[0,1,2,3,4,5,6,7].map(i=>TXE('tcp','left:'+((i%4)*480-1)+'px;top:'+(Math.floor(i/4)*540-1)+'px;background:'+((i+Math.floor(i/4))%2?AC2:'#FBF8F0'),'<img alt="" src="'+PHS.mug+'">'));
+ [[0],[1],[2,3],[4,5,6,7]].forEach((g,n)=>g.forEach(i=>tl.set(es[i],{autoAlpha:1,scale:0},t-.44).to(es[i],{scale:1,duration:.09,ease:'steps(2)'},t-.44+n*.1)));
+ es.forEach((e,i)=>tl.to(e,{scale:0,rotation:i%2?12:-12,duration:.14,ease:'steps(3)'},t+.08+(7-i)*.035).set(e,{autoAlpha:0,rotation:0},t+.5));SWAP(k,t)};
+// 데칼코마니: 종이를 반으로 접었다 펴면 다음 장면이 찍혀 있다
+const TFOLD=k=>{const t=TS[k+2],bl=m=>'<i style="left:'+(m?210:560)+'px;top:520px;width:230px;height:230px;background:'+INK+'"></i><i style="left:'+(m?230:640)+'px;top:260px;width:130px;height:130px;background:'+AC2+'"></i>',
+ a=TXE('tfd','left:-40px',bl(0)),b=TXE('tfd','left:960px',bl(1)),l=TXE('tfl','');
+ tl.set([a,b],{autoAlpha:1},t-.36).fromTo(a,{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.3,ease:'steps(5)'},t-.36).fromTo(b,{scaleX:0,transformOrigin:'100% 50%'},{scaleX:1,duration:.3,ease:'steps(5)'},t-.36).set(l,{autoAlpha:1},t-.06);SWAP(k,t);
+ tl.set(a,{transformOrigin:'100% 50%'},t+.07).set(b,{transformOrigin:'0% 50%'},t+.07).set(l,{autoAlpha:0},t+.08).to(a,{scaleX:0,duration:.3,ease:'steps(5)'},t+.08).to(b,{scaleX:0,duration:.3,ease:'steps(5)'},t+.08).set([a,b],{autoAlpha:0},t+.4)};
+TRX[-1]=k=>TCLOUDS(k,1);TRX[0]=k=>TCIRC(k,{col:AC2,from:[1655,245],to:[1710,210]});TRX[1]=k=>TCHECK(k);TRX[2]=k=>TFLIP(k,{col:'#FBF8F0'});
+TRX[3]=k=>TMAG(k,[1405,560]);TRX[4]=k=>TPLACE(k);TRX[5]=k=>TCOPY(k);TRX[6]=k=>TFOLD(k);TRX[7]=k=>TCLOUDS(k,-1);
 gsap.set('.mir',{scaleX:-1,transformOrigin:'0 0'});
 [0,1,2,3].forEach((n,i)=>IN('#sin .i'+n,.5+i*BT,[400,-400,500,-300][i],[500,400,300,500][i],{spin:[-22,20,24,-20][i],sc:1.5}));IN('#sin .moon',.2,0,-400,{spin:0,sc:1});IN('#sin .cl',.3,-300,0,{st:.2,spin:0,sc:1});IN('#sin .star',1.6,0,-90,{st:.16,spin:40,sc:1.8});
 FLOAT('#sin .pc',2.4,T0,-26);OPENAN();

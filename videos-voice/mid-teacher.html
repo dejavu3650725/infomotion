@@ -154,7 +154,7 @@ D.qs.forEach((q,i)=>{const c=CC[i%4],kl=q.s[1].replace(/[‘’']/g,'').length,k
 $('#e1').innerHTML=words('도입 전, 다시 한번');$('#e2').innerHTML=words('함께 확인해요!');$('#cr').textContent=D.credit;
 const mas=$('#mas');mas.src=SM;gsap.set('#mas',{xPercent:-50,yPercent:-100});
 const B=D.B||2,INTRO=D.INTRO||4,T=D.T||12,E=INTRO+D.qs.length*T,TOT=D.total||E+9,MX=1830,MY=1056,BX=i=>1180+5+20+26+i*66,BY=64+5+12+26;
-const HID='polygon(100% 0%,100% 0%,100% 100%,100% 100%)',FULL='polygon(-34% 0%,100% 0%,100% 100%,0% 100%)';
+const HID='polygon(100% 0%,100% 0%,100% 100%,100% 100%)',FULL='polygon(-34% 0%,100% 0%,100% 100%,0% 100%)',/*txv1*/HX=[[HID,FULL],['circle(0% at 78% 52%)','circle(150% at 78% 52%)'],['polygon(0% 100%,100% 100%,100% 100%,0% 100%)','polygon(0% -40%,100% 0%,100% 100%,0% 100%)'],['polygon(0% 0%,0% 0%,0% 100%,0% 100%)','polygon(0% 0%,134% 0%,100% 100%,0% 100%)']];
 tl.set('#stage',{background:D.bg}).set('.card,#end,#mas,.stamp,#chk',{autoAlpha:0}).set('.card,#end',{clipPath:HID}).set('#intro',{autoAlpha:1,y:0}).set('#intro h1 .w',{autoAlpha:0}).set('#pre span,#eb0',{scale:0}).set('#chk svg',{autoAlpha:0}).set('#chk i',{background:'#fff',scale:1}).set('.card p .w',{color:(i,el)=>getComputedStyle(el.closest('.card')).getPropertyValue('--dim')}).set('.card p .k',{'--u':'0%'})
   .fromTo('#eb0',{scale:0},{scale:1,duration:.4,ease:POP},.25)
   .fromTo('#intro h1 .w',{y:70,autoAlpha:0},{y:0,autoAlpha:1,duration:.5,stagger:D.topen?D.topen/7:.1,ease:'back.out(1.4)'},.5)
@@ -162,7 +162,7 @@ tl.set('#stage',{background:D.bg}).set('.card,#end,#mas,.stamp,#chk',{autoAlpha:
   .to('#pre span',{y:-14,duration:.14,stagger:.05,yoyo:true,repeat:1,ease:'power2.out'},INTRO-B*.25);
 D.qs.forEach((q,i)=>{const t=INTRO+i*T,c='#c'+i,v='#v'+i,k='#k'+i,ts=q.ts||2.2,td=q.td||9,tS=t+ts,tdone=tS+td,tst=t+T-(D.SB||B),cf=CC[i%4][1];
  // 1) 그 질문의 색이 비스듬히 화면을 덮고, 주제어가 크게 들어온다
- tl.set(c,{autoAlpha:1},t-.35).fromTo(c,{clipPath:HID},{clipPath:FULL,duration:.7,ease:'power3.inOut'},t-.35)
+ tl.set(c,{autoAlpha:1},t-.35).fromTo(c,{clipPath:HX[(i+1)%4][0]},{clipPath:HX[(i+1)%4][1],duration:.7,ease:'power3.inOut'},t-.35)
    .fromTo(c+' .no',{x:300,autoAlpha:0},{x:0,autoAlpha:.1,duration:.8,ease:'power3.out'},t)
    .fromTo(c+' .lb',{scale:0,transformOrigin:'0% 50%'},{scale:1,duration:.4,ease:POP},t+.05)
    .fromTo(c+' .tp',{x:-120,y:230,autoAlpha:0,scale:1},{x:0,y:230,autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.5)'},t+.1)

@@ -163,7 +163,7 @@ D.steps.forEach((s,i)=>{const c=CW[s.ch];
 $('#tv').innerHTML=PIC(0,0,900,560,'tvp',2)+'<div class="abs rec">▶ 재생 중</div><div class="abs pb"></div><div class="abs pf"></div>';
 const HP=[[1010,640],[960,560],[1040,520],[980,430],[1030,350]];HP.forEach((p,n)=>$('#hrts').insertAdjacentHTML('beforeend','<svg class="abs hrt" style="left:'+(p[0]-42)+'px;top:'+(p[1]-42)+'px" viewBox="0 0 100 100"><path d="M50 86C10 58 8 30 28 22c12-5 20 4 22 10 2-6 10-15 22-10 20 8 18 36-22 64z" fill="'+(n%2?'#FFD23F':'#FF5B45')+'" stroke="#1B2530" stroke-width="7" stroke-linejoin="round"/></svg>'));
 const mas=$('#mas');mas.src=SM;$('#mas2').src=WOW;gsap.set('#mas',{xPercent:-50,yPercent:-100});gsap.set('#cur',{xPercent:-12,yPercent:-8});
-const INTRO=D.INTRO,CD=D.CD,WX=890,WY=252,MY=936,T0=D.T0,E=D.E,HID='polygon(100% 0%,100% 0%,100% 100%,100% 100%)',FULL='polygon(-34% 0%,100% 0%,100% 100%,0% 100%)';
+const INTRO=D.INTRO,CD=D.CD,WX=890,WY=252,MY=936,T0=D.T0,E=D.E,HID='polygon(100% 0%,100% 0%,100% 100%,100% 100%)',FULL='polygon(-34% 0%,100% 0%,100% 100%,0% 100%)',/*txv1*/HX=[[HID,FULL],['circle(0% at 78% 52%)','circle(150% at 78% 52%)'],['polygon(0% 100%,100% 100%,100% 100%,0% 100%)','polygon(0% -40%,100% 0%,100% 100%,0% 100%)'],['polygon(0% 0%,0% 0%,0% 100%,0% 100%)','polygon(0% 0%,134% 0%,100% 100%,0% 100%)']];
 tl.set('#main,#end,#non b,.wd',{autoAlpha:0}).set('.wd,#end',{clipPath:HID}).set('#intro',{autoAlpha:1,y:0}).set('.st,.sc',{autoAlpha:0,x:0}).set('.st .k',{'--u':'0%'}).set('.dot',{background:'#fff',scale:1}).set('.cp',{background:'#fff',color:INK}).set('#railf',{scaleX:0}).set('#cur,#rip',{autoAlpha:0}).set('#win',{scale:1,rotation:0})
   .set('#pre .cp,#pre b',{scale:0})
   .fromTo('#eb0',{scale:0},{scale:1,duration:.4,ease:POP},.2)
@@ -174,7 +174,7 @@ D.steps.forEach((s,i)=>{$$('#s'+i+' .w').forEach(w=>tl.set(w,{color:CW[s.ch].dim
 D.steps.forEach((s,i)=>{const t=T0[i],d=s.d,S='#s'+i,C='#c'+i,q=x=>C+' '+x,df=defs[i],tc=t+Math.min(2.2,d*.42),prev=i?D.steps[i-1].ch:-1,cw=CW[s.ch];
  // 새 장: 색이 비스듬히 화면을 덮고, 장 이름이 크게 나왔다가 물러난다
  if(s.ch!==prev){const a=t-CD,w='#w'+s.ch,cc='#cc'+s.ch;
-  tl.set(w,{autoAlpha:1},a).fromTo(w,{clipPath:HID},{clipPath:FULL,duration:.6,ease:'power3.inOut'},a)
+  tl.set(w,{autoAlpha:1},a).fromTo(w,{clipPath:HX[s.ch%4][0]},{clipPath:HX[s.ch%4][1],duration:.6,ease:'power3.inOut'},a)
     .to('#main',{autoAlpha:0,duration:.2},a+.05)
     .fromTo(cc,{autoAlpha:0,x:260},{autoAlpha:1,x:0,duration:.5,ease:'power3.out'},a+.3).fromTo(w+' .big',{x:300,autoAlpha:0},{x:0,autoAlpha:1,duration:.8,ease:'power3.out'},a+.25)
     .to(cc,{autoAlpha:0,x:-200,scale:.8,transformOrigin:'0 50%',duration:.3,ease:'power2.in'},t-.4)
