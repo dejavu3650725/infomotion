@@ -566,7 +566,8 @@ function build(){
   if(EMB){ const inner=tl; inner.pause(0); const out=gsap.timeline({paused:true}); out.to(inner,{time:T,duration:T/BASE,ease:"none"}); tl=out; document.getElementById("bar").style.display="none"; }
   window.__tl=tl; window.__chapters=chapters; window.__T=T;
 }
-let ZM=(matchMedia("(pointer:coarse)").matches||/[?&]zm=1/.test(location.search))&&!/[?&]zm=0/.test(location.search)&&("zoom" in document.documentElement.style);
+let ZM=/[?&]zm=1/.test(location.search)&&("zoom" in document.documentElement.style);
+if(matchMedia("(pointer:coarse)").matches){ try{gsap.config({force3D:false});}catch(e){} const g=document.getElementById("grain"); if(g) g.style.display="none"; }
 function fit(){ const s=Math.min(innerWidth/1920,innerHeight/1080), e=$("#fit"), dx=(innerWidth-1920*s)/2, dy=(innerHeight-1080*s)/2;
   if(ZM){ e.style.zoom=s; e.style.transform=`translate(${dx/s}px,${dy/s}px)`; } else { e.style.zoom=""; e.style.transform=`translate(${dx}px,${dy}px) scale(${s})`; } }
 function zmCheck(){ if(!ZM) return; // 아이폰은 설정에 따라 글자만 줄지 않는 일이 있다. 재 보고 맞는 설정을 고르고, 안 맞으면 예전 방식으로
