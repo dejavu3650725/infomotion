@@ -34,7 +34,7 @@ br{position:static!important}
 <div id="fit">
 <div id="stage" role="img" aria-label="돋보기가 긴 종이 위를 달리며 중학교 학생용 생성형 AI 핵심 가이드 여섯 가지를 차례로 보여 주는 움직이는 안내 화면">
 
-<div id="far" aria-hidden="true"></div>
+<div id="far" aria-hidden="true"></div><div id="open0" aria-hidden="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:#7DDCC0"></div>
 
 <style>
 .blob{width:2640px;height:2640px;border-radius:50%;transform:scale(0)}
@@ -325,6 +325,7 @@ function build(){
       ws.forEach((w,j)=>{out.push(t0+(t1-t0)*acc/tot-.06);acc+=len[j];});n+=counts[p];});
     return out;}
   const tl=gsap.timeline({repeat:-1,paused:true,defaults:{ease:"power3.out"}});
+  tl.fromTo("#open0",{yPercent:0},{yPercent:-101,duration:.9,ease:"power3.inOut",immediateRender:true},2.3);
   const snd=(fn,t,...a)=>tl.call(()=>sfx[fn](...a),null,t);
 
   // ── 여는 장면 ──
