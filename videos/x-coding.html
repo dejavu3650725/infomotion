@@ -585,9 +585,9 @@ function build(){
   tl.to({}, {duration:.1}, T);
   $("#bar").insertAdjacentHTML("beforeend",chapters.slice(1).map(c=>`<s style="left:${c.t/T*1920}px"></s>`).join(""));
   const cnt=$("#cnt"); let lastN=-1;
-  const itl=tl; tl.eventCallback("onUpdate",()=>{ const tt=itl.time(); $("#bar b").style.width=(tt/T*100)+"%"; let n=0; for(const d of drops) if(d<=tt) n++; if(n!==lastN){ lastN=n; cnt.textContent="블록 "+n+" / "+drops.length; cnt.style.visibility=n>0?"visible":"hidden"; if(n>0) gsap.fromTo(cnt,{scale:1.25},{scale:1,duration:.25,overwrite:true}); } });
+  const itl=tl; let lastTT=0; tl.eventCallback("onUpdate",()=>{ const tt=itl.time(); if(tt<lastTT-1&&tt<12) resetPrep(); lastTT=tt; $("#bar b").style.width=(tt/T*100)+"%"; let n=0; for(const d of drops) if(d<=tt) n++; if(n!==lastN){ lastN=n; cnt.textContent="블록 "+n+" / "+drops.length; cnt.style.visibility=n>0?"visible":"hidden"; if(n>0) gsap.fromTo(cnt,{scale:1.25},{scale:1,duration:.25,overwrite:true}); } });
   BASE=Math.min(1.38,Math.max(1,T/117)); tl.timeScale(BASE); window.__BASE=BASE;
-  if(EMB){ const inner=tl; inner.pause(0); const out=gsap.timeline({paused:true}); const K=makeWarp(T); window.__warp=K;
+  if(EMB){ const inner=tl; inner.pause(0); const out=gsap.timeline({paused:true,repeat:-1,onRepeat(){ resetPrep(); const a=document.getElementById("trk"); if(a){ try{a.currentTime=0}catch(e){} a.play().catch(()=>{}); } }}); const K=makeWarp(T); window.__warp=K;
     const KK=[K[0]]; for(let i=1;i<K.length;i++){ if(K[i][1]-KK[KK.length-1][1]>1e-3&&K[i][0]>KK[KK.length-1][0]) KK.push(K[i]); }
     const F=smoothMap(KK), AE=KK[KK.length-1][1], px={a:0}; window.__F=F;
     out.to(px,{a:AE,duration:AE,ease:"none",onUpdate:()=>inner.time(F(px.a))},0);
@@ -597,6 +597,10 @@ function build(){
   window.__tl=tl; window.__chapters=chapters; window.__T=T; window.__marks=marks;
 }
 // 음악에 맞추기: 120박(0.5초), 첫 박 0.02초. 큰 마디는 곡의 구조에, 블록이 붙는 순간과 누름은 박에 놓는다
+// 처음으로 돌아갈 때: 준비 구간에서 눌러 둔 표시(고른 탭, 노란 칸, 고른 값)를 처음 상태로 되돌린다
+function resetPrep(){ const q=s=>document.querySelector(s), off=(s,c)=>{const e=q(s); e&&e.classList.remove(c)}, on=(s,c)=>{const e=q(s); e&&e.classList.add(c)};
+  ["#tc6","#A4bar","#ac1","#ac3"].forEach(s=>off(s,"hl")); on("#A4t1","on"); off("#A4t2","on"); on("#Ct0","on"); off("#Ct3","on");
+  ["#A4x","#A4y"].forEach(s=>{const e=q(s); if(e){ e.textContent="고르기▾"; e.classList.remove("set"); }}); }
 function smoothMap(K){ const a=K.map(k=>k[1]), u=K.map(k=>k[0]), n=K.length, d=[], m=[];
   for(let i=0;i<n-1;i++) d[i]=(u[i+1]-u[i])/(a[i+1]-a[i]);
   m[0]=d[0]; m[n-1]=d[n-2];
