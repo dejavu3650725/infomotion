@@ -152,7 +152,7 @@ html,body{background:var(--ink)!important;font-family:var(--text)!important}
 /* 블록: 스티커처럼 잉크 테두리 */
 .blk{border:none!important;box-shadow:0 0 0 3px var(--ink),inset 0 -6px 0 rgba(0,0,0,.16)!important;font-size:29px!important;padding:6px 20px!important}
 .blk.hexb{box-shadow:none!important;padding:3px 30px!important}.blk.rndb{box-shadow:0 0 0 2.5px var(--ink)!important;padding:2px 16px!important}
-.cb>.mouth{box-shadow:-3px 0 0 var(--ink)}.cb>.ft{border:none!important;box-shadow:0 0 0 3px var(--ink)}
+.cb>.mouth{position:relative}.cb>.mouth::before{content:"";position:absolute;left:-37px;top:-1px;bottom:-1px;width:3px;background:var(--ink)}.cb>.ft{border:none!important;box-shadow:0 0 0 3px var(--ink)}
 .f{background:var(--cream)!important;color:var(--ink)!important;box-shadow:0 0 0 2.5px var(--ink);border-radius:9px!important}
 .f.txt{background:#fff!important;border-radius:999px!important}
 .ph.hex{background:rgba(23,23,28,.34)!important;color:#fff!important}.ph.rnd{box-shadow:0 0 0 2.5px var(--ink)}
@@ -459,14 +459,15 @@ function build(){
   const setChip=(h,t)=>tl.call(()=>{chip.innerHTML=h},null,t);
   // 선택 구조가 실제로 어떻게 갈라지는지 값 두 개로 실행해 보인다
   const glowTo=(c,r,t)=>{const p=scr(c,{x:r.l,y:r.t}); tl.to("#glow",{x:p.x-10,y:p.y-10,width:r.w*c.z+20,height:r.h*c.z+20,opacity:1,duration:.4,ease:"power2.inOut"},t);};
-  const verdict=(html,c,r,t)=>{const p=scr(c,{x:r.l,y:r.b}); tl.call(()=>{$("#verdict").innerHTML=html},null,t+.05); tl.set("#verdict",{x:p.x+40,y:p.y+26},t+.05); MK(t+.35,"v"); tl.fromTo("#verdict",{opacity:0,scale:.7},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},t+.35);};
+  let vOn=false; const vOff=t=>{ if(vOn) tl.to("#verdict",{opacity:0,scale:.94,duration:.18,ease:"power1.in"},t); vOn=false; };
+  const verdict=(html,c,r,t)=>{const p=scr(c,{x:r.l,y:r.b}); vOff(t); tl.set("#verdict",{innerHTML:html,x:p.x+40,y:p.y+26,transformOrigin:"0% 0%"},t+.2); MK(t+.35,"v"); tl.fromTo("#verdict",{opacity:0,scale:.85},{opacity:1,scale:1,duration:.3,ease:"back.out(1.7)",immediateRender:false},t+.3); vOn=true;};
   const pop=(t,d)=>{ MK(t,"v"); tl.fromTo("#chartpop",{opacity:0,scale:.6,rotation:3},{opacity:1,scale:1,rotation:0,duration:.28,ease:"back.out(2)",immediateRender:false},t); tl.fromTo("#cpb1,#cpb2",{scaleY:.05},{scaleY:1,duration:.4,stagger:.1,ease:"back.out(1.6)",immediateRender:false},t+.12); tl.to("#chartpop",{opacity:0,scale:.9,duration:.2},t+d); };
   function demo(s,c,T){ let t=T+.5; MK(t,"run"); gsap.set("#runfx",{xPercent:-50,yPercent:-50}); tl.fromTo("#runfx",{opacity:0,scale:.3,rotation:-6},{opacity:1,scale:1,rotation:-3,duration:.26,ease:"back.out(2.6)",immediateRender:false},t); tl.to("#asm",{keyframes:[{x:8,duration:.04},{x:-8,duration:.04},{x:4,duration:.04},{x:0,duration:.04}]},t+.05); tl.to("#runfx",{opacity:0,scale:1.25,duration:.25,ease:"power2.in"},t+1.0); say("실행해 볼까요? 학년은 '초등학생', 횟수는 20",null,t); tl.call(()=>{$("#vn").textContent="20"},null,t); tl.to("#vars",{opacity:1,duration:.3},t); t+=1.5;
     glowTo(c,s.d.hA,t); verdict("초등학생 = 초등학생 → <em>예</em>",c,s.d.hA,t); say("첫째 조건: 학년이 초등학생인가요? 예!","flow",t+.1); t+=1.7;
     glowTo(c,s.d.hB,t); verdict("20 &gt; 15 → <em>예</em>",c,s.d.hB,t); say("둘째 조건: 20이 15(초등학생 평균)보다 큰가요? 예!","flow",t+.1); t+=1.7;
-    tl.to("#verdict",{opacity:0,duration:.2},t); glowTo(c,s.d.yes,t); say("차트 창이 열리고, 말을 읽어 줘요","ai",t+.1); pop(t+.3,1.5); t+=2.0;
+    vOff(t); glowTo(c,s.d.yes,t); say("차트 창이 열리고, 말을 읽어 줘요","ai",t+.1); pop(t+.3,1.5); t+=2.0;
     tl.call(()=>{$("#vn").textContent="9"},null,t); tl.fromTo("#vars div:last-child",{scale:1.35},{scale:1,duration:.5},t); glowTo(c,s.d.hB,t); verdict("9 &gt; 15 → <em class='no'>아니요</em>",c,s.d.hB,t); say("횟수가 9라면? 9는 15보다 작아요. 아니요!","flow",t+.1); t+=1.7;
-    tl.to("#verdict",{opacity:0,duration:.2},t); glowTo(c,s.d.no,t); say("'아니면' 쪽이 실행돼요. 이렇게 갈라지는 게 선택 구조!","ai",t+.1); pop(t+.3,1.3); t+=2.0;
+    vOff(t); glowTo(c,s.d.no,t); say("'아니면' 쪽이 실행돼요. 이렇게 갈라지는 게 선택 구조!","ai",t+.1); pop(t+.3,1.3); t+=2.0;
     tl.to("#glow,#vars",{opacity:0,duration:.3},t); return t+.3; }
   const stamp=(k,t)=>{ MK(t+.28,"s"); const el=document.getElementById("sp"+k), r=el.getBoundingClientRect(), dx=1160-(r.left+r.width/2), dy=470-(r.top+r.height/2);
     tl.fromTo(el,{autoAlpha:0,x:dx,y:dy,scale:6,rotation:-24},{autoAlpha:1,x:dx,y:dy,scale:3.4,rotation:-7,duration:.28,ease:"power4.in"},t);
@@ -587,13 +588,21 @@ function build(){
   const itl=tl; tl.eventCallback("onUpdate",()=>{ const tt=itl.time(); $("#bar b").style.width=(tt/T*100)+"%"; let n=0; for(const d of drops) if(d<=tt) n++; if(n!==lastN){ lastN=n; cnt.textContent="블록 "+n+" / "+drops.length; cnt.style.visibility=n>0?"visible":"hidden"; if(n>0) gsap.fromTo(cnt,{scale:1.25},{scale:1,duration:.25,overwrite:true}); } });
   BASE=Math.min(1.38,Math.max(1,T/117)); tl.timeScale(BASE); window.__BASE=BASE;
   if(EMB){ const inner=tl; inner.pause(0); const out=gsap.timeline({paused:true}); const K=makeWarp(T); window.__warp=K;
-    for(let i=1;i<K.length;i++){ const d=K[i][1]-K[i-1][1]; if(d>1e-4) out.to(inner,{time:K[i][0],duration:d,ease:"none"},K[i-1][1]); }
+    const KK=[K[0]]; for(let i=1;i<K.length;i++){ if(K[i][1]-KK[KK.length-1][1]>1e-3&&K[i][0]>KK[KK.length-1][0]) KK.push(K[i]); }
+    const F=smoothMap(KK), AE=KK[KK.length-1][1], px={a:0}; window.__F=F;
+    out.to(px,{a:AE,duration:AE,ease:"none",onUpdate:()=>inner.time(F(px.a))},0);
     // 연필이 박자를 탄다 (음악이 조용한 구간에서는 쉰다)
     for(let n=0;n<230;n++){ const b=.02+n*.5; if(n%2===1&&((b>8&&b<64)||(b>80&&b<113.4))) out.fromTo("#pal",{yPercent:0,scaleY:1},{yPercent:-4,scaleY:1.03,duration:.1,yoyo:true,repeat:1,ease:"sine.out",immediateRender:false},b); }
     tl=out; document.getElementById("bar").style.display="none"; }
   window.__tl=tl; window.__chapters=chapters; window.__T=T; window.__marks=marks;
 }
 // 음악에 맞추기: 120박(0.5초), 첫 박 0.02초. 큰 마디는 곡의 구조에, 블록이 붙는 순간과 누름은 박에 놓는다
+function smoothMap(K){ const a=K.map(k=>k[1]), u=K.map(k=>k[0]), n=K.length, d=[], m=[];
+  for(let i=0;i<n-1;i++) d[i]=(u[i+1]-u[i])/(a[i+1]-a[i]);
+  m[0]=d[0]; m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++){ const h0=a[i]-a[i-1], h1=a[i+1]-a[i], w1=2*h1+h0, w2=h1+2*h0; m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]); }
+  return x=>{ if(x<=a[0]) return u[0]; if(x>=a[n-1]) return u[n-1]; let lo=0,hi=n-1; while(hi-lo>1){ const md=(lo+hi)>>1; if(a[md]<=x) lo=md; else hi=md; }
+    const h=a[hi]-a[lo], t=(x-a[lo])/h, t2=t*t, t3=t2*t; return (2*t3-3*t2+1)*u[lo]+(t3-2*t2+t)*h*m[lo]+(-2*t3+3*t2)*u[hi]+(t3-t2)*h*m[hi]; }; }
 function makeWarp(T){ const PH=.02,G=.25,AUD=117.08, ms=marks.slice().sort((a,b)=>a.u-b.u), one=k=>{const m=ms.find(m=>m.k===k);return m?m.u:null}, S=ms.filter(m=>m.k==="s").map(m=>m.u);
   const A=[[0,0],[4.02,4.02],[S[0],31.02],[one("b1"),32.52],[S[1],44.02],[one("b2"),45.52],[S[2],64.02],[one("b3"),65.52],[one("run"),88.02],[S[3],98.02],[one("b4"),99.52],[one("end"),112.02],[one("tag"),113.52],[T,AUD]];
   const pri={d:3,s:3,v:3,p2:2,p3:2,c:1}, K=[[0,0]], rep=[];
