@@ -92,7 +92,8 @@ html,body{height:100%;background:#101216;overflow:hidden}
 .lab{font-family:var(--d4);letter-spacing:.01em}
 .l1,.ln{font-family:var(--d6);font-weight:800;letter-spacing:-.01em}
 .wsc{font-family:var(--hand);font-weight:400;padding:8px 18px 4px;line-height:1.05;scale:1.2}
-.sc{scale:var(--z,1)}.pc{scale:var(--k,1)}.scrap{pointer-events:none}
+.sc{scale:var(--z,1)}.pc{scale:var(--k,1)}
+.pc>img,.pc>.fw{scale:var(--k,1)}   /* 조각 자체는 움직임 도구가 크기를 쥐고 있어, 눌림과 들썩임은 안쪽 그림에 준다 */.scrap{pointer-events:none}
 .pno,.pnw{width:0;height:0}.wr{overflow:visible}.sw path{stroke-dashoffset:0!important}
 .news{font-family:var(--d6)}
 #tap{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(22,22,26,.55);cursor:pointer}
@@ -271,7 +272,8 @@ const rb=RND(123);
 $$('.bl,.pp>.pt,.rc,.wsc,.lab,.chk,.l1,.ln,.stk,.tape,.num,.star,.bar2').forEach(e=>{const a=(rb()*1.5+.5)*(rb()<.5?-1:1),dx=Math.round(rb()*5-2.5),dy=Math.round(rb()*5-2.5),gap=.2+rb()*.12;e.classList.add('bo');
  tl.to(e,{'--br':a.toFixed(2)+'deg','--bx':dx+'px','--by':dy+'px',duration:.001,repeat:Math.floor(TOT/(gap+.001))-2,repeatDelay:gap,yoyo:true},rb()*.3)});
 // 들어오기: 네 칸에 나눠 딱딱 끊어서
-const IN=(sel,t,dx,dy,o)=>{$$(sel).forEach((e,i)=>{const r=R(e);tl.fromTo(e,{x:dx||0,y:dy||0,rotation:r+(o&&o.spin!=null?o.spin:10),scale:(o&&o.sc)||1.25,autoAlpha:0},{x:0,y:0,rotation:r,scale:1,autoAlpha:1,duration:(o&&o.d)||.34,ease:ST4},t+i*((o&&o.st)||0))})};
+const IN=(sel,t,dx,dy,o)=>{$$(sel).forEach((e,i)=>{const r=R(e),d=(o&&o.d)||.34,t1=t+i*((o&&o.st)||0);tl.fromTo(e,{x:dx||0,y:dy||0,rotation:r+(o&&o.spin!=null?o.spin:10),scale:(o&&o.sc)||1.25,autoAlpha:0},{x:0,y:0,rotation:r,scale:1,autoAlpha:1,duration:d,ease:ST4},t1);
+  if(e.classList.contains('pc'))tl.fromTo(e,{'--k':.92},{'--k':1,duration:.2,ease:'back.out(3.5)',immediateRender:false},t1+d)})};   // 사진 조각은 붙는 순간 한 번 눌렸다 돌아온다
 const FRAG=(sel,t)=>{const F=[[-320,-200,-22],[40,-520,14],[340,220,20]];$$(sel+' .fr').forEach((f,i)=>tl.fromTo(f,{x:F[i][0],y:F[i][1],rotation:F[i][2],autoAlpha:0},{x:0,y:0,rotation:0,autoAlpha:1,duration:.3,ease:ST4},t+i*.16));tl.fromTo(sel+' .sil',{autoAlpha:0},{autoAlpha:1,duration:.01},t+.75).fromTo(sel,{scale:1.06},{scale:1,duration:.12,ease:'steps(2)'},t+.75)};
 const CAM=(sc,t,d)=>tl.fromTo(sc,{scale:1,rotation:0,transformOrigin:'62% 52%'},{scale:1.05,rotation:-.5,duration:d,ease:'steps('+Math.round(d*2)+')'},t);
 const DRAW=(sel,t,d)=>tl.fromTo(sel+' path',{strokeDashoffset:1},{strokeDashoffset:0,duration:d||.45,ease:'steps(6)'},t);
@@ -301,6 +303,7 @@ const ZOOM=(sc,t1,t2)=>tl.fromTo(sc,{'--z':1},{'--z':1.07,duration:.24,ease:'pow
 const BURST=(sc,t,x,y)=>{const box=$(sc),r=RND(99),cols=[BL,AC2,WH,INK];for(let i=0;i<30;i++){const d=document.createElement('i');d.className='scrap';const w=18+r()*40;d.style.cssText='left:'+x+'px;top:'+y+'px;width:'+w.toFixed(0)+'px;height:'+(w*(.5+r()*.8)).toFixed(0)+'px;background:'+cols[i%4]+';clip-path:'+TORN(200+i,8);box.appendChild(d);const a=r()*Math.PI*2,R0=260+r()*640;
  tl.fromTo(d,{x:0,y:0,rotation:0,autoAlpha:0,scale:.3},{x:Math.cos(a)*R0,y:Math.sin(a)*R0*.7-120,rotation:(r()-.5)*720,autoAlpha:1,scale:1,duration:.5,ease:'expo.out'},t+r()*.06).to(d,{y:'+=280',rotation:'+=90',autoAlpha:0,duration:.9,ease:'power1.in'},t+.6+r()*.3)}};
 const HIDE=(sel,t)=>tl.set(sel,{autoAlpha:0},t);
+const HIT=(sc,t)=>tl.fromTo(sc,{x:0,y:0},{x:9,y:-6,duration:.045,yoyo:true,repeat:5,ease:'steps(1)',immediateRender:false},t).set(sc,{x:0,y:0},t+.3);
 // 박자에 맞춰 까딱
 const BOP=(sel,t0,t1,o)=>{for(let t=Math.ceil(t0/BT)*BT,i=0;t<t1;t+=BT*((o&&o.ev)||2),i++)tl.to(sel,{y:(o&&o.y)||-16,rotation:'+='+((o&&o.r)||0)*(i%2?-1:1),duration:.1,yoyo:true,repeat:1,ease:'steps(2)'},t)};
 // 전·중·후 글: 구분 이름, 꼬리표, 앞 구절, 오려 붙인 핵심 구절
@@ -372,7 +375,7 @@ const ENDAN=()=>{const ws=$$('#end .c1 .w'),cs=$$('#end .c2 .rc'),a=E+D.end.a,m=
  IN('#end .lab.sm',E+.12,-300,0);CAM('#end',E,TOT-E-.5);tl.set('#cn2,#htc',{autoAlpha:1},0).set('#cn2,#htc',{autoAlpha:0},E-.05);
  tl.fromTo('#end .c1',{scaleX:0,autoAlpha:1},{autoAlpha:1,scaleX:1,duration:.3,ease:ST4},a-.3).fromTo(ws,{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.12,ease:'steps(2)',stagger:(m-a-.2)/ws.length},a-.02);
  cs.forEach((c,i)=>{const r=R(c);tl.fromTo(c,{autoAlpha:0,scale:1.7,rotation:r+(i%2?14:-14)},{autoAlpha:1,scale:1,rotation:r,duration:.14,ease:'steps(2)'},m-.05+i*(z-.2)/cs.length)});
- ZOOM('#end',m-.05,m+z+.1);BURST('#end',m+z+.12,D.bx||1450,D.by||470);REACT('#end',m+z+.14,.1);
+ ZOOM('#end',m-.05,m+z+.1);BURST('#end',m+z+.12,D.bx||1450,D.by||470);HIT('#end',m+z+.12);REACT('#end',m+z+.14,.1);
  DRAW('#end .su',m+z+.1,.4);IN('#end .mini',Math.min(E+.7,m+z+.3),0,-600,{st:Math.max(.22,Math.min(.4,(a-E-.9)/4)),spin:20,sc:1.4});   // 닫는 말이 들리기 전의 빈 시간에 상황 넷이 차례로 다시 붙는다
  
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.3,ease:ST4},m+z+1.3).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.3,ease:ST3},m+z+1.5)
@@ -395,7 +398,7 @@ const OPENY=()=>{const a=D.intro.a,m=D.intro.m;UNFOLD('#sin',.08);IN('#sin .lab.
  const dir=[[-500,-400],[500,-400],[500,400],[-400,500]];$$('#sin .pc').forEach((e,i)=>IN('#sin .i'+i,.7+i*BT/2,dir[i%4][0],dir[i%4][1],{spin:i%2?18:-18,sc:1.5}));IN('#sin .spk',1.6,0,-90,{st:.16,spin:40,sc:1.8});ZOOM('#sin',m-.05,m+.95);REACT('#sin',m+.55,.09);NEXT(-1)};
 const ENDY=()=>{const a=E+D.end.a,m=E+D.end.m,z=D.end.z||1.4,hit=m+z+.12;UNFOLD('#end',E+.08);IN('#end .lab.st',E+.2,-260,0,{spin:-8});CAM('#end',E,TOT-E-.5);YW('#end .ln0',a,m);YW('#end .ln1',m,m+z);
  $$('#end .pc').forEach((e,i)=>{const r=R(e);tl.fromTo(e,{scale:0,autoAlpha:0,rotation:r-24},{autoAlpha:1,scale:1,rotation:r,duration:.3,ease:ST4},E+.9+i*BT)});
- ZOOM('#end',m-.05,hit);BURST('#end',hit,D.bx||1420,D.by||520);REACT('#end',hit+.02,.1);IN('#end .spk',hit+.2,0,-90,{st:.16,spin:40,sc:1.8});
+ ZOOM('#end',m-.05,hit);BURST('#end',hit,D.bx||1420,D.by||520);HIT('#end',hit);REACT('#end',hit+.02,.1);IN('#end .spk',hit+.2,0,-90,{st:.16,spin:40,sc:1.8});
  tl.fromTo('#end .tagimg',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.3,ease:ST4},hit+1.2).fromTo('#cr',{autoAlpha:0},{autoAlpha:1,duration:.3,ease:ST3},hit+1.4).to('#end',{autoAlpha:0,duration:.4,ease:ST4},TOT-.45).set({}, {}, TOT)};
 // 전환을 넘어가는 곳마다 다르게: 셔터 / 필름 한 칸 / 지직거림 / 구겨진 종이
 TRX[-1]=k=>TFILM(k);TRX[0]=k=>TSHUT(k);TRX[1]=k=>TFILM(k);TRX[3]=k=>TSHUT(k);TRX[4]=k=>TFILM(k);
@@ -408,6 +411,11 @@ OPENY();
 {const [s,t,sc,L]=YSC(4);PH(sc,'p1',t+s.ts+.3,-500,-300,-18);PH(sc,'p2',t+WAT(s,0,'시민성')-.3,500,-400,18);CP(sc,'c1',t+WAT(s,0,'관점')+.1);CP(sc,'c2',t+WAT(s,0,'접근')+.2);BOP(Q(sc,'p1'),t+L[0][1],t+s.dur-.5,{y:-14});SCRS(sc+' .dv',t,'chat');SCRS(sc+' .dv',t+WAT(s,0,'시민성')+.2,'ok')}
 ENDY();
 
+// ── 마감: 사진 판과 글 판이 다른 속도로 흐르고(깊이), 장면을 떠나기 직전 조각들이 차례로 들썩인다(집어 드는 손)
+{const SM=!!document.querySelector('.bgf');$$('.pc').forEach(e=>e.style.setProperty('--k','1'));
+ for(let k=-1;k<=NS;k++){const sc=SID(k),t0=k<0?0:(k>=NS?E:TS[k+1]),t1=k<0?T0:(k>=NS?TOT:TS[k+2]),dur=t1-t0,art=$(sc+' .art'),tx=$(sc+' .tx');
+  if(art&&tx){tl.fromTo(art,{x:12},{x:-12,duration:dur,ease:'none'},t0);tl.fromTo(tx,{x:-7},{x:7,duration:dur,ease:'none'},t0)}
+  if(k<NS)$$(sc+' .pc').forEach((e,i)=>tl.fromTo(e,{'--k':1},{'--k':1.07,duration:.12,ease:SM?'power2.out':'steps(2)',immediateRender:false},t1-.5+(i%5)*.04))}}
 // 소리: 처음부터 소리와 함께 튼다. 브라우저가 막으면 화면은 그대로 가고, 처음 누르거나 키를 치는 순간 그 자리부터 소리가 붙는다
 trk.addEventListener('error',()=>{try{const u=trk.getAttribute('src');if(u&&u.startsWith('data:')){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);trk.src=URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))}}catch(e){}},{once:true});
 function start2(){const EV=['pointerdown','keydown','touchstart','click'];trk.currentTime=0;tl.play(0);const sync=()=>{if(sndOn){trk.currentTime=tl.time()%TOT;return trk.play()}return Promise.resolve()};
