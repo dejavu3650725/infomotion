@@ -374,8 +374,8 @@ const keys=e=>{if(!dlg.open)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft")
 addEventListener("keydown",keys);addEventListener("keyup",e=>{if(dlg.open&&(e.key===" "||e.code==="Space"))e.preventDefault()},true);fr.addEventListener("load",()=>{try{fr.contentWindow.addEventListener("keydown",keys)}catch(e){}});
 // 전체 화면: 브라우저가 허락하면 진짜 전체 화면, 아니면 창을 가득 채운다
 const plb=document.querySelector(".pl"),isBig=()=>plb.classList.contains("big");
-function full(on){on=on==null?!isBig():on;plb.classList.toggle("big",on);$("#cfs").setAttribute("aria-label",on?"전체 화면 끝내기":"전체 화면");plb.classList.remove("show");if(on)setTimeout(wake,0);try{if(on&&!document.fullscreenElement&&dlg.requestFullscreen){const r=dlg.requestFullscreen();r&&r.catch&&r.catch(()=>{})}else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}}
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&isBig())full(false)});
+function full(on){on=on==null?!isBig():on;plb.classList.toggle("big",on);$("#cfs").setAttribute("aria-label",on?"전체 화면 끝내기":"전체 화면");plb.classList.remove("show");if(on)setTimeout(wake,0);try{const fe=document.fullscreenElement||document.webkitFullscreenElement,rq=plb.requestFullscreen||plb.webkitRequestFullscreen;if(on&&!fe&&rq){const r=rq.call(plb);r&&r.catch&&r.catch(()=>{})}else if(!on&&fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+["fullscreenchange","webkitfullscreenchange"].forEach(n=>document.addEventListener(n,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&isBig())full(false)}));
 $("#cfs").onclick=()=>full();
 // 전체 화면에서는 조작 줄이 숨고, 마우스를 움직이거나 화면을 누르면 잠깐 나온다. 멈춰 있을 때는 계속 보인다
 let hideT=0,overCtl=false;const wake=()=>{if(!isBig())return;plb.classList.add("show");clearTimeout(hideT);hideT=setTimeout(()=>{const v=V();if(isBig()&&!overCtl&&!drag&&!(v&&v.tl.paused()))plb.classList.remove("show");else if(isBig())wake()},2400)};
