@@ -116,7 +116,6 @@ D.forEach(function(d,i){var T=T_P+i*STEP,s=E('div','sc',scs),col=COL[i%COL.lengt
     var c=d.crop,bx=(d.b[0]-c[0])/(c[2]-c[0]),by=(d.b[1]-c[1])/(c[3]-c[1]),bw=(d.b[2]-d.b[0])/(c[2]-c[0]);
     sx=cl+12+bx*616;sy=ct+12+by*616*ch;ss=bw*616/(pw+20);
   }else{pw=380;phh=500;ph=E('div','wt sf',s,'<b>'+d.w+'</b>');px(ph,{left:cx-pw/2,top:cy-phh/2,width:pw,height:phh})}
-  var mn=E('div','mn',hd,'<img src="x-remember/img/p'+('0'+d.i).slice(-2)+'.jpg" alt="">'),mR=(phh+22)/(pw+20),mW=mR>=45/38?45/mR:38,mH=mW*mR,mX=372+i*49+(38-mW)/2,mY=1+(45-mH)/2;px(mn,{left:mX,top:mY,width:mW,height:mH});
   var n=d.n.length,fs=n<=2?236:n===3?204:158,nm=E('div','nm sf',s,d.n.split('').map(function(ch){return '<span>'+ch+'</span>'}).join(''));
   px(nm,{left:1420,top:150,fontSize:fs,letterSpacing:(n===3?'.05em':n<=2?'.12em':'.02em')});
   var yr=E('div','yr',s,'<em>'+d.y+'</em>　'+d.s);px(yr,{left:1420+fs+34,top:158});
@@ -127,21 +126,17 @@ D.forEach(function(d,i){var T=T_P+i*STEP,s=E('div','sc',scs),col=COL[i%COL.lengt
   tl.set(s,{autoAlpha:0},0).set(s,{autoAlpha:1},T-.02).call(function(){no.textContent=('0'+(i+1)).slice(-2)},null,T-.02)
    .fromTo(cd,{y:-90,rotation:r1-7,scale:1.06,autoAlpha:0},{y:0,rotation:r1,scale:1,autoAlpha:1,duration:.75,ease:'power3.out'},T)
    .fromTo(ap,{scaleY:0,transformOrigin:'50% 0%',rotation:r2*.6},{scaleY:1,rotation:r2*.6,duration:.6,ease:'power3.out'},T+.42);
-  var bL=cx-pw/2-10,bT=cy-phh/2-10,dx=sx-bL,dy=sy-bT,mv={p:0};
-  function lift(){var p=mv.p,a=Math.sin(Math.PI*p);gsap.set(ph,{x:dx*(1-p),y:dy*(1-p)-a*58,scale:ss+(1-ss)*p+a*.045,rotation:r1+(r2-r1)*p-a*3.2,transformOrigin:'0 0'})}
-  lift();
-  tl.set(ph,{autoAlpha:0},0).to(ph,{autoAlpha:1,duration:.16,ease:'none'},T+.9)
-    .fromTo(mv,{p:0},{p:1,duration:1.2,ease:'power2.inOut',onUpdate:lift},T+.92)
-    .to(ph,{scale:1.035,duration:1.4,ease:'sine.inOut'},T+2.14)
-    .to(cd,{rotation:r1+(odd?-.7:.7),y:7,duration:2.8,ease:'sine.inOut'},T+.76);
-  tl.fromTo(nm.children,{clipPath:'inset(0 0 100% 0)',y:-22},{clipPath:'inset(0 0 0% 0)',y:0,duration:.62,ease:'power3.out',stagger:.14},T+1.74)
+  if(d.pc){var dx=sx-(cx-pw/2-10),dy=sy-(cy-phh/2-10);
+    tl.fromTo(ph,{x:dx,y:dy,scale:ss,rotation:r1,transformOrigin:'0 0',autoAlpha:0},{autoAlpha:1,duration:.01},T+.98)
+      .to(ph,{x:0,y:0,scale:1,rotation:r2,duration:.95,ease:'power3.inOut'},T+1.0)}
+  else tl.fromTo(ph,{y:-120,rotation:r2-9,autoAlpha:0,scale:1.08},{y:0,rotation:r2,autoAlpha:1,scale:1,duration:.8,ease:'power3.out'},T+1.0);
+  tl.fromTo(nm.children,{y:-46,autoAlpha:0},{y:0,autoAlpha:1,duration:.55,ease:'power3.out',stagger:.13},T+1.72)
     .fromTo(yr,{autoAlpha:0,y:-16},{autoAlpha:1,y:0,duration:.6,ease:'power2.out'},T+2.3)
     .fromTo(rl,{scaleX:0,transformOrigin:'0 50%'},{scaleX:1,duration:.45,ease:'power2.out'},T+1.95)
     .fromTo(ln,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.95,ease:'power2.out'},T+2.0)
+    .to(ph,{scale:1.04,duration:1.65,ease:'none'},T+1.96)
     .to(cd,{x:-160,rotation:r1-8,autoAlpha:0,duration:.34,ease:'power2.in'},T+STEP-.38)
-    .to(ap,{y:50,autoAlpha:0,duration:.3,ease:'power2.in'},T+STEP-.36)
-    .to(ph,{autoAlpha:0,duration:.1,ease:'none'},T+STEP-.5)
-    .set(mn,{autoAlpha:0},0).fromTo(mn,{autoAlpha:1,x:bL-(100+mX),y:bT-(52+mY),scale:(pw+20)/mW,rotation:r2,transformOrigin:'0 0'},{autoAlpha:1,x:0,y:0,scale:1,rotation:(odd?2:-2),duration:.56,ease:'power3.inOut',immediateRender:false},T+STEP-.52)
+    .to([ap,ph],{y:50,autoAlpha:0,duration:.3,ease:'power2.in'},T+STEP-.36)
     .to([nm,yr,ln,rl],{autoAlpha:0,duration:.26,ease:'power1.in'},T+STEP-.32)
     .set(s,{autoAlpha:0},T+STEP-.03);
   d._s=s});
