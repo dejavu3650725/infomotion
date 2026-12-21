@@ -56,7 +56,7 @@
 #cr p{position:static}
 #cr .a{font-size:70px;font-weight:900;line-height:1.36;letter-spacing:-.035em}
 #cr .b{margin-top:40px;font-size:29px;font-weight:600;color:#4d483e;line-height:1.7;letter-spacing:-.02em}
-#cr .c{margin-top:58px;display:flex;justify-content:center;align-items:center;gap:16px}#cr .c .tg{position:relative;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.2)) drop-shadow(0 20px 26px rgba(40,30,12,.28))}#cr .c .tg img{position:static;width:980px;height:auto;display:block}#cr .c span{position:static;font-size:44px;font-weight:800;letter-spacing:-.035em;color:#15151a}
+#cr .c{margin-top:58px;display:flex;justify-content:center;align-items:center;gap:16px}#cr .c .tg{position:relative;display:block;filter:drop-shadow(0 8px 14px rgba(40,30,12,.2))}#cr .c .tg img{position:static;width:980px;height:auto;display:block}#cr .c span{position:static;font-size:44px;font-weight:800;letter-spacing:-.035em;color:#15151a}
 #veil{inset:0;background:#ebe5d7;visibility:hidden}
 #mute{left:1798px;top:986px;width:58px;height:58px;border-radius:50%;border:2px solid rgba(21,21,26,.7);background:rgba(251,250,246,.9);font-size:28px;line-height:1;cursor:pointer;color:#15151a;z-index:5}#mute span{position:static}#mute.off{opacity:.55}#mute.off::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:2.5px;background:#15151a;transform:rotate(-45deg)}
 /* 재생 */
@@ -116,7 +116,7 @@ D.forEach(function(d,i){var T=T_P+i*STEP,s=E('div','sc',scs),col=COL[i%COL.lengt
     var c=d.crop,bx=(d.b[0]-c[0])/(c[2]-c[0]),by=(d.b[1]-c[1])/(c[3]-c[1]),bw=(d.b[2]-d.b[0])/(c[2]-c[0]);
     sx=cl+12+bx*616;sy=ct+12+by*616*ch;ss=bw*616/(pw+20);
   }else{pw=380;phh=500;ph=E('div','wt sf',s,'<b>'+d.w+'</b>');px(ph,{left:cx-pw/2,top:cy-phh/2,width:pw,height:phh})}
-  var mn=E('div','mn',hd,'<img src="x-remember/img/p'+('0'+d.i).slice(-2)+'.jpg" alt="">'),mX=372+i*49;px(mn,{left:mX});
+  var mn=E('div','mn',hd,'<img src="x-remember/img/p'+('0'+d.i).slice(-2)+'.jpg" alt="">'),mR=(phh+22)/(pw+20),mW=mR>=45/38?45/mR:38,mH=mW*mR,mX=372+i*49+(38-mW)/2,mY=1+(45-mH)/2;px(mn,{left:mX,top:mY,width:mW,height:mH});
   var n=d.n.length,fs=n<=2?236:n===3?204:158,nm=E('div','nm sf',s,d.n.split('').map(function(ch){return '<span>'+ch+'</span>'}).join(''));
   px(nm,{left:1420,top:150,fontSize:fs,letterSpacing:(n===3?'.05em':n<=2?'.12em':'.02em')});
   var yr=E('div','yr',s,'<em>'+d.y+'</em>　'+d.s);px(yr,{left:1420+fs+34,top:158});
@@ -141,7 +141,7 @@ D.forEach(function(d,i){var T=T_P+i*STEP,s=E('div','sc',scs),col=COL[i%COL.lengt
     .to(cd,{x:-160,rotation:r1-8,autoAlpha:0,duration:.34,ease:'power2.in'},T+STEP-.38)
     .to(ap,{y:50,autoAlpha:0,duration:.3,ease:'power2.in'},T+STEP-.36)
     .to(ph,{autoAlpha:0,duration:.1,ease:'none'},T+STEP-.5)
-    .set(mn,{autoAlpha:0},0).fromTo(mn,{autoAlpha:1,x:bL-(100+mX),y:bT-53,scaleX:(pw+20)/38,scaleY:(phh+22)/45,rotation:r2,transformOrigin:'0 0'},{autoAlpha:1,x:0,y:0,scaleX:1,scaleY:1,rotation:(odd?2:-2),duration:.56,ease:'power3.inOut',immediateRender:false},T+STEP-.52)
+    .set(mn,{autoAlpha:0},0).fromTo(mn,{autoAlpha:1,x:bL-(100+mX),y:bT-(52+mY),scale:(pw+20)/mW,rotation:r2,transformOrigin:'0 0'},{autoAlpha:1,x:0,y:0,scale:1,rotation:(odd?2:-2),duration:.56,ease:'power3.inOut',immediateRender:false},T+STEP-.52)
     .to([nm,yr,ln,rl],{autoAlpha:0,duration:.26,ease:'power1.in'},T+STEP-.32)
     .set(s,{autoAlpha:0},T+STEP-.03);
   d._s=s});
@@ -154,7 +154,7 @@ D.forEach(function(d,i){var per=8,r=Math.floor(i/per),c=i%per,rowN=r<2?8:7,x0=(1
 tl.set(ou,{autoAlpha:0},0).set(ou,{autoAlpha:1},T_OUT-.02).to(hd,{autoAlpha:0,duration:.3},T_OUT-.3)
   .fromTo('#rm',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1.3,ease:'power2.out'},T_OUT+4.6)
   .to(wall,{autoAlpha:.13,duration:1.4,ease:'power1.inOut'},T_OUT+9.2).to('#rm',{autoAlpha:0,duration:.9},T_OUT+9.2)
-  .set('#cr',{autoAlpha:1},T_OUT+10.2).from('#cr .a',{autoAlpha:0,y:26,duration:1.1,ease:'power2.out'},T_OUT+10.3).from('#cr .b',{autoAlpha:0,duration:1.1},T_OUT+11.6).fromTo('#cr .c .tg',{autoAlpha:0,y:-90,rotation:-8,scale:1.06},{autoAlpha:1,y:0,rotation:-1.6,scale:1,duration:.85,ease:'power3.out'},T_OUT+13)
+  .set('#cr',{autoAlpha:1},T_OUT+10.2).from('#cr .a',{autoAlpha:0,y:26,duration:1.1,ease:'power2.out'},T_OUT+10.3).from('#cr .b',{autoAlpha:0,duration:1.1},T_OUT+11.6).from('#cr .c',{autoAlpha:0,y:14,duration:1,ease:'power2.out'},T_OUT+12.7)
   .set('#veil',{autoAlpha:0},0).to('#veil',{autoAlpha:1,duration:1.6,ease:'power1.inOut'},END-2.2).to({}, {duration:.01}, END);
 /* ---------- 재생 ---------- */
 /* 상영관 안에서는 바깥 재생기가 __tl 과 #trk 를 움직인다. 따로 열었을 때는 화면을 누르면 재생·멈춤 */
