@@ -36,10 +36,13 @@
 #ui.on button{display:none}body.render #ui{display:none}
 
 #drift{inset:0}#world{left:0;top:0;width:0;height:0;transform-origin:0 0}
-.el{left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;background:#fff;border:4px solid #17171C;border-radius:14px;visibility:hidden;will-change:transform}
-.el i{left:8px;top:3px;font-style:normal;font-size:20px;font-weight:700}
-.el b{left:0;right:0;top:20px;text-align:center;font-family:var(--disp);font-weight:400;font-size:48px;line-height:1}
-.el s{left:0;right:0;bottom:5px;text-align:center;text-decoration:none;font-size:16px;font-weight:700;white-space:nowrap}
+.el{left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;background:#fff;border:3px solid #17171C;border-radius:16px;visibility:hidden;will-change:transform;box-shadow:0 5px 0 rgba(23,23,28,.16)}
+.el i{left:9px;top:5px;font-style:normal;font-size:19px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.el b{left:0;right:0;top:22px;text-align:center;font-family:Pretendard,sans-serif;font-weight:700;font-size:46px;line-height:1;letter-spacing:-.03em}
+.el s{left:-6px;right:-6px;bottom:7px;text-align:center;text-decoration:none;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-.08em}
+#fin{left:300px;top:136px;width:940px;z-index:4}#fin h3{position:static;margin:0;font-family:var(--disp);font-weight:400;font-size:84px;line-height:1.15;letter-spacing:-.035em;white-space:nowrap}#fin h3 span{position:static;display:inline-block;margin-right:.24em;opacity:0}#fin h3 span.k{color:#F5822D;font-size:1.22em}
+#fin p{position:static;margin:10px 0 0;font-size:25px;font-weight:500;letter-spacing:-.03em;color:#3a3a44;white-space:nowrap;visibility:hidden}
+.ax{font-family:Pretendard,sans-serif;font-weight:700;font-size:21px;line-height:1;white-space:nowrap;color:#125E6C;visibility:hidden}
 .tg{white-space:nowrap;font-family:var(--disp);font-size:28px;line-height:1;padding:8px 14px 6px;border-radius:999px;color:#fff;visibility:hidden}
 .ring{left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:8px solid #F5822D;opacity:0}
 .bd{border-radius:18px;visibility:hidden}
@@ -62,7 +65,7 @@
 <div id="drift"><div id="world"><svg id="wsvg"></svg></div></div>
 <div id="ph"></div>
 <svg id="atom" viewBox="0 0 1920 1080"></svg><p id="ob"></p>
-<div id="say"></div>
+<div id="say"></div><div id="fin"><h3><span>원소</span><span class="k">118가지,</span><br><span>모두</span><span>제자리에.</span></h3><p>1869년 멘델레예프는 빈칸을 남겨, 아직 찾지 못한 원소까지 짐작했습니다.</p></div>
 
 <div id="cr"><div class="top"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FF4A1C"/><path d="M25.5 9.6v15.8a1.6 1.6 0 0 0 2.4 1.4l13.6-7.9a1.6 1.6 0 0 0 0-2.8L27.9 8.2a1.6 1.6 0 0 0-2.4 1.4z" fill="#fff"/><rect x="26" y="31" width="12" height="24" rx="6" fill="#fff"/></svg><div>Infomotion<small>정보를 살아 움직이게</small></div></div>
 <h2>원소의 <em>주기성</em></h2><p class="sub">전자가 차면 줄이 바뀐다</p>
@@ -96,8 +99,9 @@ function finish(t){tl.set('#cr',{autoAlpha:1},t+.2).from('#cr .top',{autoAlpha:0
    전자는 안쪽 껍질부터 2, 8, 8, 2개(원자 번호 20까지). 주기 = 껍질 수, 족 = 가장 바깥 전자 수.
    원자 그림은 값 하나(st.zv = 지금까지 넣은 전자 수)에서만 그려진다. 값을 되감으면 그림도 되감긴다. */
 var SY='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split(' ');
-var KN=['수소','헬륨','리튬','베릴륨','붕소','탄소','질소','산소','플루오린','네온','나트륨','마그네슘','알루미늄','규소','인','황','염소','아르곤','칼륨','칼슘'];
-var CAP=[2,8,8,2],PEND=[2,10,18,36,54,86,118],N=PEND[6],END=B(118);if(SY.length!=N)console.error('원소 수가 맞지 않음',SY.length);
+/* 우리말 이름: 대한화학회 표준 주기율표 표기. 11번·19번은 학교에서 쓰는 나트륨·칼륨으로 적었다(대한화학회 표에는 소듐·포타슘) */
+var KN='수소 헬륨 리튬 베릴륨 붕소 탄소 질소 산소 플루오린 네온 나트륨 마그네슘 알루미늄 규소 인 황 염소 아르곤 칼륨 칼슘 스칸듐 타이타늄 바나듐 크로뮴 망가니즈 철 코발트 니켈 구리 아연 갈륨 저마늄 비소 셀레늄 브로민 크립톤 루비듐 스트론튬 이트륨 지르코늄 나이오븀 몰리브데넘 테크네튬 루테늄 로듐 팔라듐 은 카드뮴 인듐 주석 안티모니 텔루륨 아이오딘 제논 세슘 바륨 란타넘 세륨 프라세오디뮴 네오디뮴 프로메튬 사마륨 유로퓸 가돌리늄 터븀 디스프로슘 홀뮴 어븀 툴륨 이터븀 루테튬 하프늄 탄탈럼 텅스텐 레늄 오스뮴 이리듐 백금 금 수은 탈륨 납 비스무트 폴로늄 아스타틴 라돈 프랑슘 라듐 악티늄 토륨 프로트악티늄 우라늄 넵투늄 플루토늄 아메리슘 퀴륨 버클륨 캘리포늄 아인슈타이늄 페르뮴 멘델레븀 노벨륨 로렌슘 러더포듐 더브늄 시보귬 보륨 하슘 마이트너륨 다름슈타튬 뢴트게늄 코페르니슘 니호늄 플레로븀 모스코븀 리버모륨 테네신 오가네손'.split(' ');
+var CAP=[2,8,8,2],PEND=[2,10,18,36,54,86,118],N=PEND[6],END=B(118);if(SY.length!=N||KN.length!=N)console.error('원소 수가 맞지 않음',SY.length);
 function shells(Z){var o=[],i=0;while(Z>0){var n=Math.min(Z,CAP[i]);o.push(n);Z-=n;i++}return o}
 function period(Z){return shells(Z).length}function outer(Z){var s=shells(Z);return s[s.length-1]}
 function g118(Z){var p=0;while(Z>PEND[p])p++;var k=Z-(p?PEND[p-1]:0),g,f=-1;if(p==0)g=k==1?1:18;else if(p<3)g=k<=2?k:k+10;else if(p<5)g=k;else if(k<=2)g=k;else if(k<=17){f=k-3;g=0}else g=k-14;return {p:p,g:g,f:f}}
@@ -110,7 +114,7 @@ var PIT=108;function Lp(Z){return {x:Z*PIT,y:0}}
 function Tp(Z){return {x:GR.indexOf(g118(Z).g)*PIT,y:700+(period(Z)-1)*PIT}}
 function Fp(Z){var q=g118(Z);return q.f<0?{x:378+(q.g-9.5)*76,y:760+q.p*76}:{x:378+(q.f+3-9.5)*76,y:760+7*76+24+(q.p-5)*76}}
 var world=$('world'),wsvg=$('wsvg'),cards=[],Z,rnd=(function(){var s=11;return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648}})();
-for(Z=1;Z<=N;Z++){var c=E('div','el',world,'<i>'+Z+'</i><b>'+SY[Z-1]+'</b>'+(Z<=20?'<s>'+KN[Z-1]+'</s>':''));c._z=Z;c._sx=540+(rnd()-.5)*1900;c._sy=-60+(rnd()-.5)*1000;c._r=(rnd()-.5)*70;gsap.set(c,{x:c._sx,y:c._sy,rotation:c._r,scale:.42});cards.push(c)}
+for(Z=1;Z<=N;Z++){var c=E('div','el',world,'<i>'+Z+'</i><b>'+SY[Z-1]+'</b>'+'<s>'+KN[Z-1]+'</s>');c._z=Z;c._sx=540+(rnd()-.5)*1900;c._sy=-60+(rnd()-.5)*1000;c._r=(rnd()-.5)*70;gsap.set(c,{x:c._sx,y:c._sy,rotation:c._r,scale:.42});cards.push(c)}
 function card(Z){return cards[Z-1]}
 function paint(Z,t){var k=kind(Z);if(k)tl.to(card(Z),{backgroundColor:COL[k],color:'#fff',duration:.2},t)}
 function cam(cx,cy,z,t,d,e){tl.to(world,{x:960-cx*z,y:540-cy*z,scale:z,duration:d,ease:e||'power2.inOut'},t)}
@@ -199,13 +203,20 @@ tl.to(card(QZ),{scale:1.45,zIndex:5,duration:.45,ease:'back.out(2.5)'},B(78));ri
 tl.to(['#atom','#ob'],{x:-760,autoAlpha:0,duration:.7,ease:'power3.in'},B(82));hide([bR,bC].concat(rl,cl),B(82)+.2,.3);say(['20개가','끝이 아닙니다.'],B(82)+.3,1);
 for(Z=1;Z<=20;Z++){var fp=Fp(Z);tl.to(card(Z),{x:fp.x,y:fp.y,scale:.68,duration:1.3,ease:'expo.inOut'},B(84)+Z*.025)}
 cam(378,958,1,B(84),1.8,'expo.inOut');say(['같은 규칙으로','끝까지','이어 가면'],B(87),1);tl.to(world,{scale:1.04,x:'-=15',y:'-=40',duration:7,ease:'sine.inOut'},B(89));
-/* 터뜨리기 97~: 나머지 98장이 번호 순서대로 제자리에 */
-say(['원소','118가지,','모두','제자리에.'],B(97),1);cards.forEach(function(c){var p=Fp(c._z),d=Math.sqrt(Math.pow(p.x-378,2)+Math.pow(p.y-1076,2));tl.to(c,{scale:.86,duration:.13,yoyo:true,repeat:1,ease:'power2.out'},B(97)+d*.0007)});
+/* 터뜨리기 97~: 표가 화면을 가득 채우고, 세로줄(족)마다 한 빛깔로 물든다. 제목은 표의 빈 곳(3~12족 위)에 앉는다 */
+function gcol(Z){var q=g118(Z);if(Z==1)return ['#fff','#17171C'];if(q.f>=0)return [q.p==5?'#FFE3CC':'#FAD0C4','#17171C'];var g=q.g;return g==1?['#F5822D','#fff']:g==2?['#FFC98F','#17171C']:g<=12?['#E6EEF2','#17171C']:g==13?['#DDF2DF','#17171C']:g==14?['#C6EAD8','#17171C']:g==15?['#A9E0CE','#17171C']:g==16?['#86D4C1','#17171C']:g==17?['#19B38A','#fff']:['#125E6C','#fff']}
+var FX=function(g){return 378+(g-9.5)*76},axs=[];(function(){var g,p2,e;for(g=1;g<=18;g++){var row=(g==1||g==18)?0:(g==2||g>=13)?1:3;e=E('p','ax',world,''+g);gsap.set(e,{x:FX(g),y:760+row*76-62,xPercent:-50});axs.push(e)}
+  for(p2=1;p2<=7;p2++){e=E('p','ax',world,''+p2);gsap.set(e,{x:FX(1)-62,y:760+(p2-1)*76-10,xPercent:-50});axs.push(e)}
+  [['란타넘족',5],['악티늄족',6]].forEach(function(k){e=E('p','ax',world,k[0]);gsap.set(e,{x:FX(3)-48,y:760+7*76+24+(k[1]-5)*76-10,xPercent:-100});axs.push(e)})})();
+unsay(B(97)-.3);cam(378,1049,1.27,B(96)+.5,1.5,'expo.inOut');tl.to('#hd',{autoAlpha:0,y:-30,duration:.4},B(96)+.5);
+[].forEach.call($('fin').querySelectorAll('h3 span'),function(sp,i){tl.fromTo(sp,{opacity:0,y:44,rotation:i%2?3:-3},{opacity:1,y:0,rotation:0,duration:.34,ease:'back.out(1.9)'},B(97)+.2+i*.25)});
+cards.forEach(function(c){var p=Fp(c._z),d=Math.sqrt(Math.pow(p.x-378,2)+Math.pow(p.y-1076,2)),k=gcol(c._z),t=B(97)+.3+d*.0012;tl.to(c,{scale:.84,duration:.14,yoyo:true,repeat:1,ease:'power2.out'},t);tl.to(c,{backgroundColor:k[0],color:k[1],duration:.3},t+.05)});
 for(Z=21;Z<=N;Z++)(function(Z){var p=Fp(Z),t=B(89)+.4+(Z-21)*.0715,k=kind(Z);tl.set(card(Z),{autoAlpha:1,x:p.x+700+rnd()*500,y:p.y-600-rnd()*300,rotation:50,scale:.68,backgroundColor:k?COL[k]:'#fff',color:k?'#fff':'#17171C'},t);
   tl.to(card(Z),{x:p.x,y:p.y,rotation:0,duration:.6,ease:'expo.out'},t+.001).to(card(Z),{scale:.8,duration:.1,yoyo:true,repeat:1},t+.5)})(Z);
-for(var g=1;g<=18;g++)(function(g){var col=cards.filter(function(c){return g118(c._z).g==g});[0,1.5].forEach(function(o){tl.to(col,{y:'-=14',duration:.14,yoyo:true,repeat:1,ease:'power2.out'},B(100)+o+g*.06)})})(g);
-say(['1869년 멘델레예프는 빈칸을 남겨, 아직 찾지 못한 원소까지 짐작했습니다.'],B(104),-1,'sm');
-unsay(B(111)-.3);hide(['#drift','#hd'],B(111)-.4);fade('#hd',B(8),.4);
+axs.forEach(function(e,i){tl.fromTo(e,{autoAlpha:0},{autoAlpha:1,duration:.3},B(99)+i*.03)});
+for(var g=1;g<=18;g++)(function(g){var col=cards.filter(function(c){return g118(c._z).g==g});[0,1.6].forEach(function(o){tl.to(col,{y:'-=12',duration:.14,yoyo:true,repeat:1,ease:'power2.out'},B(100)+.5+o+g*.06)})})(g);
+tl.fromTo('#fin p',{autoAlpha:0,x:-20},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},B(104));
+unsay(B(111)-.3);hide(['#drift','#hd','#fin'],B(111)-.4);fade('#hd',B(8),.4);
 finish(B(111));
 
 var au=$('trk'),barb=document.querySelector('#bar b');tl.eventCallback('onUpdate',function(){barb.style.width=(tl.time()/END*100)+'%'});
