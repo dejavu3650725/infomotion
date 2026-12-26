@@ -1,36 +1,35 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>원소의 주기성</title>
 <style>
-@font-face{font-family:"Do Hyeon";src:url(x-bottle/dohyeon.woff2) format("woff2");font-display:block}
-@font-face{font-family:"Pretendard";font-weight:700;src:url(x-bottle/pret-b.woff2) format("woff2");font-display:block}
-@font-face{font-family:"Pretendard";font-weight:800 900;src:url(x-bottle/pret-xb.woff2) format("woff2");font-display:block}
-:root{--ink:#17171C;--cream:#FFF7E6;--yellow:#FFD23F;--blue:#2F6BFF;--red:#FF5B45;--green:#19B38A;--sky:#CFE9FF;--disp:"Do Hyeon","Jua","Malgun Gothic",sans-serif}
+@font-face{font-family:"Black Han Sans";src:url(x-bottle/bhs.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Gowun Dodum";src:url(x-bottle/gowun.woff2) format("woff2");font-display:block}
+:root{--ink:#17171C;--cream:#F3FAF6;--yellow:#8BE3C9;--blue:#125E6C;--red:#F5822D;--green:#19B38A;--sky:#DDF3EA;--disp:"Black Han Sans","Black Han Sans","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#101216;overflow:hidden}
-#st{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#FFF7E6;font-family:Pretendard,'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;font-weight:700;color:#17171C;word-break:keep-all;font-synthesis:none}
+#st{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#F3FAF6;font-family:'Gowun Dodum','Malgun Gothic',sans-serif;font-weight:700;color:#17171C;word-break:keep-all;font-synthesis:weight}
 :where(#st *){position:absolute}
 .bg{inset:0;background:radial-gradient(rgba(23,23,28,.1) 2.4px,transparent 2.7px) 0 0/46px 46px}
 #grain{inset:0;z-index:7;pointer-events:none;mix-blend-mode:multiply;opacity:.28;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='2'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  1.3 0 0 0 -.72'/></filter><rect width='360' height='360' filter='url(%23g)'/></svg>")}
-#bar{left:0;bottom:0;width:1920px;height:10px;background:rgba(23,23,28,.14);z-index:7}#bar b{left:0;top:0;height:100%;width:0;background:#FF5B45}
+#bar{left:0;bottom:0;width:1920px;height:10px;background:rgba(23,23,28,.14);z-index:7}#bar b{left:0;top:0;height:100%;width:0;background:#F5822D}
 #hd{z-index:6;left:100px;top:40px;height:64px;padding:0 30px;border-radius:999px;background:#17171C;color:#fff;display:flex;align-items:center;gap:18px;white-space:nowrap;visibility:hidden}
-#hd b,#hd i{position:static}#hd b{font-family:var(--disp);font-weight:400;font-size:34px}#hd i{font-style:normal;font-weight:700;font-size:24px;color:#FFD23F}
+#hd b,#hd i{position:static}#hd b{font-family:var(--disp);font-weight:400;font-size:34px}#hd i{font-style:normal;font-weight:700;font-size:24px;color:#8BE3C9}
 .sc{inset:0;visibility:hidden}
 .t{white-space:nowrap;font-family:var(--disp);font-weight:400;letter-spacing:-.01em;line-height:1.28;visibility:hidden}
 .t.rd{font-family:inherit;font-weight:700;letter-spacing:-.03em;line-height:1.45}
 .t em,.t u,.t b,.t i,.t span,.t sup,.t sub,.t br{position:static}
-.t em{font-style:normal;color:#FF5B45}.t u{text-decoration:none;color:#2F6BFF}
-.box{background:#FFD23F;border:4px solid #17171C;border-radius:20px;box-shadow:8px 8px 0 #17171C;padding:22px 34px;visibility:hidden}
+.t em{font-style:normal;color:#F5822D}.t u{text-decoration:none;color:#125E6C}
+.box{background:#8BE3C9;border:4px solid #17171C;border-radius:20px;box-shadow:8px 8px 0 #17171C;padding:22px 34px;visibility:hidden}
 .box p{position:static;font-family:var(--disp);font-size:52px;font-weight:400;line-height:1.3;white-space:nowrap}
-.box p b,.box p em,.box p u,.box p small,.box p span{position:static}.box p em{font-style:normal;color:#FF5B45}.box p u{text-decoration:none;color:#2F6BFF}
+.box p b,.box p em,.box p u,.box p small,.box p span{position:static}.box p em{font-style:normal;color:#F5822D}.box p u{text-decoration:none;color:#125E6C}
 #cr{inset:0;visibility:hidden}
 #cr .top{left:120px;top:150px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800;line-height:1.2}#cr .top *{position:static}#cr .top .mark{width:68px;height:68px;display:block}#cr .top small{display:block;font-size:22px;font-weight:700;color:rgba(23,23,28,.65)}
-#cr h2{left:116px;top:286px;font-family:var(--disp);font-weight:400;font-size:156px;line-height:1.1;white-space:nowrap}#cr h2 em,#cr h2 u{position:static;font-style:normal;text-decoration:none}#cr h2 em{color:#FF5B45}#cr h2 u{color:#2F6BFF}
+#cr h2{left:116px;top:286px;font-family:var(--disp);font-weight:400;font-size:156px;line-height:1.1;white-space:nowrap}#cr h2 em,#cr h2 u{position:static;font-style:normal;text-decoration:none}#cr h2 em{color:#F5822D}#cr h2 u{color:#125E6C}
 #cr .sub{left:122px;top:486px;font-size:42px;font-weight:700;color:#3a3a44;white-space:nowrap}
-#cr .tag{left:120px;top:690px;height:150px;border-radius:24px;box-shadow:8px 8px 0 rgba(23,23,28,.25)}
+#cr .tag{left:116px;top:700px;height:132px}
 #cr .a{left:122px;top:884px;font-size:25px;font-weight:700;color:rgba(23,23,28,.7);white-space:nowrap}
-#veil{inset:0;background:#FFF7E6;visibility:hidden;z-index:8}
+#veil{inset:0;background:#F3FAF6;visibility:hidden;z-index:8}
 #mute{right:44px;top:40px;width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #17171C;color:#17171C;display:grid;place-items:center;cursor:pointer;z-index:9;padding:0}#mute svg{position:static;width:34px;height:34px}#mute .x{display:none}#mute.off .x{display:block}#mute.off .wv{display:none}
 #ui{position:fixed;inset:0;display:grid;place-items:center;z-index:9;cursor:pointer}
-#ui button{font:inherit;font-family:Pretendard,sans-serif;font-size:22px;font-weight:800;padding:18px 34px;border-radius:999px;border:3px solid #17171C;background:#FFD23F;color:#17171C;box-shadow:5px 5px 0 #17171C;cursor:pointer}
+#ui button{font:inherit;font-family:Pretendard,sans-serif;font-size:22px;font-weight:800;padding:18px 34px;border-radius:999px;border:3px solid #17171C;background:#8BE3C9;color:#17171C;box-shadow:5px 5px 0 #17171C;cursor:pointer}
 #ui.on button{display:none}body.render #ui{display:none}
 
 #tb{inset:0;visibility:hidden}
@@ -46,9 +45,10 @@
 .co *{position:static}.co h5{font-family:var(--disp);font-weight:400;font-size:40px;line-height:1.15}.co p{font-size:26px;font-weight:700;line-height:1.4;margin-top:6px}
 .al{width:300px;text-align:center;font-size:30px;font-weight:800;visibility:hidden;white-space:nowrap}.al b{position:static;font-family:var(--disp);font-weight:400;font-size:40px;margin-right:8px}
 
+.bg{background:radial-gradient(rgba(18,94,108,.13) 2.2px,transparent 2.5px) 0 0/40px 40px}.box{box-shadow:7px 7px 0 #125E6C}#hd{background:#125E6C}#hd i{color:#8BE3C9}
 </style></head><body>
 <div id="st"><div class="bg"></div>
-<div id="hd"><b>원소의 주기성</b><i>고등학교 통합과학1 · 물질과 규칙성</i></div>
+<div id="hd"><b>원소의 주기성</b><i>중등 과학 · 원소와 주기율표</i></div>
 
 <div class="sc" id="s0">
   <p class="t" id="q1" style="left:200px;top:310px;font-size:118px">원소는 <em><span id="q1n"></span>가지.</em></p>
@@ -83,9 +83,9 @@
 </div>
 <div class="sc" id="s5">
   <p class="t" id="e1" style="left:110px;top:170px;font-size:62px">같은 세로줄은 <em>성질이 닮았습니다.</em></p>
-  <div class="co" id="k1" style="left:110px;top:410px"><h5 style="color:#FF5B45">1족 알칼리 금속</h5><p>리튬, 나트륨, 칼륨<br>물과 격렬하게 반응합니다.<br><span style="color:#5b5b66">(수소는 알칼리 금속이 아닙니다)</span></p></div>
+  <div class="co" id="k1" style="left:110px;top:410px"><h5 style="color:#F5822D">1족 알칼리 금속</h5><p>리튬, 나트륨, 칼륨<br>물과 격렬하게 반응합니다.<br><span style="color:#5b5b66">(수소는 알칼리 금속이 아닙니다)</span></p></div>
   <div class="co" id="k2" style="left:1572px;top:330px;width:310px"><h5 style="color:#19B38A">17족 할로젠</h5><p>플루오린, 염소<br>금속과 잘 반응합니다.</p></div>
-  <div class="co" id="k3" style="left:1572px;top:590px;width:310px"><h5 style="color:#2F6BFF">18족 비활성 기체</h5><p>헬륨, 네온, 아르곤<br>거의 반응하지 않습니다.</p></div>
+  <div class="co" id="k3" style="left:1572px;top:590px;width:310px"><h5 style="color:#125E6C">18족 비활성 기체</h5><p>헬륨, 네온, 아르곤<br>거의 반응하지 않습니다.</p></div>
 </div>
 <div class="sc" id="s6">
   <p class="t" id="f1" style="left:110px;top:150px;font-size:60px">원소 <span id="f1n"></span>가지가 모두 <em>이 규칙대로</em> 놓여 있습니다.</p>
@@ -94,13 +94,13 @@
 
 <div id="cr"><div class="top"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FF4A1C"/><path d="M25.5 9.6v15.8a1.6 1.6 0 0 0 2.4 1.4l13.6-7.9a1.6 1.6 0 0 0 0-2.8L27.9 8.2a1.6 1.6 0 0 0-2.4 1.4z" fill="#fff"/><rect x="26" y="31" width="12" height="24" rx="6" fill="#fff"/></svg><div>Infomotion<small>정보를 살아 움직이게</small></div></div>
 <h2>원소의 <em>주기성</em></h2><p class="sub">줄을 바꾸면 규칙이 보인다</p>
-<img class="tag" src="x-bottle/tag2.png" alt="서울특별시교육청, 서울고덕초등학교, 서울특별시교육청 교사 금정민, 생성형 AI로 제작">
-<p class="a">통합과학1 · 물질과 규칙성 &nbsp;|&nbsp; 전자 배치는 원자 번호 20까지의 모형입니다 &nbsp;|&nbsp; 그림은 코드로 그렸습니다</p></div>
+<img class="tag" src="x-bottle/tag_light.png" alt="서울특별시교육청, 서울고덕초등학교, AI Box, 서울특별시교육청 교사 개발자 금정민, 생성형 AI로 제작">
+<p class="a">전자 배치는 원자 번호 20까지의 모형입니다 &nbsp;|&nbsp; 그림은 코드로 그렸고, 음악은 생성형 AI로 만들었습니다</p></div>
 <div id="bar"><b></b></div><div id="grain"></div><div id="veil"></div>
-
+<button id="mute" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6m0-6l-5 6"/></svg></button>
 </div>
-<div id="ui"><button type="button">▶ 보기</button></div>
-
+<div id="ui"><button type="button">▶ 소리와 함께 보기</button></div>
+<audio id="trk" src="x-bottle/m_mid_a.m4a" preload="auto"></audio>
 <script src="x-bottle/gsap.min.js"></script>
 <script>
 var st=document.getElementById('st');
@@ -110,7 +110,7 @@ var $=function(id){return document.getElementById(id)}, NS='http://www.w3.org/20
 function S(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e}
 function E(tag,cls,par,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;par.appendChild(e);return e}
 function px(e,o){for(var k in o)e.style[k]=o[k]+'px';return e}
-var B=function(k){return 0+k};
+var B=function(k){return 0.128+k*1.00125};
 var tl=gsap.timeline({paused:true});window.__tl=tl;
 function wipe(id,t,d){tl.fromTo(id,{autoAlpha:1,clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:d||.8,ease:'power2.out'},t)}
 function pop(el,t){tl.fromTo(el,{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.32,ease:'back.out(2.2)'},t)}
@@ -124,13 +124,13 @@ function finish(t){tl.set('#cr',{autoAlpha:1},t+.2).from('#cr .top',{autoAlpha:0
    전자는 안쪽 껍질부터 2, 8, 8, 2개씩 들어간다. 주기 = 껍질 수, 족 = 가장 바깥 전자 수에서 정해진다.
    화면의 자리·색·전자 그림은 모두 아래 함수에서 나온다. */
 var EL=[['H','수소'],['He','헬륨'],['Li','리튬'],['Be','베릴륨'],['B','붕소'],['C','탄소'],['N','질소'],['O','산소'],['F','플루오린'],['Ne','네온'],['Na','나트륨'],['Mg','마그네슘'],['Al','알루미늄'],['Si','규소'],['P','인'],['S','황'],['Cl','염소'],['Ar','아르곤'],['K','칼륨'],['Ca','칼슘']];
-var CAP=[2,8,8,2],PEND=[2,10,18,36,54,86,118],NALL=PEND[PEND.length-1],END=118;
+var CAP=[2,8,8,2],PEND=[2,10,18,36,54,86,118],NALL=PEND[PEND.length-1],END=B(118);
 function shells(Z){var o=[],i=0;while(Z>0){var n=Math.min(Z,CAP[i]);o.push(n);Z-=n;i++}return o}
 function period(Z){return shells(Z).length}
 function outer(Z){var s=shells(Z);return s[s.length-1]}
 function group(Z){var p=period(Z),o=outer(Z);if(p==1)return Z==1?1:18;return o<=2?o:o+10}
 function kind(Z){var g=group(Z);return g==18?'noble':g==17?'halogen':(g==1&&Z>1)?'alkali':''}
-var COL={alkali:'#FF5B45',noble:'#2F6BFF',halogen:'#19B38A'},GR=[1,2,13,14,15,16,17,18];
+var COL={alkali:'#F5822D',noble:'#125E6C',halogen:'#19B38A'},GR=[1,2,13,14,15,16,17,18];
 function zs(k){var o=[];for(var Z=1;Z<=20;Z++)if(kind(Z)==k)o.push(Z);return o}
 function gaps(a){var o=[];for(var i=1;i<a.length;i++)o.push(a[i]-a[i-1]);return o}
 var GAP=gaps(zs('alkali'))[0];
@@ -158,10 +158,10 @@ $('q1n').textContent=NALL;$('f1n').textContent=NALL;$('a4n').textContent=GAP;$('
 /* ---------- 장면 3: 원자 그림 ---------- */
 var asv=$('atoms'),alab=$('alab');
 function atom(Z,cx,cy,r0,st,mini){var sh=shells(Z),o={rings:[],els:[],out:[]};
-  o.nuc=[S('circle',{cx:cx,cy:cy,r:mini?8:20,fill:'#FFD23F',stroke:'#17171C','stroke-width':mini?3:4,style:'visibility:hidden'},asv)];
+  o.nuc=[S('circle',{cx:cx,cy:cy,r:mini?8:20,fill:'#8BE3C9',stroke:'#17171C','stroke-width':mini?3:4,style:'visibility:hidden'},asv)];
   if(!mini){var t=S('text',{x:cx,y:cy+8,'text-anchor':'middle','font-size':20,'font-weight':800,fill:'#17171C',style:'visibility:hidden'},asv);t.textContent=Z+'+';o.nuc.push(t)}
   sh.forEach(function(n,i){var r=r0+st*i,last=i==sh.length-1;o.rings.push(S('circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:'rgba(23,23,28,.55)','stroke-width':mini?2.5:3,style:'visibility:hidden'},asv));
-    var g=[];for(var k=0;k<n;k++){var a=-Math.PI/2+k*2*Math.PI/n;var e=S('circle',{cx:cx+Math.cos(a)*r,cy:cy+Math.sin(a)*r,r:mini?4.6:8,fill:last?'#FF5B45':'#17171C',stroke:'#17171C','stroke-width':last?(mini?2:3):0,style:'visibility:hidden'},asv);g.push(e);if(last)o.out.push(e)}o.els.push(g)});return o}
+    var g=[];for(var k=0;k<n;k++){var a=-Math.PI/2+k*2*Math.PI/n;var e=S('circle',{cx:cx+Math.cos(a)*r,cy:cy+Math.sin(a)*r,r:mini?4.6:8,fill:last?'#F5822D':'#17171C',stroke:'#17171C','stroke-width':last?(mini?2:3):0,style:'visibility:hidden'},asv);g.push(e);if(last)o.out.push(e)}o.els.push(g)});return o}
 function alabel(Z,x,y,extra){return px(E('p','al',alab,'<b>'+EL[Z-1][0]+'</b>'+extra),{left:x-150,top:y})}
 var big=al.map(function(Z,i){var cx=[1090,1340,1660][i],o=atom(Z,cx,420,46,30,0);o.lab=alabel(Z,cx,420+46+30*(period(Z)-1)+26,'전자 '+shells(Z).join(', '));return o});
 var P3=[];for(Z=1;Z<=20;Z++)if(period(Z)==3)P3.push(Z);
