@@ -44,5 +44,6 @@ window.GUIDE={cats:["활용 목적","주도적 학습","비판적 검증","사�
 window.EXTRA=[
  {kind:"A 그림 · 사회 수업 자료",title:"조선 브이로그 만들기",sub:"캔바로 따라 하는 열두 걸음",who:"학생용 (5학년 사회)",use:"실습 전에 함께 봅니다",form:"절차 따라가기",same:"화면 목업 · 카드 넘김",src:"videos/x-canva.html",thumb:"thumbs/x-canva.jpg",len:"1분 28초"},
  {kind:"A 그림 · 실과 수업 자료",title:"스마트폰 습관 지킴이",sub:"생각을 블록으로 말해요",who:"학생용 (5학년 실과)",use:"블록을 조립하기 전에 함께 봅니다",form:"생각을 구조로 옮기기: 순서, 변수, 선택 구조",same:"마우스 포인터 · 블록 끼우기",src:"videos/x-coding.html",thumb:"thumbs/x-coding.jpg",len:"1분 57초"},
+ {kind:"A 그림 · 고등 수학(대수) 수업 자료",title:"지수함수와 로그함수",sub:"콜라병 속 박테리아 사고 실험",who:"학생용 (고등학교 대수)",use:"지수함수와 로그함수 단원을 열 때 함께 봅니다",form:"두 배씩 늘기, 마지막 1분, 같은 표를 거꾸로 읽기(역함수)",same:"식에서 계산한 그림 · 병 채우기 · 표에서 그래프로",src:"collage/x-bottle.html",thumb:"thumbs/x-bottle.jpg",len:"2분 1초"},
  {kind:"B 사진 · 사회 수업 작품",title:"우리 반이 기억하는 스물세 분",sub:"학생들이 만든 독립운동가 카드뉴스 스물세 장",who:"학생 작품 (초등 사회)",use:"단원을 마치며 함께 봅니다",form:"한 분에 4초: 카드, 오린 사진, 이름, 한 줄",same:"학생 카드 · 사진 오려 붙이기",src:"collage/x-remember.html",thumb:"thumbs/x-remember.jpg",len:"2분 1초"},
  {kind:"B 사진 · 미술 수업 자료",title:"데페이즈망",sub:"초현실주의, 평범한 소재를 낯설게하기",who:"학생용 (5학년 미술)",use:"감상 수업을 열 때 함께 봅니다",form:"꿈 콜라주: 뜻, 화가, 대표작, 기법 넷",same:"실물 사진 · 낯선 자리에 붙이기",src:"collage/x-surreal.html",thumb:"thumbs/x-surreal.jpg",len:"58초"}];
