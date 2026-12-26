@@ -25,9 +25,9 @@
 #cr{inset:0;visibility:hidden}
 #cr .top{left:120px;top:150px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800;line-height:1.2}#cr .top *{position:static}#cr .top .mark{width:68px;height:68px;display:block}#cr .top small{display:block;font-size:22px;font-weight:700;color:rgba(23,23,28,.65)}
 #cr h2{left:116px;top:286px;font-family:var(--disp);font-weight:400;font-size:156px;line-height:1.1;white-space:nowrap}#cr h2 em,#cr h2 u{position:static;font-style:normal;text-decoration:none}#cr h2 em{color:#F5822D}#cr h2 u{color:#125E6C}
-#cr .sub{left:122px;top:486px;font-size:42px;font-weight:700;color:#3a3a44;white-space:nowrap}
+#cr .sub{left:122px;top:496px;font-size:52px;font-weight:500;letter-spacing:-.03em;color:#3a3a44;white-space:nowrap}
 #cr .tag{left:116px;top:700px;height:132px}
-#cr .a{left:122px;top:884px;font-size:25px;font-weight:700;color:rgba(23,23,28,.7);white-space:nowrap}
+#cr .a{left:122px;top:884px;font-size:25px;font-weight:500;color:rgba(23,23,28,.7);white-space:nowrap}
 #veil{inset:0;background:#F3FAF6;visibility:hidden;z-index:8}
 #mute{right:44px;top:40px;width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #17171C;color:#17171C;display:grid;place-items:center;cursor:pointer;z-index:9;padding:0}#mute svg{position:static;width:34px;height:34px}#mute .x{display:none}#mute.off .x{display:block}#mute.off .wv{display:none}
 #ui{position:fixed;inset:0;display:grid;place-items:center;z-index:9;cursor:pointer}
@@ -45,11 +45,11 @@
 .lb2{font-family:var(--disp);font-size:30px;white-space:nowrap;visibility:hidden;color:#17171C}
 #wsvg{left:0;top:0;width:10px;height:10px;overflow:visible}
 #say{left:110px;top:140px}
-.ln{left:0;top:0;white-space:nowrap;font-family:var(--disp);font-size:80px;line-height:1.2}
+.ln{left:0;top:0;white-space:nowrap;font-family:var(--disp);font-size:94px;line-height:1.2}.ln.hero{font-size:150px;top:250px;left:90px}
 .ln span{position:static;display:inline-block;margin-right:.26em;opacity:0}#say{z-index:4}.ln span{text-shadow:0 0 10px #F3FAF6,0 0 10px #F3FAF6,0 0 18px #F3FAF6,0 0 18px #F3FAF6}.ln span.k{color:#F5822D;font-size:1.3em}.ln span.u{color:#125E6C;font-size:1.3em}
-.ln.sm{font-family:inherit;font-weight:700;font-size:40px;top:24px;color:#3a3a44}
+.ln.sm{font-family:inherit;font-weight:500;font-size:50px;top:14px;letter-spacing:-.03em;color:#3a3a44}
 #cnt{position:static;display:inline-block;min-width:2.1em;text-align:right;color:#F5822D;font-size:1.5em;font-variant-numeric:tabular-nums}
-#ph{left:957px;top:470px;width:6px;height:300px;border-radius:3px;background:#17171C;opacity:0}
+#ph{left:957px;top:420px;width:6px;height:380px;border-radius:3px;background:#17171C;opacity:0}
 #atom{left:0;top:0;width:1920px;height:1080px;visibility:hidden}
 #ob{left:170px;top:930px;width:600px;text-align:center;font-family:var(--disp);font-size:44px;visibility:hidden;white-space:nowrap}#ob b{position:static;font-weight:400;color:#F5822D;font-size:1.25em}
 
@@ -124,7 +124,7 @@ function unsay(t){if(lastLn)tl.to(lastLn,{y:-46,autoAlpha:0,duration:.25,ease:'p
 
 /* ---------- 원자: st.zv 하나로 그린다 ---------- */
 var atom=$('atom'),AX=470,AY=630,RR=[72,128,184,240],st={zv:0},FIRST=[0,2,10,18],rings=[],els=[],flash=[];
-RR.forEach(function(r,i){rings.push(S('circle',{cx:AX,cy:AY,r:r,fill:'none',stroke:'rgba(23,23,28,.5)','stroke-width':3,opacity:0},atom));flash.push(S('circle',{cx:AX,cy:AY,r:r,fill:'none',stroke:'#125E6C','stroke-width':14,opacity:0,style:'transform-origin:'+AX+'px '+AY+'px'},atom))});
+RR.forEach(function(r,i){rings.push(S('circle',{cx:AX,cy:AY,r:r,fill:'none',stroke:'rgba(23,23,28,.5)','stroke-width':3,opacity:0},atom));flash.push(S('circle',{cx:AX,cy:AY,r:r,fill:'none',stroke:'#125E6C','stroke-width':14,opacity:0},atom))});
 for(Z=0;Z<20;Z++){var s=0;while(Z>=FIRST[s]+CAP[s])s++;els.push({s:s,k:Z-FIRST[s],el:S('circle',{r:11,fill:'#17171C',stroke:'#17171C','stroke-width':3,opacity:0},atom)})}
 var nuc=S('circle',{cx:AX,cy:AY,r:38,fill:'#8BE3C9',stroke:'#17171C','stroke-width':5},atom),nt=S('text',{x:AX,y:AY+13,'text-anchor':'middle','font-size':36,'font-weight':800,fill:'#17171C'},atom),ob=$('ob');
 function render(){var t=tl.time(),z=st.zv,zi=Math.round(z),top=Math.max(0,shells(Math.max(zi,1)).length-1);
@@ -140,7 +140,7 @@ function zto(v,t,d,e){tl.to(st,{zv:v,duration:d||.55,ease:e||'power2.out'},t)}
 /* ---------- 세계 안의 표시들 ---------- */
 function ring(Z,p,col,t){var r=E('div','ring',world);r.style.borderColor=col;gsap.set(r,{x:p.x,y:p.y});tl.fromTo(r,{opacity:.95,scale:.7},{opacity:0,scale:2.6,duration:.7,ease:'power2.out',immediateRender:false},t)}
 function tag(tx,x,y,col){var e=E('p','tg',world,tx);e.style.background=col;gsap.set(e,{x:x,y:y,xPercent:-50});return e}
-function arc(a,b,up,col){var x1=a*PIT,x2=b*PIT,y=up?-66:66,h=up?-150:150,p=line(S('path',{d:'M'+x1+' '+y+'Q'+(x1+x2)/2+' '+(y+h)+' '+x2+' '+y,fill:'none',stroke:col,'stroke-width':7,'stroke-linecap':'round'},wsvg));
+function arc(a,b,up,col){var x1=a*PIT,x2=b*PIT,y=up?-66:66,h=up?-250:250,p=line(S('path',{d:'M'+x1+' '+y+'Q'+(x1+x2)/2+' '+(y+h)+' '+x2+' '+y,fill:'none',stroke:col,'stroke-width':7,'stroke-linecap':'round'},wsvg));
   var t=tag((b-a)+'칸',(x1+x2)/2,y+h*.5+(up?-46:14),col);return [p,t]}
 var deco=[],tgA=tag('물과 격렬하게 반응',AL[0]*PIT,84,COL.alkali),tgN=tag('거의 반응하지 않음',NB[0]*PIT,-126,COL.noble);deco.push(tgA,tgN);
 function band(x,y,w,h,col){var e=E('div','bd',world);world.insertBefore(e,world.firstChild);e.style.background=col;px(e,{left:x,top:y,width:w,height:h});return e}
@@ -153,37 +153,37 @@ function swoosh(a,b,t){var p=Tp(a),q=Tp(b),e=line(S('path',{d:'M'+(p.x+60)+' '+p
 /* ================= 시간표: 2박 = 1초. 곡은 8초에 박이 들어오고 49~56초에 쉬고 97초에 가장 커진다 ================= */
 /* 열기 0~8: 흩어진 118장 */
 cards.forEach(function(c,i){tl.fromTo(c,{autoAlpha:0,scale:0},{autoAlpha:1,scale:.42,duration:.5,ease:'back.out(2)'},.4+rnd()*3.2);tl.to(c,{rotation:c._r+(i%2?26:-26),x:c._sx+(rnd()-.5)*90,duration:7.9,ease:'none'},.4)});
-var l0=say(['원소는','<b id="cnt" style="font-weight:400">0</b>가지.'],B(1)),cn={v:0};tl.to(cn,{v:N,duration:3,ease:'power1.inOut',onUpdate:function(){$('cnt').textContent=Math.round(cn.v)}},B(1)+.3);
-say(['다','외워야','할까요?'],B(5),1);
+var l0=say(['원소는','<b id="cnt" style="font-weight:400">0</b>가지.'],B(1),-1,'hero'),cn={v:0};tl.to(cn,{v:N,duration:3,ease:'power1.inOut',onUpdate:function(){$('cnt').textContent=Math.round(cn.v)}},B(1)+.3);
+say(['다','외워야','할까요?'],B(5),1,'hero');
 /* 한 줄로 8~10 */
 say(['원자 번호','순서대로','한 줄.'],B(8)+.2,0);
 cards.forEach(function(c,i){var p=Lp(i+1);tl.to(c,{x:p.x,y:p.y,rotation:0,scale:1,duration:1.1,ease:'expo.inOut'},B(8)+Math.min(i,40)*.012)});
-cam(PIT,-70,1.3,B(8),1.3,'expo.inOut');
+cam(PIT*2,-40,1.7,B(8),1.3,'expo.inOut');
 /* 지나가며 세기 10~20: 반 박마다 한 장이 재생선을 지난다 */
 tl.to('#ph',{opacity:.9,duration:.3},B(10)-.3).to('#ph',{opacity:0,duration:.3},B(20));
-cam(20*PIT,-70,1.3,B(10),9.5,'none');
+cam(PIT,-40,1.7,B(9)+.4,.6,'power2.inOut');cam(20*PIT,-40,1.7,B(10),9.5,'none');
 for(Z=1;Z<=20;Z++)(function(Z){var t=B(10)+(Z-1)*.5,k=kind(Z);tl.to(card(Z),{y:-16,duration:.1,ease:'power2.out'},t).to(card(Z),{y:0,duration:.25,ease:'bounce.out'},t+.1);
   if(k=='alkali'||k=='noble'){var L=k=='alkali'?AL:NB,i=L.indexOf(Z);paint(Z,t);ring(Z,Lp(Z),COL[k],t);tl.to(card(Z),{scale:1.22,duration:.15,ease:'back.out(3)'},t+.02);
     if(i==0)pop(k=='alkali'?tgA:tgN,t+.1);else{var a=arc(L[i-1],Z,k=='noble',COL[k]);draw(a[0],t-.35,.45);pop(a[1],t+.05);deco.push(a[0],a[1])}}})(Z);
 /* 멀리서 보기 20~27 */
-cam(10.5*PIT,-40,.8,B(20),1.5,'expo.inOut');say(['닮은 원소가','8칸마다','돌아옵니다.'],B(21),1);
+cam(10.5*PIT,-60,.84,B(20),1.5,'expo.inOut');say(['닮은 원소가','8칸마다','돌아옵니다.'],B(21),1);
 [0,1,2].forEach(function(j){tl.to(AL.map(card),{y:-22,duration:.16,yoyo:true,repeat:1,ease:'power2.out'},B(24)+j);tl.to(NB.map(card),{y:22,duration:.16,yoyo:true,repeat:1,ease:'power2.out'},B(24)+j+.5)});
 /* 왜? 28~49: 전자를 하나씩, 카드를 한 장씩 */
 tl.to(deco,{autoAlpha:0,duration:.3},B(27)+.4);say(['왜','8칸일까요?'],B(27)+.2,1);
-for(Z=1;Z<=20;Z++)tl.to(card(Z),{x:378+(Z-10.5)*20,y:520,rotation:(Z-10.5)*1.2,scale:.8,backgroundColor:'#fff',color:'#17171C',duration:1,ease:'expo.inOut'},B(28)+Z*.02);
+for(Z=1;Z<=20;Z++)tl.to(card(Z),{x:640+(Z-10.5)*9,y:548,rotation:(Z-10.5)*1.2,scale:.7,backgroundColor:'#fff',color:'#17171C',duration:1,ease:'expo.inOut'},B(28)+Z*.02);
 tl.set(cards.slice(20),{autoAlpha:0},B(28)+.8);cam(56,810,1.15,B(28),1.4,'expo.inOut');
 tl.fromTo('#atom',{autoAlpha:0,scale:.5,transformOrigin:AX+'px '+AY+'px'},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.7)'},B(29));fade('#ob',B(30),.3);
 say(['전자는','안쪽 껍질부터','들어갑니다.'],B(29)+.2,1);
 for(Z=1;Z<=20;Z++)(function(Z){var t=B(30)+(Z-1),p=Tp(Z),sh=shells(Z);zto(Z,t);
   tl.to(card(Z),{x:p.x,y:p.y,rotation:0,scale:1,duration:.5,ease:'back.out(1.5)'},t+.12);paint(Z,t+.45);if(Z>1&&period(Z)==period(Z-1))tl.to(card(Z-1),{x:Tp(Z-1).x-9,duration:.09,yoyo:true,repeat:1},t+.5);
-  if(sh[sh.length-1]==CAP[sh.length-1]&&Z<20){var f=flash[sh.length-1];tl.fromTo(f,{opacity:.9,scale:1},{opacity:0,scale:1.22,duration:.7,ease:'power2.out',immediateRender:false},t+.5)}
+  if(sh[sh.length-1]==CAP[sh.length-1]&&Z<20){var f=flash[sh.length-1];tl.fromTo(f,{opacity:.9,scale:1},{opacity:0,scale:1.22,duration:.7,ease:'power2.out',immediateRender:false,svgOrigin:AX+' '+AY},t+.5)}
   if(Z>1&&period(Z)!=period(Z-1))swoosh(Z-1,Z,t-.35)})(Z);
 say(['가득 차면','새 껍질,','새 줄.'],B(32),0);say(['8개가 차면','또','새 줄.'],B(40),0);say(['그래서','8칸마다','닮았습니다.'],B(47),1);
 /* 쉬는 곳 50~56: 이름 붙이기 */
 say(['가로줄은','껍질 수,','세로줄은','바깥 전자 수.'],B(50)+.5);rl.forEach(function(e,i){tl.fromTo(e,{autoAlpha:0,x:-290},{autoAlpha:1,x:-200,duration:.4,ease:'power3.out'},B(51)+i*.12)});cl.forEach(function(e,i){tl.fromTo(e,{autoAlpha:0,y:560},{autoAlpha:1,y:596,duration:.4,ease:'power3.out'},B(53)+i*.07)});
 /* 같은 족 57~68: 값을 되감아 견준다 */
 say(['1족:','바깥 전자','1개.'],B(57),2);fade(bA,B(57),.4);AL.forEach(function(z,i){zto(z,B(58)+i*1.5,.9,'power2.inOut');tl.to(card(z),{scale:1.25,duration:.2,yoyo:true,repeat:1,ease:'power2.out'},B(58)+i*1.5+.6)});
-say(['18족:','껍질이','가득.'],B(63),2);hide(bA,B(63),.3);fade(bN,B(63),.4);NB.forEach(function(z,i){zto(z,B(64)+i*1.5,.9,'power2.inOut');tl.to(card(z),{scale:1.25,duration:.2,yoyo:true,repeat:1,ease:'power2.out'},B(64)+i*1.5+.6);tl.fromTo(flash[period(z)-1],{opacity:.9,scale:1},{opacity:0,scale:1.22,duration:.7,immediateRender:false},B(64)+i*1.5+.7)});
+say(['18족:','껍질이','가득.'],B(63),2);hide(bA,B(63),.3);fade(bN,B(63),.4);NB.forEach(function(z,i){zto(z,B(64)+i*1.5,.9,'power2.inOut');tl.to(card(z),{scale:1.25,duration:.2,yoyo:true,repeat:1,ease:'power2.out'},B(64)+i*1.5+.6);tl.fromTo(flash[period(z)-1],{opacity:.9,scale:1},{opacity:0,scale:1.22,duration:.7,immediateRender:false,svgOrigin:AX+' '+AY},B(64)+i*1.5+.7)});
 /* 거꾸로 묻기 69~81 */
 hide(bN,B(69),.3);say(['껍질 '+QP+'개,','바깥 전자 '+QO+'개.','누구일까요?'],B(69),2);zto(QZ,B(72),1.6,'power2.inOut');
 tl.fromTo(bR,{autoAlpha:1,clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.6,ease:'expo.out'},B(74));tl.fromTo(bC,{autoAlpha:1,clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.6,ease:'expo.out'},B(76));

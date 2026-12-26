@@ -25,9 +25,9 @@
 #cr{inset:0;visibility:hidden}
 #cr .top{left:120px;top:150px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800;line-height:1.2}#cr .top *{position:static}#cr .top .mark{width:68px;height:68px;display:block}#cr .top small{display:block;font-size:22px;font-weight:700;color:rgba(23,23,28,.65)}
 #cr h2{left:116px;top:286px;font-family:var(--disp);font-weight:400;font-size:156px;line-height:1.1;white-space:nowrap}#cr h2 em,#cr h2 u{position:static;font-style:normal;text-decoration:none}#cr h2 em{color:#F5822D}#cr h2 u{color:#125E6C}
-#cr .sub{left:122px;top:486px;font-size:42px;font-weight:700;color:#3a3a44;white-space:nowrap}
+#cr .sub{left:122px;top:496px;font-size:52px;font-weight:500;letter-spacing:-.03em;color:#3a3a44;white-space:nowrap}
 #cr .tag{left:116px;top:700px;height:132px}
-#cr .a{left:122px;top:884px;font-size:25px;font-weight:700;color:rgba(23,23,28,.7);white-space:nowrap}
+#cr .a{left:122px;top:884px;font-size:25px;font-weight:500;color:rgba(23,23,28,.7);white-space:nowrap}
 #veil{inset:0;background:#F3FAF6;visibility:hidden;z-index:8}
 #mute{right:44px;top:40px;width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #17171C;color:#17171C;display:grid;place-items:center;cursor:pointer;z-index:9;padding:0}#mute svg{position:static;width:34px;height:34px}#mute .x{display:none}#mute.off .x{display:block}#mute.off .wv{display:none}
 #ui{position:fixed;inset:0;display:grid;place-items:center;z-index:9;cursor:pointer}
@@ -43,9 +43,9 @@
 .num{left:0;top:0;white-space:nowrap;font-family:var(--disp);font-size:110px;line-height:1;visibility:hidden}
 .cell{border:5px solid #17171C;background:#fff;visibility:hidden}
 #say{left:110px;top:140px;z-index:4}
-.ln{left:0;top:0;white-space:nowrap;font-family:var(--disp);font-size:80px;line-height:1.25}
+.ln{left:0;top:0;white-space:nowrap;font-family:var(--disp);font-size:100px;line-height:1.25}.ln.hero{font-size:150px;top:60px}
 .ln span{position:static;display:inline-block;margin-right:.26em;opacity:0}.ln span.k{background:#F5822D;color:#fff;padding:0 .14em}.ln span.u{background:#125E6C;color:#fff;padding:0 .14em}.ln span.b{font-size:1.5em}
-.nt{left:114px;top:300px;font-size:38px;font-weight:700;color:#17171C;white-space:nowrap;visibility:hidden;z-index:4}
+.nt{left:114px;top:300px;font-size:40px;font-weight:700;color:#17171C;white-space:nowrap;visibility:hidden;z-index:4}
 
 .bg{background:radial-gradient(rgba(18,94,108,.13) 2.2px,transparent 2.5px) 0 0/40px 40px}.box{box-shadow:6px 6px 0 #125E6C}#hd{background:#125E6C}#hd i{color:#8BE3C9}#st{font-weight:500}.ln,.t,.box p,#cr h2,.num,.cut{font-weight:400;letter-spacing:-.035em}.ln span.k,.ln span.u{font-weight:400}.el,.g,.cell,.ch,.box,.card,.co{border-width:3px!important}.el i,.el s,.wl,.lb2,.nt,.cl,.note{font-weight:500!important}
 </style></head><body>
@@ -99,16 +99,16 @@ function chip(a,x,y){var d=E('div','g '+(a=='?'?'q':a),world,a);d._x=x;d._y=y;gs
 function wl(tx,x,y,cls){var p=E('p',cls||'wl',world,tx);gsap.set(p,{x:x,y:y,xPercent:-50});return p}
 function path(d,w){return line(S('path',{d:d,fill:'none',stroke:'#17171C','stroke-width':w||6,'stroke-linecap':'round','stroke-linejoin':'round'},wsvg))}
 function cam(wx,wy,z,t,d,e){tl.to(world,{x:1250-wx*z,y:600-wy*z,scale:z,duration:d,ease:e||'expo.inOut'},t)}
-gsap.set(world,{x:1250,y:600,scale:1});
+gsap.set(world,{x:1250,y:640,scale:1.3});
 function field(col,t){var f=E('div','fd',$('fields'));f.style.background=col;tl.fromTo(f,{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:.5,ease:'expo.inOut'},t)}
 gsap.ticker.add(function(){var t=tl.time();allP.forEach(function(p){p._img.style.transform='rotate('+(Math.sin(t*1.3+p._ph)*3.5)+'deg)'});gsap.set('#drift',{x:Math.sin(t*.37)*6,y:Math.cos(t*.29)*5})});
 /* 말 */
 var sayBox=$('say'),lastLn=null;
-function say(words,t,key,kc){var p=E('p','ln',sayBox,words.map(function(w,i){return '<span class="'+(i===key?(kc||'k'):'')+'">'+w+'</span>'}).join(''));
+function say(words,t,key,kc,cls){var p=E('p','ln'+(cls?' '+cls:''),sayBox,words.map(function(w,i){return '<span class="'+(i===key?(kc||'k'):'')+'">'+w+'</span>'}).join(''));
   if(lastLn)tl.to(lastLn,{y:-46,autoAlpha:0,duration:.22,ease:'power2.in'},t-.2);lastLn=p;
   [].forEach.call(p.children,function(sp,i){tl.fromTo(sp,{opacity:0,y:44,rotation:i%2?3:-3},{opacity:1,y:0,rotation:0,duration:.34,ease:'back.out(1.9)'},t+i*.25)});return p}
 function unsay(t){if(lastLn)tl.to(lastLn,{y:-46,autoAlpha:0,duration:.25,ease:'power2.in'},t);lastLn=null}
-function note(tx,t,d,col){var p=E('p','nt',st0,tx);if(col)p.style.color=col;tl.fromTo(p,{autoAlpha:0,x:-20},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},t).to(p,{autoAlpha:0,duration:.3},t+d)}
+function note(tx,t,d,col,top){var p=E('p','nt',st0,tx);if(col)p.style.color=col;if(top)p.style.top=top+'px';tl.fromTo(p,{autoAlpha:0,x:-20},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},t).to(p,{autoAlpha:0,duration:.3},t+d)}
 function roll(p,fromX,t,d){tl.fromTo(p,{autoAlpha:1,x:fromX,rotation:(fromX-p._x)*.6},{x:p._x,rotation:0,duration:d||1.5,ease:'expo.out',immediateRender:false},t)}
 function drop(p,t,h){tl.fromTo(p,{autoAlpha:1,y:p._y-(h||800),rotation:(rnd()-.5)*200},{y:p._y,rotation:0,duration:.85,ease:'bounce.out',immediateRender:false},t)}
 function fly(c,x,y,t,d,e){tl.to(c,{x:x,y:y,duration:d||.6,ease:e||'power3.inOut'},t)}
@@ -141,42 +141,42 @@ var qA=[chip('?',-262,RYy-125),chip('?',-198,RYy-125)],qB=[chip('?',198,RYy-125)
 
 /* ================= 시간표: 2박 = 약 1초. 곡은 9초에 들어오고 26·42·65초에 치고 82초에 잠깐 쉬고 99초에 가장 커진다 ================= */
 field('#F5822D',0);gsap.set($('fields').firstChild,{clipPath:'none'});
-say(['부모를','닮는 데에도'],B(1));roll(pA,-1500,B(1)+.2,1.7);roll(pB,1500,B(2)+.2,1.7);say(['규칙이','있을까요?'],B(4),0,'b');note('약 160년 전, 멘델은 완두를 길러 하나하나 세었습니다.',B(6),2.6);
+say(['부모를','닮는 데에도'],B(1),-1,'k','hero');roll(pA,-1500,B(1)+.2,1.7);roll(pB,1500,B(2)+.2,1.7);say(['규칙이','있을까요?'],B(4),0,'k','hero');note('약 160년 전, 멘델은 완두를 길러 하나하나 세었습니다.',B(6),2.6,null,940);
 /* 교배 9~24 */
 field('#F3FAF6',B(9)-.2);fade('#hd',B(9),.4);say(['순종 둥근','×','순종 주름진'],B(9),0);fade([lA,lB],B(9)+.3,.3);
 tl.to(pA,{x:-200,duration:.18,ease:'power3.in'},B(10)+.3).to(pA,{x:-260,duration:.5,ease:'elastic.out(1,.4)'},B(10)+.48);tl.to(pB,{x:200,duration:.18,ease:'power3.in'},B(10)+.3).to(pB,{x:260,duration:.5,ease:'elastic.out(1,.4)'},B(10)+.48);cpop(xx,B(10)+.45);
-say(['교배하면?'],B(12)+.5);cam(0,300,.86,B(13),1.4);draw(ln1,B(13),.6);draw(ln2,B(13)+.5,.4);f1.forEach(function(p,k){tl.fromTo(p,{autoAlpha:1,x:0,y:250,scale:.2},{x:p._x,y:p._y,scale:1,duration:.7,ease:'back.out(1.6)',immediateRender:false},B(14)+k*.25)});fade(lF,B(15),.3);
+say(['교배하면?'],B(12)+.5);cam(0,270,.95,B(13),1.4);draw(ln1,B(13),.6);draw(ln2,B(13)+.5,.4);f1.forEach(function(p,k){tl.fromTo(p,{autoAlpha:1,x:0,y:250,scale:.2},{x:p._x,y:p._y,scale:1,duration:.7,ease:'back.out(1.6)',immediateRender:false},B(14)+k*.25)});fade(lF,B(15),.3);
 say(['자손은','모두','둥근 완두.'],B(16),2);bump(f1,B(17),1.15);
 say(['주름진 모양은','어디로?'],B(20),0,'u');tl.to(pB,{y:-46,duration:.2,yoyo:true,repeat:3,ease:'power2.out'},B(21));tl.to(f1,{x:'+=14',duration:.08,yoyo:true,repeat:5},B(22)+.5);
 /* 세어 보기 25~41 */
-field('#8BE3C9',B(25)-.2);cam(0,1290,.9,B(25),1.5);hide(lF,B(25),.2);tl.to(lF,{autoAlpha:1,duration:.3},B(50));tl.to(lF,{autoAlpha:0,duration:.2},B(65)-.2);say(['자손 1대를','다시','심었더니'],B(25)+.2);ps.forEach(function(e,k){drop(e,B(26)+k*.07)});
+field('#8BE3C9',B(25)-.2);cam(-200,1205,1,B(25),1.5);hide(lF,B(25),.2);tl.to(lF,{autoAlpha:1,duration:.3},B(50));tl.to(lF,{autoAlpha:0,duration:.2},B(65)-.2);say(['자손 1대를','다시','심었더니'],B(25)+.2);ps.forEach(function(e,k){drop(e,B(26)+k*.07)});
 say(['주름진 것이','다시','나타났다!'],B(30),0,'u');tl.to(ps.filter(function(e){return e._w}),{y:'-=44',duration:.2,yoyo:true,repeat:3,ease:'power2.out'},B(30)+.5);
 ps.forEach(function(e,k){tl.to(e,{x:e._sx,y:e._sy,duration:.9,ease:'expo.inOut'},B(33)+(e._w?.35:0)+k*.006)});fade([cR,cW,lR,lW],B(33)+.4,.3);
 tl.to(cv,{r:nR,w:nW,duration:1.3,ease:'power1.inOut',onUpdate:function(){cR.textContent=Math.round(cv.r);cW.textContent=Math.round(cv.w)}},B(33)+.5);bump([cR,cW],B(35),1.2);
-say(['세어 보니',(nR/nW)+' : 1'],B(35),1,'b');note('멘델이 실제로 센 수: 둥근 5474개, 주름진 1850개. 약 '+(5474/1850).toFixed(2)+' : 1',B(37),4);
+say(['세어 보니',(nR/nW)+' : 1'],B(35),1,'b');note('멘델이 실제로 센 수: 둥근 5474개, 주름진 1850개. 약 '+(5474/1850).toFixed(2)+' : 1',B(37),4,null,985);
 /* 왜? 42~64 */
-field('#FBF3E4',B(42)-.2);cam(0,40,1.1,B(42)-.2,1.3);hide([lA,lB,xx],B(42),.3);say(['왜',RATIO+'일까요?'],B(42)+.2,1,'b');
+field('#FBF3E4',B(42)-.2);cam(0,10,1.4,B(42)-.2,1.3);hide([lA,lB,xx],B(42),.3);say(['왜',RATIO+'일까요?'],B(42)+.2,1,'b');
 say(['유전자는','한 쌍.'],B(44)+.5,1);gA.concat(gB).forEach(function(c,k){tl.fromTo(c,{autoAlpha:0,scale:0,y:0},{autoAlpha:1,scale:1,y:c._y,duration:.45,ease:'back.out(2)'},B(45)+k*.15)});
 say(['만들 때','갈라져','하나씩.'],B(47)+.5,1);[gA,gB].forEach(function(p,s){tl.to(p[0],{x:'+=10',duration:.12},B(48)+.4).to(p[0],{x:p[0]._x-34,duration:.35,ease:'back.out(3)'},B(48)+.52);tl.to(p[1],{x:'-=10',duration:.12},B(48)+.4).to(p[1],{x:p[1]._x+34,duration:.35,ease:'back.out(3)'},B(48)+.52)});
-cam(0,300,.86,B(49)+.5,1.3);fly(gA[1],-34,330,B(50),.7);fly(gB[0],34,330,B(50),.7);bump([gA[1],gB[0]],B(50)+.7,1.35);
+cam(0,270,.95,B(49)+.5,1.3);fly(gA[1],-34,330,B(50),.7);fly(gB[0],34,330,B(50),.7);bump([gA[1],gB[0]],B(50)+.7,1.35);
 f1c.forEach(function(pr,k){pr.forEach(function(c,m){tl.fromTo(c,{autoAlpha:1,x:m?34:-34,y:330,scale:1},{x:c._x,y:c._y,duration:.5,ease:'power3.out',immediateRender:false},B(51)+.3+k*.2)})});hide([gA[1],gB[0]],B(51)+.3,.2);
 say(['R가 있으면','둥글다.'],B(53)+.5,0);f1c.forEach(function(pr,k){tl.to(pr[1],{x:pr[1]._x-26,scale:.78,opacity:.5,duration:.4,ease:'power2.inOut'},B(54)+.5+k*.1);bump(pr[0],B(54)+.9+k*.1,1.2)});note('나타나는 쪽이 우성, 숨는 쪽이 열성입니다.',B(56),3.6);
 say(['r는','사라지지 않고','숨어 있다.'],B(60),2,'u');f1c.forEach(function(pr,k){tl.to(pr[1],{x:pr[1]._x,scale:1,opacity:1,duration:.35,ease:'back.out(2)'},B(61)+.5+k*.1)});
 /* 네 칸 표 65~81 */
-field('#F3FAF6',B(65)-.2);cam(-40,QY+C,1,B(65)-.2,1.4);say(['자손 1대끼리','교배하면?'],B(65)+.3,1,'b');fade(cells,B(66),.4);
+field('#F3FAF6',B(65)-.2);cam(-40,QY+C,1,B(65)-.2,1.4);say(['자손 1대끼리','교배하면?'],B(65)+.3,1,'k');fade(cells,B(66),.4);
 hT.forEach(function(c,k){cpop(c,B(67)+k*.2)});fade(lT,B(67),.3);hL.forEach(function(c,k){cpop(c,B(68)+k*.2)});fade(lL,B(68),.3);
 fills.forEach(function(f,k){var t=B(70)+k*1.5;tl.set([f.ca,f.cb],{autoAlpha:1},t);fly(f.ca,f.ax,f.y,t,.5);fly(f.cb,f.bx,f.y,t,.5);bump([f.ca,f.cb],t+.5,1.3);tl.fromTo(f.pea,{autoAlpha:1,scale:0},{scale:1,duration:.5,ease:'back.out(2.2)',immediateRender:false},t+.6);tl.to(f.cell,{backgroundColor:pheno(f.g)=='둥근'?'#FFE6D2':'#CFE6E9',duration:.3},t+.6)});
-say(['넷 중','셋이','둥글다.'],B(76),1);tl.fromTo(big,{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'},B(78));note('세어 본 '+(nR/nW)+' : 1과 같습니다. 쌍이 갈라졌다 다시 만나기 때문입니다. (분리의 법칙)',B(78)+.5,3.4);
+say(['넷 중','셋이','둥글다.'],B(76),1);tl.fromTo(big,{autoAlpha:0,scale:.3},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'},B(78));note('세어 본 '+(nR/nW)+' : 1과 같습니다. 갈라졌다 다시 만나기 때문입니다. (분리의 법칙)',B(78)+.5,3.4,null,960);
 /* 거꾸로 묻기 82~98 */
-field('#8BE3C9',B(82)-.2);cam(0,RYy+190,.92,B(82)-.2,1.4);say(['거꾸로:','둥근 부모,','주름진 자손?'],B(82)+.3,2,'u');roll(rA,-1500,B(83)+.5,1.2);roll(rB,1500,B(83)+.8,1.2);
+field('#8BE3C9',B(82)-.2);cam(0,RYy+150,1.05,B(82)-.2,1.4);say(['거꾸로:','둥근 부모,','주름진 자손?'],B(82)+.3,2,'u');roll(rA,-1500,B(83)+.5,1.2);roll(rB,1500,B(83)+.8,1.2);
 draw(rl1,B(85),.5);draw(rl2,B(85)+.4,.3);drop(rC,B(85)+.5,500);qA.concat(qB).forEach(function(c,k){cpop(c,B(86)+k*.1)});kc.forEach(function(c,k){cpop(c,B(87)+.3+k*.15)});
 say(['r를','하나씩','물려받았다.'],B(89),0,'u');tl.set(up,{autoAlpha:1},B(90));fly(up[0],qA[1]._x,qA[1]._y,B(90),1.1);fly(up[1],qB[1]._x,qB[1]._y,B(90),1.1);tl.set([qA[1],qB[1]],{autoAlpha:0},B(91));bump(up,B(91)+.1,1.3);
 say(['둥글려면','R도','있어야.'],B(93),1);[RA,RB].forEach(function(c,k){tl.fromTo(c,{autoAlpha:1,y:c._y-400},{y:c._y,duration:.6,ease:'bounce.out',immediateRender:false},B(94)+k*.3);tl.set([qA[0],qB[0]][k],{autoAlpha:0},B(94)+k*.3+.3)});
 say(['부모는','둘 다',ANS+'.'],B(96)+.5,2,'b');bump([rA,rB],B(97),1.12);
 /* 터뜨리기 99~ */
-field('#125E6C',B(99)-.2);tl.set('#say',{color:'#fff'},B(99)-.1);cam(0,1290,.9,B(99)-.2,1.6);hide([cR,cW,lR,lW],B(99),.2);
-say(['보이지 않는','유전자를'],B(99)+.3,1);ps.forEach(function(e,k){tl.to(e,{y:e._sy-60,duration:.22,yoyo:true,repeat:1,ease:'power2.out'},B(101)+(e._sx+500)*.0012)});say(['세어서','찾아냈습니다.'],B(102),0,'b');
-ps.forEach(function(e,k){tl.to(e,{y:e._sy-60,duration:.22,yoyo:true,repeat:1,ease:'power2.out'},B(104)+(e._sx+500)*.0012)});note('사람의 유전도 같은 원리로 풀 수 있습니다.',B(105),3.4,'#fff');
+field('#125E6C',B(99)-.2);tl.set('#say',{color:'#fff'},B(99)-.1);cam(-37,1300,1.3,B(99)-.2,1.6);hide([cR,cW,lR,lW],B(99),.2);
+say(['보이지 않는','유전자를'],B(99)+.3,1);ps.forEach(function(e,k){tl.to(e,{y:e._sy-60,duration:.22,yoyo:true,repeat:1,ease:'power2.out'},B(101)+(e._sx+500)*.0012)});say(['세어서','찾아냈습니다.'],B(102),0);
+ps.forEach(function(e,k){tl.to(e,{y:e._sy-60,duration:.22,yoyo:true,repeat:1,ease:'power2.out'},B(104)+(e._sx+500)*.0012)});note('사람의 유전도 같은 원리로 풀 수 있습니다.',B(105),3.4,'#fff',960);
 unsay(B(109)-.3);hide(['#drift','#hd','#fields','#dots'],B(109)-.4);finish(B(109));
 
 var au=$('trk'),barb=document.querySelector('#bar b');tl.eventCallback('onUpdate',function(){barb.style.width=(tl.time()/END*100)+'%'});
