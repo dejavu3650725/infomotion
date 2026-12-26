@@ -87,7 +87,7 @@
 <script src="x-bottle/gsap.min.js"></script>
 <script>
 var st=document.getElementById('st');
-function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+s+') translate(-50%,-50%)'}
+var ST0=st;function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);ST0.style.transform='scale('+s+') translate(-50%,-50%)'}
 addEventListener('resize',fit);fit();
 var $=function(id){return document.getElementById(id)}, NS='http://www.w3.org/2000/svg';
 function S(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e}

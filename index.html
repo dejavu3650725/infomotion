@@ -190,6 +190,10 @@ dialog::backdrop{background:rgba(14,14,16,.94)}
 .ctl2 #cfs .i-fx,.pl.big #cfs .i-fo{display:none}.pl.big #cfs .i-fx{display:block}
 .pl.big{position:fixed;inset:0;width:100vw;height:100vh;padding:0;margin:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:5}
 .pl.big .fr{width:min(100vw,calc(100vh*16/9));border-radius:0;flex:none}
+/* 전자칠판처럼 아주 큰 화면(가로 2400px 이상)에서는 글자와 단추를 키운다 */
+@media (min-width:2400px) and (max-width:3199px) and (min-height:1300px){header,main,footer{zoom:1.35}.pl:not(.big){width:min(94vw,calc((100vh - 240px)*16/9));padding-top:max(14px,calc((100vh - 200px - min(94vw,(100vh - 240px)*16/9)*9/16)/2))}.pl .ctl2,.pl .bar,.pl .bar~*{zoom:1.5}}
+@media (min-width:3200px) and (min-height:1700px){header,main,footer{zoom:2}.pl:not(.big){width:min(94vw,calc((100vh - 350px)*16/9));padding-top:max(14px,calc((100vh - 310px - min(94vw,(100vh - 350px)*16/9)*9/16)/2))}.pl .ctl2,.pl .bar,.pl .bar~*{zoom:2.3}}
+@supports(height:100dvh){.pl.big{height:100dvh}.pl.big .fr{width:min(100vw,calc(100dvh*16/9))}}
 .pl.big .ctl2{position:absolute;left:0;right:0;bottom:0;margin:0;padding:44px 26px 16px;box-sizing:border-box;flex-wrap:nowrap;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s;pointer-events:none}
 .pl.big.show .ctl2{opacity:1;transform:none;pointer-events:auto}
 .pl.big:not(.show){cursor:none}
@@ -317,9 +321,9 @@ const ORDER=[];LV.forEach(l=>TOPICS.forEach((t,ti)=>{const c=LIVE.find(x=>x.leve
 const CG=window.COLLAGE||{topics:[],items:[]},ORDER2=[];LV.forEach(l=>CG.topics.forEach((t,ti)=>{const c=CG.items.find(x=>x.level===l&&x.topic===ti);if(c)ORDER2.push(c)}));const REEL=ORDER.concat(ORDER2),TP=c=>(ORDER2.includes(c)?CG.topics:TOPICS)[c.topic];
 const grid=$("#grid"),dlg=$("#dlg"),fr=$("#fr");
 const ALL=ORDER.map(c=>({c,id:c.src.split("/").pop().replace(".html",""),title:LEVELS[c.level]+" "+TOPICS[c.topic].n+"용 · "+TOPICS[c.topic].t,sub:"A 그림 · 원문 "+c.pages,src:c.src})).concat(ORDER2.map(c=>({c,id:c.src.split("/").pop().replace(".html","")+"-collage",title:LEVELS[c.level]+" "+CG.topics[c.topic].n+"용 · "+CG.topics[c.topic].t,sub:"B 사진 · "+c.form+" · 원문 "+c.pages,src:c.src}))).concat((window.EXTRA||[]).map(e=>({c:e,id:e.src.split("/").pop().replace(".html",""),title:e.kind+" · "+e.title,sub:e.sub,src:e.src})));let cur=-1;
-function play(k){endOff();cur=(k+ALL.length)%ALL.length;const a=ALL[cur];$("#pn").textContent=pad(cur+1)+" / "+pad(ALL.length);$("#pt").textContent=a.title;$("#ps").textContent=a.sub+" · 소리는 영상 오른쪽 위 기호 · ←→ 5초 · 스페이스 멈춤 · F 전체 화면";pxOff();gating=true;uPause=false;ld.classList.remove("off");$("#ldi").src=a.c.thumb||"";document.body.classList.add("dlgon");try{pa.muted=false;pa.src=SIL;const q=pa.play();q&&q.catch&&q.catch(()=>{})}catch(e){}fr.src=(window.VOICE?a.src.replace("videos/","videos-voice/"):a.src)+"?v=1212b";if(!dlg.open)dlg.showModal();$("#pnext").focus({preventScroll:true});try{history.replaceState(null,"","#v="+a.id)}catch(e){}}
+function play(k){endOff();cur=(k+ALL.length)%ALL.length;const a=ALL[cur];$("#pn").textContent=pad(cur+1)+" / "+pad(ALL.length);$("#pt").textContent=a.title;$("#ps").textContent=a.sub+" · 소리는 영상 오른쪽 위 기호 · ←→ 5초 · 스페이스 멈춤 · F 전체 화면";pxOff();gating=true;uPause=false;ld.classList.remove("off");$("#ldi").src=a.c.thumb||"";document.body.classList.add("dlgon");try{pa.muted=false;pa.src=SIL;const q=pa.play();q&&q.catch&&q.catch(()=>{})}catch(e){}fr.src=(window.VOICE?a.src.replace("videos/","videos-voice/"):a.src)+"?v=1226c";if(!dlg.open)dlg.showModal();setTimeout(()=>{try{fitL()}catch(e){}},0);$("#pnext").focus({preventScroll:true});try{history.replaceState(null,"","#v="+a.id)}catch(e){}}
 function open(c){play(ALL.findIndex(a=>a.c===c))}
-function close(){endOff();pxOff();document.body.classList.remove("dlgon");if(isBig()){full(false)}fr.src="about:blank";dlg.close();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function close(){autoBig=false;endOff();pxOff();document.body.classList.remove("dlgon");if(isBig()){full(false)}fr.src="about:blank";dlg.close();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 $("#px").onclick=close;dlg.addEventListener("cancel",e=>{e.preventDefault();if(isBig())full(false);else close()});dlg.addEventListener("click",e=>{if(e.target===dlg)close()});
 $("#pprev").onclick=()=>play(cur-1);$("#pnext").onclick=()=>play(cur+1);
 // 휴대전화에서는 새로 열린 영상이 스스로 소리를 틀지 못한다(누른 동작이 영상 문서 안에서 일어난 것이 아니어서).
@@ -376,7 +380,10 @@ addEventListener("keydown",keys);addEventListener("keyup",e=>{if(dlg.open&&(e.ke
 const plb=document.querySelector(".pl"),isBig=()=>plb.classList.contains("big");
 function full(on){on=on==null?!isBig():on;plb.classList.toggle("big",on);$("#cfs").setAttribute("aria-label",on?"전체 화면 끝내기":"전체 화면");plb.classList.remove("show");if(on)setTimeout(wake,0);try{const fe=document.fullscreenElement||document.webkitFullscreenElement,rq=plb.requestFullscreen||plb.webkitRequestFullscreen;if(on&&!fe&&rq){const r=rq.call(plb);r&&r.catch&&r.catch(()=>{})}else if(!on&&fe)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
 ["fullscreenchange","webkitfullscreenchange"].forEach(n=>document.addEventListener(n,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&isBig())full(false)}));
-$("#cfs").onclick=()=>full();
+$("#cfs").onclick=()=>{autoBig=false;full()};
+// 휴대전화를 눕히면 영상이 화면을 꽉 채운다. 다시 세우면 원래대로
+var autoBig=false;const mqL=matchMedia("(orientation:landscape) and (max-height:540px)");function fitL(){if(!dlg.open)return;if(mqL.matches&&!isBig()){autoBig=true;plb.classList.add("big");$("#cfs").setAttribute("aria-label","전체 화면 끝내기");setTimeout(wake,0)}else if(!mqL.matches&&autoBig&&isBig()){autoBig=false;full(false)}}
+mqL.addEventListener?mqL.addEventListener("change",fitL):mqL.addListener(fitL);
 // 전체 화면에서는 조작 줄이 숨고, 마우스를 움직이거나 화면을 누르면 잠깐 나온다. 멈춰 있을 때는 계속 보인다
 let hideT=0,overCtl=false;const wake=()=>{if(!isBig())return;plb.classList.add("show");clearTimeout(hideT);hideT=setTimeout(()=>{const v=V();if(isBig()&&!overCtl&&!drag&&!(v&&v.tl.paused()))plb.classList.remove("show");else if(isBig())wake()},2400)};
 ["mousemove","pointerdown","keydown","touchstart"].forEach(n=>addEventListener(n,wake,{passive:true}));
