@@ -37,7 +37,8 @@
 #ui.on button{display:none}body.render #ui{display:none}
 
 #say{left:110px;top:140px;z-index:4}
-.ln{left:0;top:0;white-space:nowrap;font-family:var(--disp);font-size:100px;line-height:1.2}.ln.hero{font-size:128px;top:250px;white-space:normal;width:1300px}.ln.mega{font-size:200px;top:-20px}.ln.hero2{font-size:128px;top:250px;white-space:normal;width:1180px}
+.ln{left:0;top:0;white-space:nowrap;font-family:var(--disp);font-size:100px;line-height:1.2}.ln.hero{font-size:128px;top:250px;white-space:normal;width:1300px}.ln.mega{font-size:200px;top:-20px}.ln.hero2{font-size:128px;top:250px;white-space:normal;width:1180px}.ln.fin1{font-size:110px;top:0}
+.ex{left:114px;font-size:60px;font-weight:300;letter-spacing:-.045em;white-space:nowrap;visibility:hidden}.ex b{position:static;font-weight:800;color:#E8452C}
 .ln span{position:static;display:inline-block;margin-right:.26em;opacity:0}.ln span.k{color:#E8452C;font-size:1.3em}.ln span.u{color:#1B2F5B;font-size:1.3em}
 .nt{left:114px;top:300px;font-size:38px;font-weight:700;color:#3a3a44;white-space:nowrap;visibility:hidden}
 #bw{left:1520px;top:150px;width:298px;height:860px;visibility:hidden;transform-origin:50% 100%}
@@ -225,10 +226,14 @@ say(['가득까지','몇 분?'],B(92),1,'u');for(k=1;k<4;k++){pop(qc[k],B(92)+.4
 tl.fromTo(f3,{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.8)'},B(94));note('8배가 되려면 두 배를 몇 번? 그 횟수가 log₂ 8 입니다.',B(94),4.6);
 [58,59,60].forEach(function(n,i){var t=B(96)+i;nto(n,t,.35,'back.out(2.5)');draw(qa[i],t,.35);pop(qt[i],t+.2);tl.to(qc[i+1].firstChild,{height:[25,50,100][i]+'%',duration:.4,ease:'power2.out'},t+.1);if(i==2){tl.to(qc[3].firstChild,{backgroundColor:'#E8452C',duration:.3},t+.2);tl.to(qc[3],{color:'#fff',duration:.3},t+.2)}punch(qc[i+1],t+.15,1.12);punch('#bw',t,1.05)});
 punch(f3,B(98)+.6,1.1);say(['3분','남았습니다.'],B(99),0);
-/* 맺음 104~ */
-hide([f3,ui,'#rd','#cn'].concat(qc,qm,qt,qa),B(104)-.3,.3);tl.to('#bw',{autoAlpha:0,duration:.8},B(104));fade('#earth',B(104),.8);tl.fromTo('#earth',{x:0},{x:-90,duration:1.6,ease:'expo.inOut'},B(104)+.3);
-say(['이 병이','지구라면,'],B(105),1,'k','hero2');say(['지금은','몇 분일까요?'],B(108),1,'k','hero2');
-unsay(B(112)-.3);hide(['#earth','#hd'],B(112)-.4);finish(B(112));
+/* 맺음 104~115: 병이 지구라면. 절반이 찼을 때 남은 시간은 두 배 한 번 */
+var ex=['박테리아는 인구·에너지·쓰레기처럼 <b>불어나는 것</b>.','병이 <b>절반</b> 찼을 때는 아직 넉넉해 보입니다.','하지만 가득까지 남은 것은 <b>두 배 한 번</b>, 단 1분.'].map(function(h,i){return px(E('p','ex',mid,h),{top:400+i*120})});
+hide([f3].concat(qc,qm,qt,qa),B(104)-.3,.3);tl.to([ui,'#rd','#cn'],{autoAlpha:0,duration:.3},B(104)-.3);tl.to('#bw',{autoAlpha:0,duration:.6},B(104));fade('#earth',B(104),.6);
+say(['이 병이','지구라면,'],B(105),1,'k','fin1');tl.fromTo(ex[0],{autoAlpha:0,x:-24},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},B(106)+.5);
+tl.to('#earth',{autoAlpha:0,duration:.4},B(108));tl.set(st,{n:59},B(108));tl.to('#bw',{autoAlpha:1,duration:.4},B(108));tl.to([ui,'#rd'],{autoAlpha:1,duration:.4},B(108));tl.fromTo(ex[1],{autoAlpha:0,x:-24},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},B(108)+.5);
+nto(60,B(110)+.5,.45,'back.out(2.2)');punch('#bw',B(110)+.5,1.07);punch('#rd',B(110)+.5,1.15);tl.fromTo(ex[2],{autoAlpha:0,x:-24},{autoAlpha:1,x:0,duration:.4,ease:'power3.out'},B(110)+.5);
+hide(ex.concat([ui,'#rd']),B(112)+.2,.3);tl.to('#bw',{autoAlpha:0,duration:.5},B(112)+.2);tl.to('#earth',{autoAlpha:1,duration:.5},B(112)+.2);say(['지금은','몇 분일까요?'],B(112)+.5,1,'k','hero2');
+unsay(B(115)-.3);hide(['#earth','#hd'],B(115)-.4);finish(B(115));
 
 var au=$('trk'),barb=document.querySelector('#bar b');tl.eventCallback('onUpdate',function(){barb.style.width=(tl.time()/END*100)+'%'});
 window.__seek=function(t){tl.time(Math.min(t,END),false)};tl.time(0);
