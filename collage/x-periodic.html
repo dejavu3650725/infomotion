@@ -100,7 +100,7 @@
 <button id="mute" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6m0-6l-5 6"/></svg></button>
 </div>
 <div id="ui"><button type="button">▶ 소리와 함께 보기</button></div>
-<audio id="trk" src="x-bottle/m_mid_a.m4a" preload="auto"></audio>
+<audio id="trk" src="x-bottle/mu_periodic.m4a" preload="auto"></audio>
 <script src="x-bottle/gsap.min.js"></script>
 <script>
 var st=document.getElementById('st');
@@ -110,7 +110,7 @@ var $=function(id){return document.getElementById(id)}, NS='http://www.w3.org/20
 function S(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e}
 function E(tag,cls,par,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;par.appendChild(e);return e}
 function px(e,o){for(var k in o)e.style[k]=o[k]+'px';return e}
-var B=function(k){return 0.128+k*1.00125};
+var B=function(k){return 0.476+k*1};
 var tl=gsap.timeline({paused:true});window.__tl=tl;
 function wipe(id,t,d){tl.fromTo(id,{autoAlpha:1,clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:d||.8,ease:'power2.out'},t)}
 function pop(el,t){tl.fromTo(el,{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.32,ease:'back.out(2.2)'},t)}

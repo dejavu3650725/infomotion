@@ -103,12 +103,12 @@
 <div id="cr"><div class="top"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FF4A1C"/><path d="M25.5 9.6v15.8a1.6 1.6 0 0 0 2.4 1.4l13.6-7.9a1.6 1.6 0 0 0 0-2.8L27.9 8.2a1.6 1.6 0 0 0-2.4 1.4z" fill="#fff"/><rect x="26" y="31" width="12" height="24" rx="6" fill="#fff"/></svg><div>Infomotion<small>정보를 살아 움직이게</small></div></div>
 <h2><em>멘델</em>의 유전 원리</h2><p class="sub">쌍으로 있다가, 갈라지고, 다시 만난다</p>
 <img class="tag" src="x-bottle/tag_light.png" alt="서울특별시교육청, 서울고덕초등학교, AI Box, 서울특별시교육청 교사 개발자 금정민, 생성형 AI로 제작">
-<p class="a">자료 · 멘델, 「식물 잡종에 관한 실험」(1866)의 완두 씨 모양 실험 &nbsp;|&nbsp; 완두 그림은 계산으로 그렸고, 음악은 생성형 AI로 만들었습니다</p></div>
+<p class="a">자료 · 멘델, 「식물 잡종에 관한 실험」(1866)의 완두 씨 모양 실험 &nbsp;|&nbsp; 완두 사진과 음악은 생성형 AI로 만들었습니다</p></div>
 <div id="bar"><b></b></div><div id="grain"></div><div id="veil"></div>
 <button id="mute" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6m0-6l-5 6"/></svg></button>
 </div>
 <div id="ui"><button type="button">▶ 소리와 함께 보기</button></div>
-<audio id="trk" src="x-bottle/m_mid_b.m4a" preload="auto"></audio>
+<audio id="trk" src="x-bottle/mu_mendel.m4a" preload="auto"></audio>
 <script src="x-bottle/gsap.min.js"></script>
 <script>
 var st=document.getElementById('st');
@@ -118,7 +118,7 @@ var $=function(id){return document.getElementById(id)}, NS='http://www.w3.org/20
 function S(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e}
 function E(tag,cls,par,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;par.appendChild(e);return e}
 function px(e,o){for(var k in o)e.style[k]=o[k]+'px';return e}
-var B=function(k){return 0.128+k*1.0012515644555695};
+var B=function(k){return 0.163+k*1.0012515644555695};
 var tl=gsap.timeline({paused:true});window.__tl=tl;
 function wipe(id,t,d){tl.fromTo(id,{autoAlpha:1,clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:d||.8,ease:'power2.out'},t)}
 function pop(el,t){tl.fromTo(el,{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.32,ease:'back.out(2.2)'},t)}
@@ -134,7 +134,7 @@ function finish(t){tl.set('#cr',{autoAlpha:1},t+.2).from('#cr .top',{autoAlpha:0
 function pheno(g){return g.indexOf('R')>=0?'둥근':'주름진'}
 function gametes(g){return [g.charAt(0),g.charAt(1)]}
 function cross(a,b){var o=[];gametes(b).forEach(function(y){gametes(a).forEach(function(x){o.push(x<y?x+y:y+x)})});return o}
-var F1=cross('RR','rr'), F2=cross('Rr','Rr'), END=B(116);
+var F1=cross('RR','rr'), F2=cross('Rr','Rr'), END=B(115)+.7;
 function cnt(list,p){return list.filter(function(g){return pheno(g)==p}).length}
 
 function pea(g,x,y,sz,par){var d=E('div','pea',par),k=sz*1.5;d.innerHTML='<img alt="" src="x-bottle/'+(pheno(g)=='둥근'?'pea_r':'pea_w')+'.png" style="left:'+(-k/2)+'px;top:'+(-k/2+sz*.06)+'px;width:'+k+'px;height:'+k+'px">';return px(d,{left:x,top:y})}

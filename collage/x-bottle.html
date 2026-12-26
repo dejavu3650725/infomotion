@@ -158,7 +158,7 @@
 <button id="mute" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6m0-6l-5 6"/></svg></button>
 </div>
 <div id="ui"><button type="button">▶ 소리와 함께 보기</button></div>
-<audio id="trk" src="x-bottle/m_high_a.m4a" preload="auto"></audio>
+<audio id="trk" src="x-bottle/mu_bottle.m4a" preload="auto"></audio>
 <script src="x-bottle/gsap.min.js"></script>
 <script>
 /* ================= 수학 모델 =================
@@ -222,7 +222,7 @@ var s4=$('s4'),rd=[],bd=[],rl=[],bl=[];
   var lb=E('p','pl',s4,'('+N(k)+', '+k+')');lb.style.color='#1B2F5B';px(lb,k==1?{left:b._tx+16,top:b._ty+16}:{left:b._tx-36,top:b._ty+22});if(k<2)lb.style.display='none';bl.push(lb)});
 
 /* ================= 시간표: 음악은 60 BPM, 박은 0.07초 + 정수 ================= */
-var B=function(k){return 0.430+k*1.00125}, END=122.08;
+var B=function(k){return .383+k+(k>=33?2:0)}, END=122.9;
 var tl=gsap.timeline({paused:true});window.__tl=tl;
 function wipe(id,t,d){tl.fromTo(id,{autoAlpha:1,clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:d||.8,ease:'power2.out'},t)}
 function pop(el,t){tl.fromTo(el,{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.32,ease:'back.out(2.2)'},t)}
