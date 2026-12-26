@@ -1,0 +1,226 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>멘델의 유전 원리</title>
+<style>
+@font-face{font-family:"Do Hyeon";src:url(x-bottle/dohyeon.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Pretendard";font-weight:700;src:url(x-bottle/pret-b.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Pretendard";font-weight:800 900;src:url(x-bottle/pret-xb.woff2) format("woff2");font-display:block}
+:root{--ink:#17171C;--cream:#FFF7E6;--yellow:#FFD23F;--blue:#2F6BFF;--red:#FF5B45;--green:#19B38A;--sky:#CFE9FF;--disp:"Do Hyeon","Jua","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#101216;overflow:hidden}
+#st{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#FFF7E6;font-family:Pretendard,'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;font-weight:700;color:#17171C;word-break:keep-all;font-synthesis:none}
+:where(#st *){position:absolute}
+.bg{inset:0;background:radial-gradient(rgba(23,23,28,.1) 2.4px,transparent 2.7px) 0 0/46px 46px}
+#grain{inset:0;z-index:7;pointer-events:none;mix-blend-mode:multiply;opacity:.28;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='2'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  1.3 0 0 0 -.72'/></filter><rect width='360' height='360' filter='url(%23g)'/></svg>")}
+#bar{left:0;bottom:0;width:1920px;height:10px;background:rgba(23,23,28,.14);z-index:7}#bar b{left:0;top:0;height:100%;width:0;background:#FF5B45}
+#hd{z-index:6;left:100px;top:40px;height:64px;padding:0 30px;border-radius:999px;background:#17171C;color:#fff;display:flex;align-items:center;gap:18px;white-space:nowrap;visibility:hidden}
+#hd b,#hd i{position:static}#hd b{font-family:var(--disp);font-weight:400;font-size:34px}#hd i{font-style:normal;font-weight:700;font-size:24px;color:#FFD23F}
+.sc{inset:0;visibility:hidden}
+.t{white-space:nowrap;font-family:var(--disp);font-weight:400;letter-spacing:-.01em;line-height:1.28;visibility:hidden}
+.t.rd{font-family:inherit;font-weight:700;letter-spacing:-.03em;line-height:1.45}
+.t em,.t u,.t b,.t i,.t span,.t sup,.t sub,.t br{position:static}
+.t em{font-style:normal;color:#FF5B45}.t u{text-decoration:none;color:#2F6BFF}
+.box{background:#FFD23F;border:4px solid #17171C;border-radius:20px;box-shadow:8px 8px 0 #17171C;padding:22px 34px;visibility:hidden}
+.box p{position:static;font-family:var(--disp);font-size:52px;font-weight:400;line-height:1.3;white-space:nowrap}
+.box p b,.box p em,.box p u,.box p small,.box p span{position:static}.box p em{font-style:normal;color:#FF5B45}.box p u{text-decoration:none;color:#2F6BFF}
+#cr{inset:0;visibility:hidden}
+#cr .top{left:120px;top:150px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800;line-height:1.2}#cr .top *{position:static}#cr .top .mark{width:68px;height:68px;display:block}#cr .top small{display:block;font-size:22px;font-weight:700;color:rgba(23,23,28,.65)}
+#cr h2{left:116px;top:286px;font-family:var(--disp);font-weight:400;font-size:156px;line-height:1.1;white-space:nowrap}#cr h2 em,#cr h2 u{position:static;font-style:normal;text-decoration:none}#cr h2 em{color:#FF5B45}#cr h2 u{color:#2F6BFF}
+#cr .sub{left:122px;top:486px;font-size:42px;font-weight:700;color:#3a3a44;white-space:nowrap}
+#cr .tag{left:120px;top:690px;height:150px;border-radius:24px;box-shadow:8px 8px 0 rgba(23,23,28,.25)}
+#cr .a{left:122px;top:884px;font-size:25px;font-weight:700;color:rgba(23,23,28,.7);white-space:nowrap}
+#veil{inset:0;background:#FFF7E6;visibility:hidden;z-index:8}
+#mute{right:44px;top:40px;width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #17171C;color:#17171C;display:grid;place-items:center;cursor:pointer;z-index:9;padding:0}#mute svg{position:static;width:34px;height:34px}#mute .x{display:none}#mute.off .x{display:block}#mute.off .wv{display:none}
+#ui{position:fixed;inset:0;display:grid;place-items:center;z-index:9;cursor:pointer}
+#ui button{font:inherit;font-family:Pretendard,sans-serif;font-size:22px;font-weight:800;padding:18px 34px;border-radius:999px;border:3px solid #17171C;background:#FFD23F;color:#17171C;box-shadow:5px 5px 0 #17171C;cursor:pointer}
+#ui.on button{display:none}body.render #ui{display:none}
+
+.pea{width:0;height:0;visibility:hidden}
+.g{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:14px;border:4px solid #17171C;font-family:var(--disp);font-size:42px;line-height:46px;text-align:center;color:#fff;visibility:hidden}
+.g.R{background:#FF5B45}.g.r{background:#2F6BFF}.g.q{background:#fff;color:#17171C}
+.lb{width:500px;text-align:center;font-size:30px;font-weight:800;line-height:1.3;visibility:hidden;white-space:nowrap}
+.lg{font-size:30px;font-weight:800;white-space:nowrap;visibility:hidden;display:flex;align-items:center;gap:12px}.lg *{position:static;margin:0;visibility:inherit}
+.cell{border:4px solid #17171C;background:#fff}
+.big{font-family:var(--disp);font-size:120px;width:600px;text-align:center;visibility:hidden;white-space:nowrap;line-height:1}
+.t b.gt{font-weight:400;color:#17171C;background:#fff;border:4px solid #17171C;border-radius:12px;padding:0 12px}
+
+</style></head><body>
+<div id="st"><div class="bg"></div>
+<div id="hd"><b>멘델의 유전 원리</b><i>중학교 과학 · 생식과 유전</i></div>
+
+<div class="sc" id="s0">
+  <p class="t" id="q1" style="left:200px;top:310px;font-size:112px">부모를 닮는 데에도</p>
+  <p class="t" id="q2" style="left:200px;top:460px;font-size:112px"><em>규칙</em>이 있을까요?</p>
+  <p class="t rd" id="q3" style="left:204px;top:680px;font-size:42px;color:#3a3a44">약 160년 전, 멘델은 완두를 길러 그 수를 하나하나 세어 보았습니다.</p>
+</div>
+<div class="sc" id="dg"></div>
+<div class="sc" id="s1">
+  <p class="t" id="a1" style="left:110px;top:180px;font-size:66px"><em>순종 둥근</em> 완두와<br><u>순종 주름진</u> 완두를 교배했습니다.</p>
+  <p class="t rd" id="a1s" style="left:114px;top:372px;font-size:34px;color:#5b5b66">순종: 여러 대를 길러도 같은 모양만 나오는 것</p>
+  <p class="t" id="a2" style="left:110px;top:510px;font-size:66px">자손은 <em>모두 둥근</em> 완두였습니다.</p>
+  <p class="t" id="a3" style="left:110px;top:690px;font-size:66px">주름진 모양은<br>어디로 갔을까요?</p>
+</div>
+<div class="sc" id="s2">
+  <p class="t" id="b1" style="left:110px;top:180px;font-size:62px">자손 1대를 심어<br>다시 씨앗을 얻었습니다.</p>
+  <p class="t" id="b2" style="left:110px;top:400px;font-size:62px"><u>주름진 완두</u>가 다시 나타났습니다!</p>
+  <p class="t" id="b3" style="left:110px;top:530px;font-size:62px">세어 보니 <em>둥근 것</em>이 <u>주름진 것</u>의 <span id="b3n"></span>배.</p>
+  <p class="t rd" id="b4" style="left:114px;top:680px;font-size:36px;color:#3a3a44">멘델이 실제로 센 수 (1866년 논문)<br>둥근 완두 5474개 : 주름진 완두 1850개 = 약 <span id="b4n"></span> : 1</p>
+  <div class="box" id="b5" style="left:110px;top:860px"><p>사라진 게 아니라 <u>숨어 있었습니다.</u></p></div>
+  <div id="pile"></div>
+</div>
+<div class="sc" id="s3">
+  <p class="t rd" id="c0" style="left:114px;top:170px;font-size:38px;color:#3a3a44">멘델은 이렇게 생각했습니다.</p>
+  <p class="t" id="c1" style="left:110px;top:250px;font-size:56px">① 모양을 정하는 유전자는 <em>한 쌍</em>이다.</p>
+  <p class="t" id="c2" style="left:110px;top:410px;font-size:56px">② 생식세포를 만들 때 쌍이 갈라져<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>하나씩</em> 들어간다.</p>
+  <p class="t" id="c3" style="left:110px;top:640px;font-size:56px">③ <em>R</em>와 <u>r</u>가 만나면<br>&nbsp;&nbsp;&nbsp;&nbsp;<em>R의 모양(둥근)</em>만 나타난다.</p>
+  <div class="box" id="c4" style="left:110px;top:866px"><p>나타나는 쪽이 <b>우성</b>, 숨는 쪽이 <b>열성</b></p></div>
+</div>
+<div class="sc" id="s4">
+  <p class="t" id="d1" style="left:110px;top:180px;font-size:62px">자손 1대 <b class="gt">Rr</b> 끼리<br>교배하면 어떻게 될까요?</p>
+  <p class="t rd" id="d2" style="left:114px;top:372px;font-size:36px;color:#3a3a44">생식세포에는 R 아니면 r, 둘 중 하나가 들어갑니다.</p>
+  <p class="t" id="d3" style="left:110px;top:490px;font-size:62px">만날 수 있는 경우는 <em><span id="d3n"></span>가지</em>.</p>
+  <p class="t" id="d4" style="left:110px;top:620px;font-size:70px"><em>둥근 것 <span id="d4a"></span></em> : <u>주름진 것 <span id="d4b"></span></u></p>
+  <div class="box" id="d5" style="left:110px;top:790px"><p>쌍이 갈라졌다가 다시 만나기 때문에<br><span id="d5n"></span>이 됩니다. <small style="font-size:36px">(분리의 법칙)</small></p></div>
+  <div id="pn"></div>
+</div>
+<div class="sc" id="s5">
+  <p class="t" id="e1" style="left:110px;top:180px;font-size:62px">거꾸로 생각해 봅시다.</p>
+  <p class="t" id="e2" style="left:110px;top:300px;font-size:62px"><em>둥근</em> 부모 사이에서<br><u>주름진</u> 자손이 나왔습니다.</p>
+  <p class="t rd" id="e3a" style="left:114px;top:510px;font-size:40px">주름진 자손은 rr입니다.</p>
+  <p class="t rd" id="e3b" style="left:114px;top:584px;font-size:40px">r를 부모에게서 <u>하나씩</u> 받았습니다.</p>
+  <p class="t rd" id="e3c" style="left:114px;top:658px;font-size:40px">부모는 둥글므로 <em>R</em>도 가지고 있습니다.</p>
+  <div class="box" id="e4" style="left:110px;top:790px"><p>부모는 둘 다 <span id="ans"></span>입니다.</p></div>
+  <div id="rv"></div>
+</div>
+<div class="sc" id="s6">
+  <p class="t" id="f1" style="left:200px;top:310px;font-size:104px">눈에 보이지 않는 유전자를</p>
+  <p class="t" id="f2" style="left:200px;top:450px;font-size:104px">멘델은 <em>세어서</em> 찾아냈습니다.</p>
+  <p class="t rd" id="f3" style="left:204px;top:670px;font-size:42px;color:#3a3a44">사람의 유전도 같은 원리로 풀 수 있습니다.</p>
+</div>
+
+<div id="cr"><div class="top"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FF4A1C"/><path d="M25.5 9.6v15.8a1.6 1.6 0 0 0 2.4 1.4l13.6-7.9a1.6 1.6 0 0 0 0-2.8L27.9 8.2a1.6 1.6 0 0 0-2.4 1.4z" fill="#fff"/><rect x="26" y="31" width="12" height="24" rx="6" fill="#fff"/></svg><div>Infomotion<small>정보를 살아 움직이게</small></div></div>
+<h2><em>멘델</em>의 유전 원리</h2><p class="sub">쌍으로 있다가, 갈라지고, 다시 만난다</p>
+<img class="tag" src="x-bottle/tag2.png" alt="서울특별시교육청, 서울고덕초등학교, 서울특별시교육청 교사 금정민, 생성형 AI로 제작">
+<p class="a">자료 · 멘델, 「식물 잡종에 관한 실험」(1866)의 완두 씨 모양 실험 &nbsp;|&nbsp; 그림은 코드로 그렸습니다</p></div>
+<div id="bar"><b></b></div><div id="grain"></div><div id="veil"></div>
+
+</div>
+<div id="ui"><button type="button">▶ 보기</button></div>
+
+<script src="x-bottle/gsap.min.js"></script>
+<script>
+var st=document.getElementById('st');
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+s+') translate(-50%,-50%)'}
+addEventListener('resize',fit);fit();
+var $=function(id){return document.getElementById(id)}, NS='http://www.w3.org/2000/svg';
+function S(tag,at,par){var e=document.createElementNS(NS,tag);for(var k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e}
+function E(tag,cls,par,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;par.appendChild(e);return e}
+function px(e,o){for(var k in o)e.style[k]=o[k]+'px';return e}
+var B=function(k){return 0+k};
+var tl=gsap.timeline({paused:true});window.__tl=tl;
+function wipe(id,t,d){tl.fromTo(id,{autoAlpha:1,clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:d||.8,ease:'power2.out'},t)}
+function pop(el,t){tl.fromTo(el,{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.32,ease:'back.out(2.2)'},t)}
+function fade(el,t,d){tl.fromTo(el,{autoAlpha:0},{autoAlpha:1,duration:d||.4},t)}
+function show(id,t){tl.set(id,{autoAlpha:1},t)}function hide(id,t,d){tl.to(id,{autoAlpha:0,duration:d||.3,ease:'power1.in'},t)}
+function line(el){var L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=L;el.style.opacity=0;return el}
+function draw(el,t,d){tl.set(el,{opacity:1},t).to(el,{strokeDashoffset:0,duration:d,ease:'power1.inOut'},t)}
+function finish(t){tl.set('#cr',{autoAlpha:1},t+.2).from('#cr .top',{autoAlpha:0,x:-50,duration:.5,ease:'power3.out'},t+.2).from('#cr h2',{autoAlpha:0,y:50,duration:.6,ease:'power3.out'},t+.5).from('#cr .sub',{autoAlpha:0,duration:.6},t+1.2).from('#cr .tag',{autoAlpha:0,y:50,duration:.6,ease:'power3.out'},t+2).from('#cr .a',{autoAlpha:0,duration:.6},t+2.6).to('#veil',{autoAlpha:1,duration:1.2,ease:'power1.inOut'},END-1.3).to({}, {duration:.01}, END)}
+
+/* ================= 유전 모델 =================
+   유전자형은 대립유전자 두 글자(RR, Rr, rr). 생식세포에는 하나씩 들어가고, 자손은 둘의 조합이다.
+   화면의 완두 모양·개수·비율은 모두 아래 함수에서 나온다. */
+function pheno(g){return g.indexOf('R')>=0?'둥근':'주름진'}
+function gametes(g){return [g.charAt(0),g.charAt(1)]}
+function cross(a,b){var o=[];gametes(b).forEach(function(y){gametes(a).forEach(function(x){o.push(x<y?x+y:y+x)})});return o}
+var F1=cross('RR','rr'), F2=cross('Rr','Rr'), END=116;
+function cnt(list,p){return list.filter(function(g){return pheno(g)==p}).length}
+
+function pea(g,x,y,sz,par){var d=E('div','pea',par),h='<svg viewBox="-50 -50 100 100" style="left:'+(-sz/2)+'px;top:'+(-sz/2)+'px;width:'+sz+'px;height:'+sz+'px">';
+  if(pheno(g)=='둥근')h+='<circle r="42" fill="#FFD23F" stroke="#17171C" stroke-width="6"/><path d="M-24 -16a30 30 0 0 1 22 -16" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>';
+  else{var p=[],i,a,r;for(i=0;i<48;i++){a=i/48*6.2832;r=40+3.2*Math.sin(a*6+.6)+1.8*Math.sin(a*11+1);p.push((Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1))}
+    h+='<path d="M'+p.join('L')+'Z" fill="#E8B21E" stroke="#17171C" stroke-width="6" stroke-linejoin="round"/><path d="M-24 -10q10 10 22 0q8 -7 18 2M-16 16q12 -9 22 0q6 5 14 -2" fill="none" stroke="#17171C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'}
+  d.innerHTML=h+'</svg>';return px(d,{left:x,top:y})}
+function chip(a,x,y,par){return px(E('div','g '+(a=='?'?'q':a),par,a),{left:x,top:y})}
+function lab(tx,x,y,par){return px(E('p','lb',par,tx),{left:x-250,top:y})}
+function svgIn(par){return S('svg',{viewBox:'0 0 1920 1080',style:'left:0;top:0;width:1920px;height:1080px'},par)}
+function pth(d,sv){return line(S('path',{d:d,fill:'none',stroke:'#17171C','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},sv))}
+function mv(el,x,y,t,d){tl.to(el,{x:x-parseFloat(el.style.left),y:y-parseFloat(el.style.top),duration:d||.7,ease:'power2.inOut'},t)}
+
+/* ---------- 교배 그림 (장면 1과 3이 함께 쓴다) ---------- */
+var dg=$('dg'),dsv=svgIn(dg),AX=1180,BX=1620,MX=1400,PY=390;
+var lgR=px(E('div','lg',dg,'<div class="g R">R</div>둥근 모양 유전자'),{left:1060,top:150}),lgr=px(E('div','lg',dg,'<div class="g r">r</div>주름진 모양 유전자'),{left:1440,top:150});
+var pA=pea('RR',AX,PY,170,dg),pB=pea('rr',BX,PY,170,dg),xx=px(E('p','big',dg,'×'),{left:MX-300,top:PY-62});
+var lA=lab('순종 둥근 완두',AX,PY+96,dg),lB=lab('순종 주름진 완두',BX,PY+96,dg);
+var ln1=pth('M'+AX+' '+(PY+150)+'V'+(PY+200)+'H'+BX+'V'+(PY+150),dsv),ln2=pth('M'+MX+' '+(PY+200)+'V'+(PY+262),dsv);
+var f1s=F1.map(function(g,i){return pea(g,1160+i*160,790,124,dg)}),lF=lab('자손 1대',MX,872,dg);
+var gA=gametes('RR').map(function(a,i){return chip(a,AX-30+i*60,PY-124,dg)}),gB=gametes('rr').map(function(a,i){return chip(a,BX-30+i*60,PY-124,dg)});
+var lG=lab('생식세포',MX,PY+128,dg),f1one=pea(F1[0],MX,810,150,dg),lF1=lab('자손 1대 <span style="position:static;color:#FF5B45">R</span><span style="position:static;color:#2F6BFF">r</span> · '+pheno(F1[0])+' 완두',MX,900,dg);
+
+/* ---------- 자손 2대 40알: F2 조합을 10번 되풀이해 섞는다 ---------- */
+var pile=$('pile'),seeds=[],i,j;for(i=0;i<10;i++)F2.forEach(function(g){seeds.push(g)});
+(function(){var s=7;for(var k=seeds.length-1;k>0;k--){s=(s*1103515245+12345)%2147483648;var m=s%(k+1),t=seeds[k];seeds[k]=seeds[m];seeds[m]=t}})();
+var nR=cnt(seeds,'둥근'),nW=cnt(seeds,'주름진'),ri=0,wi=0;
+var ps=seeds.map(function(g,k){var e=pea(g,1064+(k%8)*96,290+Math.floor(k/8)*100,86,pile);
+  if(pheno(g)=='둥근'){e._x=1010+(ri%6)*92;e._y=290+Math.floor(ri/6)*100;ri++}else{e._x=1600+(wi%2)*92;e._y=290+Math.floor(wi/2)*100;wi++}e._w=pheno(g)!='둥근';return e});
+var cR=lab('<span style="position:static;color:#FF5B45">둥근 완두 '+nR+'개</span>',1240,770,pile),cW=lab('<span style="position:static;color:#2F6BFF">주름진 완두 '+nW+'개</span>',1646,770,pile);
+var ratio=px(E('p','big',pile,(nR/nW)+' : 1'),{left:1100,top:850});
+$('b3n').textContent=nR/nW;$('b4n').textContent=(5474/1850).toFixed(2);
+
+/* ---------- 네 칸 표 ---------- */
+var pn=$('pn'),X0=1210,Y0=420,C=230,top2=gametes('Rr'),left2=gametes('Rr'),cells=[],hT=[],hL=[],fills=[];
+for(i=0;i<2;i++)for(j=0;j<2;j++)cells.push(px(E('div','cell',pn),{left:X0+j*C-(j?4:0),top:Y0+i*C-(i?4:0),width:C+(j?4:0),height:C+(i?4:0)}));
+top2.forEach(function(a,k){hT.push(chip(a,X0+C*(k+.5),Y0-56,pn))});left2.forEach(function(a,k){hL.push(chip(a,X0-56,Y0+C*(k+.5),pn))});
+var lT=lab('자손 1대 Rr의 생식세포',X0+C,Y0-160,pn),lL=lab('자손 1대 Rr의<br>생식세포',X0-200,Y0+C-40,pn);
+for(i=0;i<2;i++)for(j=0;j<2;j++){var a=top2[j],b=left2[i],g=a<b?a+b:b+a,cx=X0+C*(j+.5),cy=Y0+C*(i+.5),sw=(a!=g.charAt(0));
+  fills.push({g:g,cell:cells[i*2+j],ca:chip(a,X0+C*(j+.5),Y0-56,pn),cb:chip(b,X0-56,Y0+C*(i+.5),pn),ax:cx+(sw?32:-32),bx:cx+(sw?-32:32),y:cy-62,pea:pea(g,cx,cy+36,124,pn)})}
+$('d3n').textContent=F2.length;$('d4a').textContent=cnt(F2,'둥근');$('d4b').textContent=cnt(F2,'주름진');$('d5n').textContent=cnt(F2,'둥근')+' : '+cnt(F2,'주름진');
+
+/* ---------- 거꾸로 묻기: 둥근 부모 둘에게서 rr 자손이 나올 수 있는 경우를 모두 찾는다 ---------- */
+var rv=$('rv'),rsv=svgIn(rv),sol=[];['RR','Rr'].forEach(function(a){['RR','Rr'].forEach(function(b){if(cross(a,b).indexOf('rr')>=0)sol.push([a,b])})});
+$('ans').textContent=sol.length==1&&sol[0][0]==sol[0][1]?sol[0][0]:'?';
+var rA=pea(sol[0][0],1200,410,160,rv),rB=pea(sol[0][1],1600,410,160,rv),rC=pea('rr',MX,810,160,rv);
+var rl1=pth('M1200 510V580H1600V510',rsv),rl2=pth('M1400 580V650',rsv);
+var rLA=lab('둥근 부모',1200,190,rv),rLB=lab('둥근 부모',1600,190,rv),rLC=lab('주름진 자손',MX,900,rv);
+var qA=[chip('?',1170,300,rv),chip('?',1230,300,rv)],qB=[chip('?',1570,300,rv),chip('?',1630,300,rv)];
+var kc=[chip('r',MX-30,700,rv),chip('r',MX+30,700,rv)],fly=[chip('r',MX-30,700,rv),chip('r',MX+30,700,rv)],RA=chip('R',1170,300,rv),RB=chip('R',1570,300,rv);
+
+/* ================= 시간표 (1초 박) ================= */
+/* 0 여는 물음 */
+show('#s0',0);wipe('#q1',B(1),1);wipe('#q2',B(2)+.5,1);fade('#q3',B(5),.6);hide('#s0',B(9)-.4);
+/* 1 교배 */
+show(['#s1','#dg'],B(9));fade('#hd',B(9),.5);wipe('#a1',B(9)+.2,1.2);pop(pA,B(10));fade(lA,B(10)+.2,.3);pop(xx,B(11));pop(pB,B(11)+.3);fade(lB,B(11)+.5,.3);fade('#a1s',B(12),.5);
+draw(ln1,B(13),.6);draw(ln2,B(13)+.5,.4);f1s.forEach(function(e,k){pop(e,B(14)+k*.18)});fade(lF,B(15),.3);wipe('#a2',B(14),1);wipe('#a3',B(19),1.2);
+hide(['#s1','#dg'],B(25)-.4);
+/* 2 세어 보기 */
+show('#s2',B(25));wipe('#b1',B(25),1.2);ps.forEach(function(e,k){pop(e,B(26)+k*.05)});
+wipe('#b2',B(29),1);tl.to(ps.filter(function(e){return e._w}),{scale:1.3,duration:.25,yoyo:true,repeat:3,ease:'sine.inOut'},B(29)+.3);
+ps.forEach(function(e,k){mv(e,e._x,e._y,B(32)+(e._w?.3:0)+k*.004,.9)});fade([cR,cW],B(33)+.2,.4);pop(ratio,B(34));wipe('#b3',B(34),1);fade('#b4',B(37),.6);pop('#b5',B(40));
+hide('#s2',B(43)-.4);
+/* 3 멘델의 생각 */
+tl.set(f1s.concat([lF]),{autoAlpha:0},B(43)-.05);show(['#s3','#dg'],B(43));fade('#c0',B(43),.4);fade([lgR,lgr],B(43)+.5,.4);
+wipe('#c1',B(44),1);gA.forEach(function(e,k){pop(e,B(45)+k*.2)});gB.forEach(function(e,k){pop(e,B(46)+k*.2)});
+wipe('#c2',B(48),1.4);mv(gA[1],MX-110,PY+200,B(49)+.5,.9);mv(gB[0],MX+110,PY+200,B(49)+.5,.9);fade(lG,B(50)+.3,.3);
+wipe('#c3',B(54),1.4);hide(lG,B(55)-.2,.2);mv(gA[1],MX-30,700,B(55),.8);mv(gB[0],MX+30,700,B(55),.8);pop(f1one,B(56));fade(lF1,B(56)+.3,.3);pop('#c4',B(60));
+hide(['#s3','#dg'],B(65)-.4);
+/* 4 네 칸 표 */
+show('#s4',B(65));wipe('#d1',B(65),1.2);fade(cells,B(66),.4);fade('#d2',B(67),.5);hT.forEach(function(e,k){pop(e,B(68)+k*.2)});fade(lT,B(68),.3);hL.forEach(function(e,k){pop(e,B(69)+k*.2)});fade(lL,B(69),.3);
+wipe('#d3',B(70),1);fills.forEach(function(f,k){var t=B(71)+k;tl.set([f.ca,f.cb],{autoAlpha:1},t);mv(f.ca,f.ax,f.y,t,.55);mv(f.cb,f.bx,f.y,t,.55);pop(f.pea,t+.5)});
+fills.forEach(function(f){tl.to(f.cell,{backgroundColor:pheno(f.g)=='둥근'?'#FFE4DE':'#DCE7FF',duration:.4},B(76)+.5)});wipe('#d4',B(77),1.2);pop('#d5',B(81));
+hide('#s4',B(87)-.4);
+/* 5 거꾸로 묻기 */
+show('#s5',B(87));wipe('#e1',B(87),.8);wipe('#e2',B(88),1.2);pop(rA,B(88)+.5);pop(rB,B(88)+.8);fade([rLA,rLB],B(89),.3);qA.concat(qB).forEach(function(e,k){pop(e,B(89)+k*.1)});
+draw(rl1,B(89)+.5,.5);draw(rl2,B(90)-.1,.3);pop(rC,B(90));fade(rLC,B(90)+.2,.3);
+fade('#e3a',B(91),.4);kc.forEach(function(e,k){pop(e,B(91)+k*.2)});
+fade('#e3b',B(93),.4);tl.set(fly,{autoAlpha:1},B(93)+.3);mv(fly[0],1230,300,B(93)+.3,.9);mv(fly[1],1630,300,B(93)+.3,.9);tl.set([qA[1],qB[1]],{autoAlpha:0},B(94)+.2);
+fade('#e3c',B(95),.4);tl.set([qA[0],qB[0]],{autoAlpha:0},B(95)+.4);pop(RA,B(95)+.4);pop(RB,B(95)+.6);pop('#e4',B(97));
+hide(['#s5','#hd'],B(101)-.4);
+/* 6 맺음 */
+show('#s6',B(101));wipe('#f1',B(101),1.1);wipe('#f2',B(102)+.5,1.2);fade('#f3',B(105),.6);hide('#s6',B(109)-.4);
+finish(B(109));
+
+var au=$('trk'),barb=document.querySelector('#bar b');tl.eventCallback('onUpdate',function(){barb.style.width=(tl.time()/END*100)+'%'});
+window.__seek=function(t){tl.time(Math.min(t,END),false)};tl.time(0);
+if(au){gsap.ticker.add(function(){if(au.paused||au.muted||tl.paused())return;var d=au.currentTime-tl.time();if(Math.abs(d)>.3)tl.time(au.currentTime);else tl.timeScale(1+Math.max(-.06,Math.min(.06,d*.6)))});
+ var mu=$('mute');mu.onclick=function(e){e.stopPropagation();au.muted=!au.muted;mu.classList.toggle('off',au.muted);mu.setAttribute('aria-label',au.muted?'소리 켜기':'소리 끄기');if(!au.muted&&au.paused&&!tl.paused()){try{au.currentTime=tl.time()}catch(x){}au.play().catch(function(){})}};
+ tl.eventCallback('onComplete',function(){try{au.pause()}catch(e){}})}
+if(window.top===window){var ui=$('ui');ui.addEventListener('click',function(){if(tl.paused()){if(tl.time()>=END-.1){tl.time(0);if(au)au.currentTime=0}else if(au){try{au.currentTime=tl.time()}catch(e){}}if(au)au.play();tl.play();ui.classList.add('on')}else{tl.pause();if(au)au.pause();ui.classList.remove('on');ui.firstChild.textContent='▶ 이어서 보기'}})}else document.body.classList.add('render');
+if(/[?&]render/.test(location.search))document.body.classList.add('render');
+</script></body></html>
