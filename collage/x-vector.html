@@ -1,9 +1,9 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>벡터, 크기와 방향</title>
 <style>
-@font-face{font-family:"Gasoek One";src:url(x-bottle/gasoek.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Black Han Sans";src:url(x-bottle/bhs.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Gowun Dodum";src:url(x-bottle/gowun.woff2) format("woff2");font-display:block}
-:root{--ink:#17171C;--cream:#F3F4F7;--yellow:#E4E9F4;--blue:#1B2F5B;--red:#F0432B;--green:#19B38A;--sky:#E4E9F4;--disp:"Gasoek One","Black Han Sans","Malgun Gothic",sans-serif}
+:root{--ink:#17171C;--cream:#F3F4F7;--yellow:#E4E9F4;--blue:#1B2F5B;--red:#F0432B;--green:#19B38A;--sky:#E4E9F4;--disp:"Black Han Sans","Black Han Sans","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#101216;overflow:hidden}
 #st{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#F3F4F7;font-family:'Gowun Dodum','Malgun Gothic',sans-serif;font-weight:700;color:#17171C;word-break:keep-all;font-synthesis:weight}
 :where(#st *){position:absolute}
@@ -45,9 +45,12 @@
 .strip em{position:static;font-style:normal;background:#D7FF3A;padding:0 .12em}.strip b,.strip span{position:static;font-weight:400}
 .note{font-size:36px;line-height:1.5;white-space:nowrap;visibility:hidden;color:#fff}.note b,.note span,.note em{position:static;font-weight:400}.note em{font-style:normal;color:#D7FF3A}
 #fw{left:880px;top:150px;width:960px;height:830px;background:#fff;box-shadow:10px 12px 0 rgba(0,0,0,.45);visibility:hidden;transform:rotate(-1.2deg)}
-#fw img.f{left:20px;top:20px;width:920px;height:790px}
-#fw svg{left:20px;top:20px;width:920px;height:790px;overflow:visible}
-#drone{left:20px;top:20px;width:0;height:0;visibility:hidden}#drone img{left:-105px;top:-105px;width:210px;height:210px;max-width:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 0 rgba(0,0,0,.4))}
+#vp{left:20px;top:20px;width:920px;height:790px;overflow:hidden;background:#555}#wv{left:0;top:0;width:920px;height:790px;transform-origin:0 0}
+#wv img.f{left:0;top:0;width:920px;height:790px}
+#wv svg{left:0;top:0;width:920px;height:790px;overflow:visible}
+#drone{left:0;top:0;width:0;height:0;visibility:hidden}
+.ws{left:0;top:0;width:260px;height:5px;border-radius:3px;background:#fff;opacity:0}
+#hud{left:110px;bottom:40px;font-size:30px;background:rgba(0,0,0,.55);padding:6px 16px;border-radius:6px}#hud b{position:static;color:#D7FF3A;font-weight:700}#drone img{left:-105px;top:-105px;width:210px;height:210px;max-width:none;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(8px 10px 0 rgba(0,0,0,.4))}
 .rec{font-family:'Courier New',monospace;font-weight:700;font-size:26px;color:#fff;white-space:nowrap}
 .rec i{position:static;display:inline-block;width:16px;height:16px;border-radius:50%;background:#ff3b30;margin-right:10px}
 .cn{width:46px;height:46px;border:5px solid #fff}
@@ -55,14 +58,14 @@
 .bg{background:linear-gradient(rgba(27,47,91,.07) 2px,transparent 2px) 0 0/48px 48px,linear-gradient(90deg,rgba(27,47,91,.07) 2px,transparent 2px) 0 0/48px 48px}.box,.card,.co{box-shadow:none!important;border-radius:6px!important;border-width:3px!important;border-color:#1B2F5B!important}.box{border-left-width:14px!important}#hd{background:#1B2F5B;border-radius:6px}#hd i{color:#fff;opacity:.75}.t,.box p,#cr h2{letter-spacing:-.03em}
 </style></head><body>
 <div id="st"><div class="bg"></div>
-<div id="hd"><b>벡터, 크기와 방향</b><i>고등학교 기하 · 벡터</i></div>
+<div id="hd"><b>벡터, 크기와 방향</b><i>고등 수학 · 벡터</i></div>
 
 <div class="sc" id="s0">
   <p class="cut" id="q1" style="left:190px;top:300px;font-size:150px"></p>
   <p class="cut" id="q2" style="left:190px;top:500px;font-size:150px"></p>
   <p class="note" id="q3" style="left:196px;top:740px;font-size:44px">크기와 방향을 함께 가진 양. 그것이 <em>벡터</em>입니다.</p>
 </div>
-<div id="fw"><img class="f" src="x-bottle/field.jpg" alt=""><svg id="vs" viewBox="0 0 920 790"></svg><div id="drone"><img src="x-bottle/drone.png" alt=""></div>
+<div id="fw"><div id="vp"><div id="wv"><img class="f" src="x-bottle/field.jpg" alt=""><svg id="vs" viewBox="0 0 920 790"></svg><div id="drone"><img src="x-bottle/drone.png" alt=""></div></div><div id="wind"></div></div><p class="rec" id="hud"></p>
   <p class="rec" style="left:44px;top:38px"><i></i>REC <span id="tc" style="position:static">00:00</span></p>
   <div class="cn" style="left:36px;bottom:36px;border-right:0;border-top:0"></div><div class="cn" style="right:36px;top:36px;border-left:0;border-bottom:0"></div><div class="cn" style="right:36px;bottom:36px;border-left:0;border-top:0"></div></div>
 <div class="sc" id="s1">
@@ -164,6 +167,11 @@ var tC=tag(c,str(c),22,-16),tV=tag(v,str(v),-40,-34),tO=tag(O,'출발',-34,54);
 var dr=$('drone');function fly(u,t,d,e){var p=P(u);tl.to(dr,{x:p[0],y:p[1],duration:d||1.4,ease:e||'power2.inOut'},t)}gsap.set(dr,{x:OX,y:OY});
 function snap(el,t){tl.fromTo(el,{autoAlpha:0,scaleX:.25},{autoAlpha:1,scaleX:1,duration:.3,ease:'steps(3)'},t)}
 function cutin(id,t){tl.set(id,{autoAlpha:1},t).from(id+' i',{autoAlpha:0,y:-40,duration:.2,ease:'steps(2)',stagger:.07},t)}
+/* 카메라: 드론을 따라가다가(w=1) 물러나 전체를 본다(w=0). 계기판의 수는 드론의 지금 자리에서 읽는다 */
+var cs={w:1},ZC=1.45,wv=$('wv'),wind=$('wind'),wss=[];for(var wi=0;wi<7;wi++){var e=E('div','ws',wind);e.style.top=(60+wi*105)+'px';wss.push(e)}
+gsap.ticker.add(function(){var x=gsap.getProperty(dr,'x'),y=gsap.getProperty(dr,'y'),z=1+(ZC-1)*cs.w,tx=cs.w*Math.max(920-920*z,Math.min(0,460-x*z)),ty=cs.w*Math.max(790-790*z,Math.min(0,395-y*z));
+  wv.style.transform='translate('+tx+'px,'+ty+'px) scale('+z+')';var e=(x-OX)/M,n=(OY-y)/M;$('hud').innerHTML='동 <b>'+e.toFixed(1)+'</b> m · 북 <b>'+n.toFixed(1)+'</b> m · 출발점에서 <b>'+Math.sqrt(e*e+n*n).toFixed(1)+'</b> m'});
+function wide(v,t,d){tl.to(cs,{w:v,duration:d||1.2,ease:'power2.inOut'},t)}
 gsap.ticker.add(function(){var s=Math.floor(tl.time());$('tc').textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)});
 
 /* ================= 시간표 (2박 = 약 1초) ================= */
@@ -171,18 +179,18 @@ show('#s0',0);cutin('#q1',B(1));cutin('#q2',B(2)+.5);fade('#q3',B(5),.5);hide('#
 /* 1 두 번 움직이고, 한 번에 보기 */
 show('#s1',B(9));fade('#hd',B(9),.4);tl.fromTo('#fw',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.4,ease:'steps(4)'},B(9));pop(dr,B(10));fade([org,tO],B(10),.2);
 snap('#a1',B(11));fly(a,B(12));go(A,B(12),1.4);snap('#a2',B(15));fly(c,B(16));go(Bv,B(16),1.4);
-snap('#a3',B(19));go(C,B(20),1.2);fade(tC,B(21),.2);snap('#a4',B(23));cutin('#a5',B(25));
+wide(0,B(18)+.6,1.3);snap('#a3',B(19));go(C,B(20),1.2);fade(tC,B(21),.2);snap('#a4',B(23));cutin('#a5',B(25));
 hide('#s1',B(28)-.4);
 /* 2 성분 */
 show('#s2',B(28));off(A,B(28));off(Bv,B(28));snap('#b1',B(28));fade('#b1n',B(30),.4);tl.to(grid,{opacity:1,duration:.5},B(31));
 snap('#b2',B(33));fade('#b2n',B(35),.4);go(A,B(35),.6);go(Bv,B(35)+.5,.6);snap('#b3',B(38));fade('#b3n',B(39),.4);snap('#b4',B(42));
 hide('#s2',B(46)-.4);
 /* 3 순서 바꾸기 */
-show('#s3',B(46));snap('#c1',B(46));fade('#c1n',B(47),.4);tl.set(dr,{x:OX,y:OY},B(48));fly(b,B(48)+.2,1.3);go(B2,B(48)+.2);fly(c,B(50)+.2,1.3);go(A2,B(50)+.2);
-snap('#c2',B(53));tl.to(para,{opacity:.28,duration:.5},B(54));cutin('#c3',B(56));fade('#c3n',B(58),.4);
+show('#s3',B(46));snap('#c1',B(46));fade('#c1n',B(47),.4);fly(O,B(46)+.6,1,'power3.inOut');wide(1,B(47)+.4,.8);fly(b,B(48)+.2,1.3);go(B2,B(48)+.2);fly(c,B(50)+.2,1.3);go(A2,B(50)+.2);
+wide(0,B(52),1.2);snap('#c2',B(53));tl.to(para,{opacity:.28,duration:.5},B(54));cutin('#c3',B(56));fade('#c3n',B(58),.4);
 hide('#s3',B(63)-.4);
 /* 4 거꾸로 묻기 */
-show('#s4',B(63));[A,Bv,B2,A2].forEach(function(o){off(o,B(63))});tl.to(para,{opacity:0,duration:.3},B(63));tl.to(C.ln,{opacity:.35,duration:.3},B(63));tl.set(dr,{x:OX,y:OY},B(63)+.3);
+show('#s4',B(63));[A,Bv,B2,A2].forEach(function(o){off(o,B(63))});tl.to(para,{opacity:0,duration:.3},B(63));tl.to(C.ln,{opacity:.35,duration:.3},B(63));fly(O,B(63)+.2,1,'power3.inOut');wss.forEach(function(e,i){tl.fromTo(e,{x:1000,opacity:.55},{x:-320,opacity:.55,duration:.75,ease:'none',repeat:14,repeatDelay:.25,immediateRender:false},B(65)+i*.13);tl.set(e,{opacity:0},B(80)+i*.01)});wide(.55,B(72)+.4,1);wide(0,B(77),1.2);
 cutin('#d0',B(63));snap('#d1',B(65));snap('#d2',B(68));snap('#d3',B(71));go(V,B(71)+.3);fade(tV,B(72),.2);fly(v,B(73),1.6);
 go(Wd,B(75),1);fly(c,B(75),1.2,'power1.in');fade('#d3n',B(77),.4);fade('#d4n',B(79),.4);
 hide(['#s4','#fw','#hd'],B(84)-.4);
