@@ -56,6 +56,7 @@
 .fr{left:110px;height:52px;visibility:hidden;white-space:nowrap}.fr b{left:0;top:0;font-family:var(--disp);font-weight:400;font-size:44px}.fr i{left:150px;top:8px;width:520px;height:34px;border:4px solid #17171C;border-radius:8px;background:#fff;overflow:hidden}.fr i u{left:0;top:0;bottom:0;background:#E8452C}.fr span{left:690px;top:4px;font-size:32px;font-weight:700}
 .ch{width:140px;height:116px;margin:-58px 0 0 -70px;border:4px solid #17171C;border-radius:14px;background:#fff;text-align:center;font-family:var(--disp);font-size:76px;line-height:110px;visibility:hidden}.ch.tm{background:#E9EDF5}
 .cl{font-size:30px;font-weight:700;white-space:nowrap;visibility:hidden}
+.fm,.gl,.pr.h{padding:.06em .34em .16em;margin:-.06em 0 0 -.34em}
 .fm{font-family:'Times New Roman',Georgia,serif;font-weight:700;font-style:italic;font-size:104px;white-space:nowrap;visibility:hidden;font-synthesis:weight style}.fm sup,.fm sub{position:static;font-size:.58em}.fm sub{font-style:normal}
 .tg{white-space:nowrap;font-family:var(--disp);font-size:30px;line-height:1;padding:8px 14px 6px;border-radius:999px;color:#fff;visibility:hidden}
 #pl,#pl2{left:590px;top:296px;width:740px;height:740px;visibility:hidden}#pl svg,#pl2 svg{left:0;top:0;width:740px;height:740px;overflow:visible}#pl2{transform-origin:132px 608px}
@@ -138,6 +139,7 @@ var liq=$('liq');
 function render(){var n=st.n,t=tl.time();liq.style.clipPath='inset('+topFor(F(n))+'px 0 0 0)';hand.setAttribute('transform','rotate('+(n*6)+' '+CX+' '+CY+')');
   $('tn').innerHTML=Math.round(n)+'<small>분</small>';$('pf').innerHTML=frac(n);$('cn').textContent='약 '+ko(N(Math.round(n)))+' 마리';
   ph.setAttribute('transform','translate('+RX(n)+' 0)');var d=[],x;for(x=0;x<=st.g+1e-6;x+=.5)d.push(RX(x).toFixed(1)+' '+(RY-F(x)*GH).toFixed(1));cur.setAttribute('d',d.length>1?'M'+d.join('L'):'');
+  if(tr.o>.01||trA.getAttribute('opacity')!='0'){var ty=Math.pow(2,tr.x);trA.setAttribute('cx',GX(tr.x));trA.setAttribute('cy',GY(ty));trB.setAttribute('cx',GX(ty));trB.setAttribute('cy',GY(tr.x));trL.setAttribute('x1',GX(tr.x));trL.setAttribute('y1',GY(ty));trL.setAttribute('x2',GX(ty));trL.setAttribute('y2',GY(tr.x));[trA,trB,trL].forEach(function(e){e.setAttribute('opacity',tr.o<.01?0:tr.o)})}
   var fa=t>=B(98)+.6?'3':'?',fe=$('f3a');if(fe&&fe.textContent!==fa)fe.textContent=fa;
   gsap.set('#bw',{rotation:Math.sin(t*.9)*.35})}
 gsap.ticker.add(render);
@@ -155,16 +157,19 @@ var f1=px(E('p','fm',mid,'y = 2<sup>x</sup>'),{left:1100,top:440}),f2=px(E('p','
 /* 좌표평면: x축과 y축의 눈금 간격이 같다(직선 y = x가 정확히 45°). 범위는 −1.5 ~ 8.6 */
 var U=68,GX=function(x){return 30+(x+1.5)*U},GY=function(y){return 710-(y+1.5)*U},SER="'Times New Roman',Georgia,serif";
 function plate(id,withAxes){var sv=$(id).firstChild,o={};if(withAxes){var i,t;for(i=-1;i<=8;i++){S('line',{x1:GX(i),y1:GY(-1.5),x2:GX(i),y2:GY(8.6),stroke:'rgba(23,23,28,.1)','stroke-width':2},sv);S('line',{x1:GX(-1.5),y1:GY(i),x2:GX(8.6),y2:GY(i),stroke:'rgba(23,23,28,.1)','stroke-width':2},sv)}
-    S('line',{x1:GX(-1.5),y1:GY(0),x2:GX(8.85),y2:GY(0),stroke:'#17171C','stroke-width':4},sv);S('line',{x1:GX(0),y1:GY(-1.5),x2:GX(0),y2:GY(8.85),stroke:'#17171C','stroke-width':4},sv);
+    o.grid=[].slice.call(sv.querySelectorAll('line'));o.ax=[line(S('line',{x1:GX(-1.5),y1:GY(0),x2:GX(8.85),y2:GY(0),stroke:'#17171C','stroke-width':4},sv)),line(S('line',{x1:GX(0),y1:GY(-1.5),x2:GX(0),y2:GY(8.85),stroke:'#17171C','stroke-width':4},sv))];var n0=sv.childNodes.length;
     S('path',{d:'M'+GX(9.05)+' '+GY(0)+'l-18 -9v18z',fill:'#17171C'},sv);S('path',{d:'M'+GX(0)+' '+GY(9.05)+'l-9 18h18z',fill:'#17171C'},sv);
     t=S('text',{x:GX(9.05)+8,y:GY(0)+34,'font-family':SER,'font-style':'italic','font-weight':700,'font-size':34,fill:'#17171C'},sv);t.textContent='x';t=S('text',{x:GX(0)-34,y:GY(9.05)+16,'font-family':SER,'font-style':'italic','font-weight':700,'font-size':34,fill:'#17171C'},sv);t.textContent='y';
     t=S('text',{x:GX(0)-26,y:GY(0)+30,'font-family':SER,'font-weight':700,'font-size':26,fill:'#17171C'},sv);t.textContent='O';
     for(i=1;i<=8;i++){S('line',{x1:GX(i),y1:GY(0)-6,x2:GX(i),y2:GY(0)+6,stroke:'#17171C','stroke-width':3},sv);S('line',{x1:GX(0)-6,y1:GY(i),x2:GX(0)+6,y2:GY(i),stroke:'#17171C','stroke-width':3},sv);
       t=S('text',{x:GX(i),y:GY(0)+32,'text-anchor':'middle','font-size':22,'font-weight':700,fill:'#3a3a44'},sv);t.textContent=i;t=S('text',{x:GX(0)-16,y:GY(i)+8,'text-anchor':'end','font-size':22,'font-weight':700,fill:'#3a3a44'},sv);t.textContent=i}
-    o.diag=S('line',{x1:GX(-1.5),y1:GY(-1.5),x2:GX(8.5),y2:GY(8.5),stroke:'#17171C','stroke-width':4,'stroke-dasharray':'12 10',style:'visibility:hidden'},sv)}
+    o.deco=[].slice.call(sv.childNodes,n0);o.diag=S('line',{x1:GX(-1.5),y1:GY(-1.5),x2:GX(8.5),y2:GY(8.5),stroke:'#17171C','stroke-width':4,'stroke-dasharray':'12 10',style:'visibility:hidden'},sv);
+    o.gd=[0,1,2,3].map(function(k){return S('path',{d:'M'+GX(k)+' '+GY(0)+'V'+GY(N(k))+'H'+GX(0),fill:'none',stroke:'#E8452C','stroke-width':3,'stroke-dasharray':'5 7',opacity:0},sv)});
+    o.mir=[0,1,2,3].map(function(k){return S('line',{x1:GX(k),y1:GY(N(k)),x2:GX(N(k)),y2:GY(k),stroke:'#17171C','stroke-width':2.5,'stroke-dasharray':'4 7',opacity:0},sv)});o.ping=S('circle',{r:11,fill:'none',stroke:'#E8452C','stroke-width':5,opacity:0},sv)}
   var p=[],x;for(x=-1.5;x<=3.09;x+=.03)p.push(GX(x).toFixed(1)+' '+GY(Math.pow(2,x)).toFixed(1));o.c=line(S('path',{d:'M'+p.join('L'),fill:'none',stroke:'#E8452C','stroke-width':8,'stroke-linecap':'round'},sv));
   o.d=[0,1,2,3].map(function(k){return S('circle',{cx:GX(k),cy:GY(N(k)),r:11,fill:'#E8452C',stroke:'#17171C','stroke-width':4,style:'visibility:hidden'},sv)});return o}
-var P1=plate('pl',1),P2=plate('pl2',0),fl={a:0};function flip(){$('pl2').style.transform='rotate3d(1,-1,0,'+fl.a+'deg)';var c=fl.a>90?'#1B2F5B':'#E8452C';P2.c.setAttribute('stroke',c);P2.d.forEach(function(e){e.setAttribute('fill',c)})}
+var P1=plate('pl',1),P2=plate('pl2',0),fl={a:0},tr={x:0,o:0};
+var trS=$('pl').firstChild,trL=S('line',{stroke:'#17171C','stroke-width':3,'stroke-dasharray':'5 6',opacity:0},trS),trA=S('circle',{r:14,fill:'#E8452C',stroke:'#17171C','stroke-width':4,opacity:0},trS),trB=S('circle',{r:14,fill:'#1B2F5B',stroke:'#17171C','stroke-width':4,opacity:0},trS);function flip(){$('pl2').style.transform='rotate3d(1,-1,0,'+fl.a+'deg)';var c=fl.a>90?'#1B2F5B':'#E8452C';P2.c.setAttribute('stroke',c);P2.d.forEach(function(e){e.setAttribute('fill',c)})}
 var PLX=590,PLY=296,g1=px(E('p','gl',mid,'y = 2<sup>x</sup>'),{left:PLX+GX(3)+26,top:PLY+GY(8)-6}),g2=px(E('p','gl',mid,'y = log<sub>2</sub> x'),{left:PLX+GX(8)-150,top:PLY+GY(3)+22}),gd=px(E('p','gl',mid,'y = x'),{left:PLX+GX(6.3)+26,top:PLY+GY(6.3)+4});g1.style.color='#E8452C';g2.style.color='#1B2F5B';gd.style.color='#17171C';
 /* 왼쪽: 점의 좌표. 빨강 (x, y)가 파랑 (y, x)로 맞바뀐다 */
 var hR=px(E('p','pr h',mid,'y = 2<sup>x</sup> 위의 점'),{top:330}),hB=px(E('p','pr h',mid,'y = log<sub>2</sub> x 위의 점'),{top:330}),rowR=[],rowB=[];hR.style.color='#E8452C';hB.style.color='#1B2F5B';
@@ -184,8 +189,9 @@ say(['1분마다','둘로','나뉩니다.'],B(11),1);fade([ui,'#rd'],B(11),.4);
 [1,2,3,4].forEach(function(k){var t=B(11)+k,h=N(k-1),old=bugs.slice(0,h);nto(k,t,.4,'back.out(2)');tl.to(old,{scaleX:1.4,duration:.2,ease:'power1.in'},t-.2).to(old,{scaleX:1,duration:.3,ease:'power2.out'},t);
   for(var i=0;i<N(k);i++){var p=bpos(i,k),q=bpos(i<h?i:i-h,k-1);if(i>=h)tl.set(bugs[i],{autoAlpha:1,x:q.x,y:q.y},t);tl.to(bugs[i],{x:p.x,y:p.y,duration:.5,ease:'back.out(1.6)'},t+.001)}punch('#cn',t+.1,1.25)});
 /* 60분까지 17~32: 시계는 고르게, 병은 끝에서야 */
-say(['60분이면','병이','가득.'],B(17),0);tl.to('#lens',{scale:.04,autoAlpha:0,duration:.6,ease:'power3.in'},B(17));fade(rul,B(18),.5);note('시계는 고르게 갑니다. 병과 빨간 선을 보세요.',B(19),6);
-tl.to(st,{n:60,g:60,duration:12.5,ease:'none'},B(19)+.5);punch('#bw',B(32),1.06);say(['끝에서야','솟습니다.'],B(28),1);
+say(['60분이면','병이','가득.'],B(17),0);tl.to('#lens',{scale:.04,autoAlpha:0,duration:.6,ease:'power3.in'},B(17));fade(rul,B(18),.5);note('54분까지는 빨리 감습니다. 병은 아직 비어 보입니다.',B(19),6.4);
+tl.to(st,{n:54,g:54,duration:6.6,ease:'none'},B(19)+.5);note('이제 1초에 1분씩. 한 번에 두 배가 됩니다.',B(26)+.4,5.4);
+[55,56,57,58,59,60].forEach(function(m,i){var t=B(27)+i;tl.to(st,{n:m,g:m,duration:.42,ease:'power3.out'},t);punch('#bw',t,1.03+i*.012);punch('#rd',t,1.1)});say(['끝에서야','솟습니다.'],B(28),1);
 /* 꺼지는 곳 33~39: 물음 */
 say(['절반이','찼던 건','몇 분?'],B(33),0,'u');say(['30분?'],B(35)+.5);nto(30,B(36),1.4,'expo.inOut');note('30분에는 '+frac(30).replace(/<\/?b>/g,'')+'. 텅 비어 있습니다.',B(37)+.3,2.4);
 /* 크게 치는 곳 40 */
@@ -203,11 +209,15 @@ tl.to(chN[3],{backgroundColor:'#1B2F5B',color:'#fff',duration:.2},B(69));tl.to(a
 tl.to(chT[3],{backgroundColor:'#1B2F5B',color:'#fff',duration:.2},B(71));punch(chT[3],B(71),1.25);tl.fromTo(f2,{autoAlpha:0,x:60},{autoAlpha:1,x:0,duration:.5,ease:'expo.out'},B(72));note('로그함수: 마리 수를 넣으면 시간이 나옵니다.',B(72),3.6);
 /* 그래프로 77~88: 점을 찍고, x와 y를 맞바꾼다 */
 say(['같은 표를','거꾸로','읽었습니다.'],B(77),1,'u');hide([f1,f2,lbT,lbN].concat(x2,cnt,arcs,chT,chN),B(78)+.4,.3);tl.to('#bw',{autoAlpha:0,duration:.4},B(78)+.4);
-fade('#pl',B(79),.5);fade(hR,B(79)+.2,.3);for(k=0;k<4;k++){tl.fromTo(rowR[k],{autoAlpha:0,x:-30},{autoAlpha:1,x:0,duration:.3,ease:'power3.out'},B(79)+.5+k*.3);tl.set(P1.d[k],{autoAlpha:1},B(79)+.6+k*.3)}
-draw(P1.c,B(81),1);fade(g1,B(82),.3);
-say(['x와 y를','바꾸면','역함수.'],B(83),2);tl.set(P1.diag,{autoAlpha:1},B(83)+.4);fade(gd,B(83)+.6,.3);fade(swp,B(84),.3);
-tl.to(hR,{autoAlpha:0,duration:.3},B(85));fade(hB,B(85)+.2,.3);for(k=0;k<4;k++){tl.to(rowR[k],{autoAlpha:0,x:40,duration:.3,ease:'power2.in'},B(85)+k*.25);tl.fromTo(rowB[k],{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.35,ease:'power3.out'},B(85)+k*.25+.25)}
-tl.set('#pl2',{autoAlpha:1},B(85));tl.set([P2.c].concat(P2.d),{autoAlpha:1,strokeDashoffset:0,opacity:1},B(85));tl.to(fl,{a:180,duration:1.9,ease:'power2.inOut',onUpdate:flip},B(85));fade(g2,B(87),.3);fade(rn,B(87)+.3,.4);
+tl.set('#pl',{autoAlpha:1},B(79)-.1);tl.fromTo(P1.grid,{opacity:0},{opacity:1,duration:.5,stagger:.012},B(79)-.1);draw(P1.ax[0],B(79),.5);draw(P1.ax[1],B(79)+.15,.5);tl.fromTo(P1.deco,{opacity:0},{opacity:1,duration:.3,stagger:.015},B(79)+.3);fade(hR,B(79)+.2,.3);
+for(k=0;k<4;k++)(function(k){var t=B(79)+.5+k*.5;tl.fromTo(rowR[k],{autoAlpha:0,x:-30},{autoAlpha:1,x:0,duration:.3,ease:'power3.out'},t);tl.fromTo(P1.gd[k],{opacity:0},{opacity:.9,duration:.2,immediateRender:false},t).to(P1.gd[k],{opacity:0,duration:.5},t+.7);tl.set(P1.d[k],{autoAlpha:1},t+.12);
+  tl.set(P1.ping,{attr:{cx:GX(k),cy:GY(N(k))}},t+.1);tl.fromTo(P1.ping,{attr:{r:11},opacity:.9},{attr:{r:46},opacity:0,duration:.45,ease:'power2.out',immediateRender:false},t+.12)})(k);
+draw(P1.c,B(81)+.5,1.2);fade(g1,B(82)+.5,.3);
+say(['x와 y를','바꾸면','역함수.'],B(83),2);tl.set(P1.diag,{autoAlpha:1},B(83)+.5);tl.fromTo(P1.diag,{attr:{x2:GX(-1.5),y2:GY(-1.5)}},{attr:{x2:GX(8.5),y2:GY(8.5)},duration:.8,ease:'power2.inOut',immediateRender:false},B(83)+.5);fade(gd,B(84)+.2,.3);fade(swp,B(84)+.4,.3);
+tl.to(hR,{autoAlpha:0,duration:.3},B(85));fade(hB,B(85)+.2,.3);for(k=0;k<4;k++){tl.to(rowR[k],{autoAlpha:0,x:40,duration:.25,ease:'power2.in'},B(85)+k*.5);tl.fromTo(rowB[k],{autoAlpha:0,x:-40},{autoAlpha:1,x:0,duration:.3,ease:'power3.out'},B(85)+k*.5+.22)}
+tl.set('#pl2',{autoAlpha:1},B(85));tl.set([P2.c].concat(P2.d),{autoAlpha:1,strokeDashoffset:0,opacity:1},B(85));tl.to(fl,{a:180,duration:1.9,ease:'power2.inOut',onUpdate:flip},B(85));
+tl.to(P1.mir,{opacity:.55,duration:.3,stagger:.08},B(86)+.7);fade(g2,B(87),.3);fade(rn,B(87)+.2,.4);
+tl.fromTo(tr,{x:-1.2},{x:3,duration:1.5,ease:'sine.inOut',immediateRender:false},B(87)+.2);tl.to(tr,{o:1,duration:.2},B(87)+.2);tl.to(tr,{o:0,duration:.25},B(88)+.5);
 /* 다시 병으로 89~103: 두 배를 몇 번 해야 가득일까 */
 hide(['#pl','#pl2',g1,g2,gd,hB,swp,rn].concat(rowB),B(89)-.4,.3);tl.to('#bw',{autoAlpha:1,duration:.4},B(89)-.1);say(['병의','8분의 1이','찼습니다.'],B(89),1);tl.to([ui,'#rd','#cn'],{autoAlpha:1,duration:.4},B(89));nto(57,B(89),.9);
 pop(qc[0],B(90));tl.to(qc[0].firstChild,{height:'12.5%',duration:.4},B(90)+.1);fade(qm[0],B(90)+.2,.3);
