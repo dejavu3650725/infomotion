@@ -1,14 +1,16 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>멘델의 유전 원리</title>
 <style>
-@font-face{font-family:"Black Han Sans";src:url(x-bottle/bhs.woff2) format("woff2");font-display:block}
 @font-face{font-family:"Gowun Dodum";src:url(x-bottle/gowun.woff2) format("woff2");font-display:block}
-:root{--ink:#17171C;--cream:#F3FAF6;--yellow:#8BE3C9;--blue:#125E6C;--red:#F5822D;--green:#19B38A;--sky:#DDF3EA;--disp:"Black Han Sans","Black Han Sans","Malgun Gothic",sans-serif}
+@font-face{font-family:"Pretendard";font-weight:500;src:url(x-bottle/pret-m.woff2) format("woff2");font-display:block}
+@font-face{font-family:"Pretendard";font-weight:700 900;src:url(x-bottle/pret-b.woff2) format("woff2");font-display:block}
+:root{--ink:#17171C;--cream:#F3FAF6;--yellow:#8BE3C9;--blue:#125E6C;--red:#F5822D;--green:#19B38A;--sky:#DDF3EA;--disp:"Gowun Dodum","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#101216;overflow:hidden}
-#st{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#F3FAF6;font-family:'Gowun Dodum','Malgun Gothic',sans-serif;font-weight:700;color:#17171C;word-break:keep-all;font-synthesis:weight}
+#st{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#F3FAF6;font-family:Pretendard,'Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;font-weight:700;color:#17171C;word-break:keep-all;font-synthesis:none}
 :where(#st *){position:absolute}
 .bg{inset:0;background:radial-gradient(rgba(23,23,28,.1) 2.4px,transparent 2.7px) 0 0/46px 46px}
 #grain{inset:0;z-index:7;pointer-events:none;mix-blend-mode:multiply;opacity:.28;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='2'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .1  0 0 0 0 .1  1.3 0 0 0 -.72'/></filter><rect width='360' height='360' filter='url(%23g)'/></svg>")}
+#vig{inset:0;z-index:6;pointer-events:none;background:radial-gradient(125% 95% at 50% 48%,rgba(0,0,0,0) 60%,rgba(8,12,24,.2))}
 #bar{left:0;bottom:0;width:1920px;height:10px;background:rgba(23,23,28,.14);z-index:7}#bar b{left:0;top:0;height:100%;width:0;background:#F5822D}
 #hd{z-index:6;left:100px;top:40px;height:64px;padding:0 30px;border-radius:999px;background:#17171C;color:#fff;display:flex;align-items:center;gap:18px;white-space:nowrap;visibility:hidden}
 #hd b,#hd i{position:static}#hd b{font-family:var(--disp);font-weight:400;font-size:34px}#hd i{font-style:normal;font-weight:700;font-size:24px;color:#8BE3C9}
@@ -45,7 +47,7 @@
 .ln span{position:static;display:inline-block;margin-right:.26em;opacity:0}.ln span.k{background:#F5822D;color:#fff;padding:0 .14em}.ln span.u{background:#125E6C;color:#fff;padding:0 .14em}.ln span.b{font-size:1.5em}
 .nt{left:114px;top:300px;font-size:38px;font-weight:700;color:#17171C;white-space:nowrap;visibility:hidden;z-index:4}
 
-.bg{background:radial-gradient(rgba(18,94,108,.13) 2.2px,transparent 2.5px) 0 0/40px 40px}.box{box-shadow:7px 7px 0 #125E6C}#hd{background:#125E6C}#hd i{color:#8BE3C9}
+.bg{background:radial-gradient(rgba(18,94,108,.13) 2.2px,transparent 2.5px) 0 0/40px 40px}.box{box-shadow:6px 6px 0 #125E6C}#hd{background:#125E6C}#hd i{color:#8BE3C9}#st{font-weight:500}.ln,.t,.box p,#cr h2,.num,.cut{font-weight:400;letter-spacing:-.035em}.ln span.k,.ln span.u{font-weight:400}.el,.g,.cell,.ch,.box,.card,.co{border-width:3px!important}.el i,.el s,.wl,.lb2,.nt,.cl,.note{font-weight:500!important}
 </style></head><body>
 <div id="st"><div class="bg"></div>
 <div id="hd"><b>멘델의 유전 원리</b><i>중학교 과학 · 생식과 유전</i></div>
@@ -58,7 +60,7 @@
 <h2><em>멘델</em>의 유전 원리</h2><p class="sub">쌍으로 있다가, 갈라지고, 다시 만난다</p>
 <img class="tag" src="x-bottle/tag_light.png" alt="서울특별시교육청, 서울고덕초등학교, AI Box, 서울특별시교육청 교사 개발자 금정민, 생성형 AI로 제작">
 <p class="a">자료 · 멘델, 「식물 잡종에 관한 실험」(1866)의 완두 씨 모양 실험 &nbsp;|&nbsp; 완두 사진과 음악은 생성형 AI로 만들었습니다</p></div>
-<div id="bar"><b></b></div><div id="grain"></div><div id="veil"></div>
+<div id="vig"></div><div id="bar"><b></b></div><div id="grain"></div><div id="veil"></div>
 <button id="mute" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6m0-6l-5 6"/></svg></button>
 </div>
 <div id="ui"><button type="button">▶ 소리와 함께 보기</button></div>
