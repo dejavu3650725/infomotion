@@ -54,7 +54,7 @@
 #txt{z-index:5}
 .cut{left:100px;top:150px;white-space:nowrap;visibility:hidden;font-family:var(--disp);font-weight:800!important;letter-spacing:-.04em;font-size:112px;line-height:1}
 .cut i{position:static;display:inline-block;font-style:normal;padding:.06em .1em .1em;margin-right:.05em;background:#fff;color:#17171C;box-shadow:6px 7px 0 rgba(0,40,10,.45)}.cut i.n{background:#FF6FB1}.cut i.sp{background:none;box-shadow:none;padding:0 .12em}
-.strip{left:104px;background:#fff;color:#17171C;padding:10px 24px 6px;font-family:Pretendard,sans-serif;font-weight:700;letter-spacing:-.04em;font-size:54px;line-height:1.25;white-space:nowrap;visibility:hidden;transform-origin:0 50%;box-shadow:6px 7px 0 rgba(0,40,10,.4)}
+.strip{left:104px;background:#fff;color:#17171C;padding:10px 24px 6px;font-family:Pretendard,sans-serif;font-weight:700;letter-spacing:-.045em;font-size:52px;line-height:1.25;white-space:nowrap;visibility:hidden;transform-origin:0 50%;box-shadow:6px 7px 0 rgba(0,40,10,.4)}
 .strip em{position:static;font-style:normal;background:#FF8CC2;padding:0 .12em}
 .wt{font-family:Pretendard,sans-serif;font-weight:700;letter-spacing:-.03em;font-size:40px;white-space:nowrap;padding:6px 14px 3px;background:#17171C;color:#fff;border:3px solid #fff;visibility:hidden}.wt.n{background:#FFE234;color:#17171C;border-color:#17171C}.wt.p{background:#FF6FB1;color:#17171C;border-color:#17171C}
 
@@ -130,7 +130,7 @@ var BOX=(function(){var X=c[0],Y=c[1],Z=UP,P=[[0,0,0],[X,0,0],[X,Y,0],[0,Y,0],[0
 var tO=wt('출발',[0,0,0],-50,26);
 var ghosts=[90,180,270].map(function(d){var r=d*Math.PI/180,u=[R*Math.cos(r),R*Math.sin(r),0];return {u:u,s:0,t:wt(R+' m',u,-50,-84,'n')}});
 var tLen=wt('길이 = 크기 '+R+' m',[c[0]/2,c[1]/2,0],-360,-90,'n'),tDir=wt('가리키는 쪽 = 방향',c,-170,-290),tC=wt(str(c),c,150,-40,'n'),tS=wt(str(sm),sm,-250,-30,'n'),tW=wt('바람 '+str(w),[(c[0]+sm[0])/2,c[1],0],-40,36),tV=wt('겨눌 곳 '+str(v),v,-60,74),tA=wt('동 '+a[0],[a[0]/2,0,0],-50,34),tB=wt('북 '+b[1],[a[0],b[1]/2,0],44,-26),tU=wt('위 '+UP,function(){return [c[0],c[1],dp.h/2]},40,-30,'p'),tC3=wt(str(c3),c3,-120,-280,'n');
-var tP=wt(function(){var p=shad();return '바람의 그림자 '+(Math.abs(p)<.05?'0':(p>0?'+':'−')+Math.abs(p).toFixed(1))},function(){var p=shad()/2;return [Math.cos(TH)*p,Math.sin(TH)*p,0]},70,40,'p'),tWv=wt('바람',function(){return [WL*Math.cos(wv.phi),WL*Math.sin(wv.phi),0]},-50,-80);
+var tP=wt(function(){var p=shad();return Math.abs(p)<.05?'0 · 밀지도 막지도 않음':(p>0?'도움 +':'방해 −')+Math.abs(p).toFixed(1)},function(){var p=shad()/2;return [Math.cos(TH)*p,Math.sin(TH)*p,0]},70,40,'p'),tWv=wt('바람',function(){return [WL*Math.cos(wv.phi),WL*Math.sin(wv.phi),0]},-50,-80);
 /* 드론: 극좌표(크기 r, 방향 th)로도, 곧장으로도 움직인다 */
 var pv={r:0,th:0};function polar(){dp.x=pv.r*Math.cos(pv.th);dp.y=pv.r*Math.sin(pv.th)}
 function pto(o,t,d,e){o.duration=d;o.ease=e||'power2.inOut';o.onUpdate=polar;tl.to(pv,o,t)}
@@ -181,28 +181,37 @@ function flushC(){if(!CV.length)return;gl.useProgram(pc);gl.bindBuffer(gl.ARRAY_
 function quadT(t,tlp,trp,blp,brp,al,g,uv){if(!t)return;uv=uv||[0,0,1,0,0,1,1,1];var d=[].concat(tlp,[uv[0],uv[1]],trp,[uv[2],uv[3]],blp,[uv[4],uv[5]],trp,[uv[2],uv[3]],brp,[uv[6],uv[7]],blp,[uv[4],uv[5]]);
   gl.useProgram(pt);gl.bindBuffer(gl.ARRAY_BUFFER,bufT);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.DYNAMIC_DRAW);var p=gl.getAttribLocation(pt,'p'),u=gl.getAttribLocation(pt,'uv');gl.enableVertexAttribArray(p);gl.enableVertexAttribArray(u);gl.vertexAttribPointer(p,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(u,2,gl.FLOAT,false,20,12);
   gl.uniformMatrix4fv(gl.getUniformLocation(pt,'m'),false,VP);gl.uniform2f(gl.getUniformLocation(pt,'f'),OFX,OFY);gl.uniform1f(gl.getUniformLocation(pt,'a'),al);gl.uniform1f(gl.getUniformLocation(pt,'g'),g?1:0);gl.uniform3f(gl.getUniformLocation(pt,'cam'),CAM[0],CAM[1],CAM[2]);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(gl.getUniformLocation(pt,'t'),0);gl.drawArrays(gl.TRIANGLES,0,6)}
-function bill(t,ctr,wm,rot,al){if(!t||al<=.01)return;var hm=wm*t.r,cs=Math.cos(rot),sn=Math.sin(rot),r=[RT[0]*cs+UPV[0]*sn,RT[1]*cs+UPV[1]*sn,RT[2]*cs+UPV[2]*sn],u=[UPV[0]*cs-RT[0]*sn,UPV[1]*cs-RT[1]*sn,UPV[2]*cs-RT[2]*sn];
+function bill(t,ctr,wm,rot,al){if(!t||al<=.01)return;var hm=Math.abs(wm)*t.r,cs=Math.cos(rot),sn=Math.sin(rot),r=[RT[0]*cs+UPV[0]*sn,RT[1]*cs+UPV[1]*sn,RT[2]*cs+UPV[2]*sn],u=[UPV[0]*cs-RT[0]*sn,UPV[1]*cs-RT[1]*sn,UPV[2]*cs-RT[2]*sn];
   function P(sx,sy){return [ctr[0]+r[0]*sx*wm/2+u[0]*sy*hm/2,ctr[1]+r[1]*sx*wm/2+u[1]*sy*hm/2,ctr[2]+r[2]*sx*wm/2+u[2]*sy*hm/2]}quadT(t,P(-1,1),P(1,1),P(-1,-1),P(1,-1),al)}
-var px0=0,lean=0,hudK='',sPrev=-1,idr=$('idr'),ish=$('ish'),introOn=1;
+var px0=0,lean=0,hudK='',sPrev=-1,hist=[],tPrev=-9,sxPrev=0,face=1,faceT=1,lift=0,push={o:0},idr=$('idr'),ish=$('ish'),introOn=1;
+function kT0(){return Math.max(0,Math.min(1,(34-cm.rx)/10))}
 function render(){var t=tl.time(),bob=Math.sin(t*2.2)*.035,H=dp.h+bob;setCam(t);
   if(gl&&!(introOn>.5&&t<B(8)-.5)){sizeGL();gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.80,.92,.95,1);gl.clear(gl.COLOR_BUFFER_BIT);
     var G=160;quadT(texG,[-G,G,0],[G,G,0],[-G,-G,0],[G,-G,0],1,1,[-G/4.2,-G/4.2,G/4.2,-G/4.2,-G/4.2,G/4.2,G/4.2,G/4.2]);
     quadT(texL,[-10.24,10.24,0],[10.24,10.24,0],[-10.24,-10.24,0],[10.24,-10.24,0],1,0);
     if(para.o>.01){tri(p3(O),p3(a),p3(c),NE,para.o);tri(p3(O),p3(c),p3(b),NE,para.o)}
     if(ring.o>.01)for(var i=0;i<64;i++){var a0=i/64*6.2832,a1=(i+.42)/64*6.2832;seg([R*Math.cos(a0),R*Math.sin(a0),0],[R*Math.cos(a1),R*Math.sin(a1),0],.09,WH,ring.o)}
-    flushC();var ss=2.2/(1+dp.h*.22);quadT(texS,[dp.x-ss/2,dp.y+ss/2,0],[dp.x+ss/2,dp.y+ss/2,0],[dp.x-ss/2,dp.y-ss/2,0],[dp.x+ss/2,dp.y-ss/2,0],Math.max(.4,1-dp.h*.18),0);
+    flushC();var ss=2.2/(1+dp.h*.22),SX=dp.x+Math.cos(TH)*shad()*.22*push.o+Math.sin(t*.9)*.05,SY=dp.y+Math.sin(TH)*shad()*.22*push.o+Math.cos(t*.7)*.05;quadT(texS,[SX-ss/2,SY+ss/2,0],[SX+ss/2,SY+ss/2,0],[SX-ss/2,SY-ss/2,0],[SX+ss/2,SY-ss/2,0],Math.max(.4,1-dp.h*.18),0);
     arrows.forEach(function(o){if(!o.up)drawArrow(o.p,o.q,o.col,o.w,o.o,o.dash,0,o.k)});
     if(la.o>.01)drawArrow([0,0,0],[dp.x,dp.y,0],NE,.19,la.o*(fin.box>.5?.45:1),0,0,1);
-    if(wv.o>.01){var wt2=[WL*Math.cos(wv.phi),WL*Math.sin(wv.phi),0],ps=shad(),ft=[Math.cos(TH)*ps,Math.sin(TH)*ps,0];if(pr.o>.01){var ax=[Math.cos(TH),Math.sin(TH),0],nx=[-ax[1],ax[0],0];dashed([-ax[0]*3,-ax[1]*3,0],[0,0,0],.04,WH,.55*pr.o);dashed(wt2,ft,.05,WH,.95*pr.o);var sg=ps>=0?-1:1,k1=.22,dn=nrm([wt2[0]-ft[0],wt2[1]-ft[1],0]);if(Math.abs(ps)>.25&&len([wt2[0]-ft[0],wt2[1]-ft[1]])>.3){var q1=[ft[0]+ax[0]*sg*k1,ft[1]+ax[1]*sg*k1,0],q2=[q1[0]+dn[0]*k1,q1[1]+dn[1]*k1,0],q3=[ft[0]+dn[0]*k1,ft[1]+dn[1]*k1,0];seg(q1,q2,.03,WH,.9*pr.o);seg(q2,q3,.03,WH,.9*pr.o)}if(Math.abs(ps)>.04){seg([0,0,0],ft,.42,DK,.4*pr.o);seg([0,0,0],ft,.3,PK,pr.o)}}drawArrow([0,0,0],wt2,SKYB,.17,wv.o,0,0,1)}
+    if(wv.o>.01){var wt2=[WL*Math.cos(wv.phi),WL*Math.sin(wv.phi),0],ps=shad(),ft=[Math.cos(TH)*ps,Math.sin(TH)*ps,0];if(pr.o>.01){var ax=[Math.cos(TH),Math.sin(TH),0],nx=[-ax[1],ax[0],0];dashed([-ax[0]*3,-ax[1]*3,0],[0,0,0],.04,WH,.55*pr.o);for(var r2=1;r2<=4;r2++){var f3=r2/4;dashed([wt2[0]*f3,wt2[1]*f3,0],[ft[0]*f3,ft[1]*f3,0],r2==4?.05:.03,WH,(r2==4?.95:.45)*pr.o)}var sg=ps>=0?-1:1,k1=.22,dn=nrm([wt2[0]-ft[0],wt2[1]-ft[1],0]);if(Math.abs(ps)>.25&&len([wt2[0]-ft[0],wt2[1]-ft[1]])>.3){var q1=[ft[0]+ax[0]*sg*k1,ft[1]+ax[1]*sg*k1,0],q2=[q1[0]+dn[0]*k1,q1[1]+dn[1]*k1,0],q3=[ft[0]+dn[0]*k1,ft[1]+dn[1]*k1,0];seg(q1,q2,.03,WH,.9*pr.o);seg(q2,q3,.03,WH,.9*pr.o)}if(Math.abs(ps)>.04){seg([0,0,0],ft,.42,DK,.4*pr.o);seg([0,0,0],ft,.3,PK,pr.o)}}drawArrow([0,0,0],wt2,SKYB,.17,wv.o,0,0,1)}
     disc([0,0,0],.2,DK,.9);disc([0,0,0],.14,WH,1);ghosts.forEach(function(g){if(g.s>.01){disc(g.u,.22*g.s,DK,.9);disc(g.u,.16*g.s,NE,1)}});
     if(wind.o>.01)for(var k=0;k<9;k++){var wx=16-((t*17+k*3.7)%32),wy=-6+k*1.9+(k%2)*.6,wz=.5+(k%3)*.3;seg([wx,wy,wz],[wx+3.2,wy,wz],.08,WH,.85*wind.o,1)}
     if(fin.box>.01)BOX.forEach(function(e){seg(e[0],e[1],.045,WH,.7*fin.box,1)});
     if(fin.st>.01)drawArrow([c[0],c[1],0],[dp.x,dp.y,Math.max(.05,dp.h)],PK,.15,fin.st,0,1,1);
-    if(fin.st<.5&&H>.08&&kT<.5)dashed([dp.x,dp.y,0],[dp.x,dp.y,H],.035,WH,.75*(1-kT),1);arrows.forEach(function(o){if(o.up&&o!==Uv)drawArrow(o.p,o.q,o.col,o.w,o.o,o.dash,1,o.k)});flushC();
-    var vx=dp.x-px0;px0=dp.x;lean+=(Math.max(-.24,Math.min(.24,-vx*3))-lean)*.25;if(Math.abs(vx)>.6)lean=0;
-    var kT=Math.max(0,Math.min(1,(34-cm.rx)/10)),rot=lean+Math.sin(t*1.1)*.026;
-    var DW=3.4;if(texQ)bill(texQ,[dp.x+UPV[0]*DW*texQ.r*.42,dp.y+UPV[1]*DW*texQ.r*.42,H+UPV[2]*DW*texQ.r*.42],DW,rot,1-kT);
-    if(texT)bill(texT,[dp.x,dp.y,H+.2],2.3,rot,kT)}
+    if(fin.st<.5&&H>.08&&kT0()<.5)dashed([SX,SY,0],[SX,SY,H],.035,WH,.75*(1-kT0()),1);arrows.forEach(function(o){if(o.up&&o!==Uv)drawArrow(o.p,o.q,o.col,o.w,o.o,o.dash,1,o.k)});flushC();
+    /* 드론 그리기: 모델의 자리(dp)에 살아 있는 움직임을 얹는다 */
+    var dt=t-tPrev,ok=dt>0&&dt<.2,pu=shad()*.22*push.o,DX=dp.x+Math.cos(TH)*pu+Math.sin(t*.9)*.05,DY=dp.y+Math.sin(TH)*pu+Math.cos(t*.7)*.05,sp=0;
+    if(ok&&hist.length){var hl=hist[hist.length-1];sp=Math.sqrt(Math.pow(DX-hl.x,2)+Math.pow(DY-hl.y,2))/dt}else hist=[];tPrev=t;
+    lift+=((Math.min(.55,sp*.07))-lift)*(ok?.18:1);var DH=H+lift;hist.push({t:t,x:DX,y:DY,h:DH+.45});while(hist.length&&hist[0].t<t-.75)hist.shift();
+    var gp=1-kT0();for(var w2=0;w2<2;w2++){var ph=((t*.85+w2*.5)%1),rr=.45+ph*1.25,ra=.3*(1-ph)*(dp.h<1.3?1:.45);for(var q=0;q<26;q++){var b0=q/26*6.2832,b1=(q+.6)/26*6.2832;seg([DX+rr*Math.cos(b0),DY+rr*Math.sin(b0),0],[DX+rr*Math.cos(b1),DY+rr*Math.sin(b1),0],.05,WH,ra)}}
+    for(var h2=1;h2<hist.length;h2++){var a2=hist[h2-1],b2=hist[h2],f2=h2/hist.length;if(sp>.6||hist.length>3)seg([a2.x,a2.y,a2.h],[b2.x,b2.y,b2.h],.05+.34*f2,PK,.5*f2*f2*Math.min(1,sp*.5+.15),1)}
+    flushC();
+    var sc=proj([DX,DY,DH]),vxs=ok?(sc[0]-sxPrev)/dt:0;sxPrev=sc[0];if(vxs>90)faceT=1;else if(vxs<-90)faceT=-1;face+=(faceT-face)*(ok?.16:1);
+    lean+=(Math.max(-.3,Math.min(.3,-vxs*.00042))-lean)*(ok?.14:1);
+    var kT=kT0(),rot=lean+Math.sin(t*1.1)*.03+Math.sin(t*7.3)*.004,sq=1+Math.min(.08,sp*.012),fw=1;
+    var DW=3.4;if(texQ)bill(texQ,[DX+UPV[0]*DW*texQ.r*.42,DY+UPV[1]*DW*texQ.r*.42,DH+UPV[2]*DW*texQ.r*.42],DW*fw*sq,rot,1-kT);
+    if(texT)bill(texT,[DX,DY,DH+.2],2.3*sq,rot+face*.0,kT)}
   bbs.forEach(function(k){if(k.tx){var x=k.tx();if(x!==k.last){k.last=x;k.e.textContent=x}}var u=typeof k.u==='function'?k.u():k.u,q=proj(p3(u));k.o.style.transform='translate3d('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px,0)'});
   if(t<B(8)+.3){idr.style.transform='translateY('+(Math.sin(t*2.2)*10)+'px) rotate('+(Math.sin(t*1.1)*1.6)+'deg)'}
   var d=Math.sqrt(dp.x*dp.x+dp.y*dp.y),hk='동 <b>'+dp.x.toFixed(1)+'</b> · 북 <b>'+dp.y.toFixed(1)+'</b>'+(fin.on>.5?' · 위 <b>'+dp.h.toFixed(1)+'</b>':'')+' · 출발점에서 <b>'+(fin.on>.5?Math.sqrt(d*d+dp.h*dp.h):d).toFixed(1)+' m</b>'+(od.on>.5?' · 움직인 길 <b>'+od.v.toFixed(1)+' m</b>':'');if(hk!==hudK){hudK=hk;$('hud').innerHTML=hk}
@@ -235,14 +244,14 @@ cut('성분끼리 더한다',B(46)+.5);strip(str(c)+' + '+str(w)+' = <em>'+str(s
 cut('거꾸로 묻기',B(53));hide([tW,tS],B(53),.2);off(AIM,B(53));off(Ws,B(53));tl.to(la,{o:0,duration:.3},B(53));fly(O,B(53)+.2,1,'power3.inOut');camTo({rx:50,rz:10,dz:-220,fx:2.4,fy:2.2},B(53),1.5);
 strip(str(c)+'에 닿으려면 어디를 겨눌까?',0,B(54)+.5);cut('바람만큼 더',B(57));go(V,B(57)+.3);show1(tV,B(57)+.8);tl.to(la,{o:1,duration:.3},B(58));fly(c,B(58),1.6,'power1.inOut');go(Wd,B(58)+.8,1);
 strip(str(c)+' − '+str(w)+' = <em>'+str(v)+'</em>',0,B(60));strip('빼기는 더하기를 <em>거꾸로</em>',1,B(62));camTo({rz:-6},B(57),6,'sine.inOut');tl.to(wind,{o:0,duration:.6},B(63));
-/* 6 내적 64~88: 바람은 얼마나 도와줄까 */
+/* 6 내적 64~88: 바람은 얼마나 도와줄까. 쉬운 경우부터 하나씩 */
 cut('바람은 도움일까?',B(64));hide([tV],B(64),.2);off(V,B(64));off(Wd,B(64));camTo({rx:36,rz:-6,dz:260,fx:.9,fy:1.5},B(64),1.6);tl.to(tO,{autoAlpha:0,duration:.2},B(64));tl.to(tO,{autoAlpha:1,duration:.2},B(89)+.2);
-strip('가는 쪽 벡터 '+str(c)+', 바람 벡터 '+str(w),0,B(65)+.5);tl.to(wv,{o:1,duration:.4},B(66));show1(tWv,B(66)+.3);
-strip('바람을 가는 쪽에 <em>그림자</em>로 내린다',1,B(67)+.5);tl.to(pr,{o:1,duration:.5},B(68));show1(tP,B(68)+.5);
-cut('같은 쪽이면 도움',B(70)+.5);tl.to(wv,{phi:TH,duration:1.4,ease:'power2.inOut'},B(70)+.5);strip('그림자 <em>+'+WL+'</em>',0,B(72));
-cut('직각이면 0',B(73)+.5);tl.to(wv,{phi:TH+Math.PI/2,duration:1.4,ease:'power2.inOut'},B(73)+.5);strip('그림자 <em>0</em>: 밀지도 막지도 않는다',0,B(75));
-cut('반대쪽이면 방해',B(76)+.5);tl.to(wv,{phi:TH+Math.PI,duration:1.4,ease:'power2.inOut'},B(76)+.5);strip('그림자 <em>−'+WL+'</em>',0,B(78));
-cut('이 값이 내적',B(79)+.5);tl.to(wv,{phi:Math.PI,duration:1.2,ease:'power2.inOut'},B(79)+.5);strip('내적 = 크기 × 그림자 = '+R+' × (−'+(-DOT/R).toFixed(1)+') = <em>−'+(-DOT)+'</em>',0,B(81));strip('성분으로는 '+c[0]+'×(−'+(-w[0])+') + '+c[1]+'×'+w[1]+' = <em>−'+(-DOT)+'</em>',1,B(83)+.5);strip('내적이 0이면 두 벡터는 <em>직각</em>',2,B(86));camTo({rz:8},B(70),16,'sine.inOut');
+tl.set(wv,{phi:TH},B(64));tl.to(wv,{o:1,duration:.4},B(65)+.3);show1(tWv,B(65)+.6);tl.to(pr,{o:1,duration:.4},B(66));tl.to(push,{o:1,duration:.5,ease:'back.out(2)'},B(66));show1(tP,B(66)+.3);
+strip('뒤에서 밀어 주면 <em>도움</em>',0,B(65)+.5);strip('가는 쪽으로 미는 만큼: <em>+'+WL+'</em>',1,B(67));
+cut('앞에서 불면 방해',B(69));tl.to(wv,{phi:TH+Math.PI,duration:1.3,ease:'power2.inOut'},B(69));strip('가는 쪽과 반대로: <em>−'+WL+'</em>',0,B(70)+.5);
+cut('옆에서 불면?',B(72));tl.to(wv,{phi:TH+Math.PI/2,duration:1.3,ease:'power2.inOut'},B(72));strip('밀지도 막지도 않는다: <em>0</em>',0,B(73)+.5);
+cut('비스듬하면?',B(75));tl.to(wv,{phi:Math.PI,duration:1.3,ease:'power2.inOut'},B(75));strip('바람 '+str(w)+'을 가는 길에 <em>그림자</em>로 내린다',0,B(76)+.3);strip('가는 쪽으로 미는 만큼만 센다: <em>−'+(-DOT/R).toFixed(1)+'</em>',1,B(77)+.8);
+cut('이 값이 내적',B(79)+.5);strip('내적 = 가는 벡터의 크기 × 그림자 = '+R+' × (−'+(-DOT/R).toFixed(1)+') = <em>−'+(-DOT)+'</em>',0,B(80)+.5);strip('쉬운 셈: 같은 자리끼리 곱해서 더한다',1,B(83));strip(c[0]+'×(−'+(-w[0])+') + '+c[1]+'×'+w[1]+' = <em>−'+(-DOT)+'</em> · 0이면 <em>직각</em>',2,B(85)+.3);camTo({rz:8},B(69),17,'sine.inOut');tl.to(push,{o:0,duration:.4},B(88)+.4);
 /* 7 넓히기 89~: 공간의 벡터 */
 cut('위로도 간다면?',B(89));hide([tP,tWv,tC],B(89),.2);tl.to(wv,{o:0,duration:.3},B(89));tl.to(pr,{o:0,duration:.3},B(89));camTo({rx:62,rz:-24,dz:-90,fx:1.5,fy:2.6},B(89),1.6);
 tl.set(fin,{on:1},B(89)+.6);tl.to(fin,{st:1,duration:.3},B(89)+.6);tl.to(dp,{h:UP,duration:1.2,ease:'power2.inOut'},B(89)+.6);show1(tU,B(90)+.8);tl.to(fin,{box:1,duration:.6},B(91));go(V3,B(91)+.6,1.2);show1(tC3,B(92)+.7);
